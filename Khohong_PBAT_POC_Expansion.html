@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPPC PBAT — POC พื้นที่อื่นๆ (กรอบกลยุทธ์ที่ 3 และ 9 พื้นที่เป้าหมาย)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --border: #dfe7e2;
+      --text: #18271f;
+      --muted: #5a6f63;
+      --green: #15803d;
+      --green-dark: #14532d;
+      --blue: #0284c7;
+      --amber: #b45309;
+      --purple: #7c3aed;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 20px 24px 64px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 52%, #0369a1 100%);
+      color: #ffffff; border-radius: 18px; padding: 26px 28px; margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(20, 83, 45, 0.16);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; margin-bottom: 8px;
+    }
+    .hero h1 { font-size: 25px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+    .hero p { font-size: 13.8px; color: rgba(255,255,255,0.92); max-width: 820px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .kpi-box {
+      background: rgba(255,255,255,0.96); color: var(--text);
+      border-radius: 12px; padding: 12px 15px; border-top: 4px solid var(--kc, #15803d);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .kpi-lbl { font-size: 11.2px; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 22px; font-weight: 700; color: var(--kc, #14532d); margin: 2px 0; line-height: 1.2; }
+    .kpi-sub { font-size: 11px; color: #3d5547; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+      padding: 18px 20px; box-shadow: 0 2px 10px rgba(15, 35, 22, 0.04); margin-bottom: 18px;
+    }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px;
+      margin: 22px 0 12px; padding-bottom: 7px; border-bottom: 2px solid #d5e4db;
+    }
+    .sec-head h2 { font-size: 18px; font-weight: 700; color: var(--green-dark); }
+    .sec-note { font-size: 12px; color: var(--muted); }
+
+    /* Strategy 3: 5-Part Framework (No "ฉากที่" labels!) */
+    .fw-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #f8fcff 100%);
+      border: 1.5px solid #86efac; border-radius: 16px; padding: 20px 22px; margin-bottom: 18px;
+      box-shadow: 0 3px 12px rgba(21, 128, 61, 0.06);
+    }
+    .fw-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .fw-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .fw-step {
+      background: #ffffff; border: 1px solid #d5e5db; border-top: 4px solid var(--sc, #15803d);
+      border-radius: 12px; padding: 13px 12px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .fw-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 24px; height: 24px; border-radius: 50%;
+      font-size: 12px; font-weight: 700; color: #ffffff; background: var(--sc, #15803d);
+    }
+    .fw-step h4 { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.3; margin-top: 3px; }
+    .fw-step p { font-size: 11.4px; color: var(--muted); line-height: 1.45; }
+    .fw-tag {
+      margin-top: auto; padding-top: 6px; border-top: 1px dashed #dce7e0;
+      font-size: 10.8px; font-weight: 600; color: var(--sc, #15803d);
+    }
+
+    .tpl-box {
+      display: none; margin-top: 14px; background: #ffffff; border: 1.5px dashed #15803d;
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .tpl-box.open { display: block; }
+    .tpl-pre {
+      background: #f8faf9; border: 1px solid #dfe7e2; border-radius: 10px;
+      padding: 12px 14px; font-family: 'IBM Plex Sans Thai', monospace; font-size: 12px;
+      color: #18271f; white-space: pre-wrap; line-height: 1.6; max-height: 300px; overflow-y: auto;
+    }
+
+    /* Overview 2-Col Infographic */
+    .infog-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .matrix-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .bubble-node { cursor: pointer; transition: opacity 0.16s ease; }
+    .bubble-node:hover { opacity: 0.85; }
+
+    .rank-list { display: flex; flex-direction: column; gap: 8px; }
+    .rank-row {
+      display: grid; grid-template-columns: 26px 145px 1fr 48px; gap: 8px; align-items: center;
+      padding: 6px 8px; border-radius: 9px; background: #f8faf9; border: 1px solid #e6eee9;
+      cursor: pointer; transition: all 0.14s; font-size: 12px;
+    }
+    .rank-row:hover { background: #f0fdf4; border-color: #86efac; transform: translateX(2px); }
+    .rk-num {
+      width: 22px; height: 22px; border-radius: 50%; background: #dcfce7; color: #14532d;
+      font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center;
+    }
+    .rk-bar-track { height: 10px; background: #e6eee9; border-radius: 999px; overflow: hidden; }
+    .rk-bar-fill { height: 100%; border-radius: 999px; }
+
+    /* Fullscreen Matrix Modal */
+    .mx-modal {
+      display: none; position: fixed; inset: 0; z-index: 99999;
+      background: rgba(15, 35, 22, 0.72); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .mx-modal.open { display: flex; }
+    .mx-modal-box {
+      background: #ffffff; border-radius: 18px; width: min(1060px, 96vw);
+      max-height: 92vh; overflow: auto; padding: 22px 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.32);
+    }
+    .mx-expand-btn {
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 4px 11px; border-radius: 8px; border: 1px solid #86efac;
+      background: #f0fdf4; color: #14532d; cursor: pointer; white-space: nowrap;
+    }
+    .mx-expand-btn:hover { background: #15803d; color: #ffffff; border-color: #15803d; }
+
+    /* Card Bulleted Ongoing Projects List */
+    .poc-proj-list {
+      background: #f8faf9; border: 1px solid #e6eee9; border-radius: 9px; padding: 8px 11px;
+      font-size: 11.6px; color: #2e4538;
+    }
+    .poc-proj-list ul {
+      list-style: none; margin-top: 5px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .poc-proj-list li {
+      display: flex; align-items: baseline; gap: 6px; line-height: 1.4;
+    }
+    .poc-proj-list li::before {
+      content: "•"; color: var(--green); font-weight: 700; flex-shrink: 0;
+    }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; align-items: center; }
+    .f-btn {
+      font-family: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: #ffffff; color: var(--text); cursor: pointer; transition: all 0.14s;
+    }
+    .f-btn:hover { border-color: var(--green); background: #f0fdf4; }
+    .f-btn.active { background: var(--green); color: #ffffff; border-color: var(--green); }
+
+    /* 10 POC Overview Cards */
+    .poc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .poc-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+      border-top: 4px solid var(--pc, #15803d); cursor: pointer;
+      transition: all 0.16s ease; box-shadow: 0 2px 8px rgba(15,35,22,0.05);
+    }
+    .poc-card:hover { transform: translateY(-3px); border-color: var(--pc, #15803d); box-shadow: 0 10px 22px rgba(21,128,61,0.14); }
+    .poc-cover { position: relative; height: 168px; width: 100%; overflow: hidden; background: #dce7e0; }
+    .poc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .poc-card:hover .poc-cover img { transform: scale(1.04); }
+    .poc-cover-grad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.05) 45%, rgba(15,35,22,0.78) 100%); }
+    .poc-cover-top { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .poc-num-pill { background: rgba(20, 83, 45, 0.92); color: #ffffff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .poc-badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; background: rgba(255,255,255,0.94); color: var(--pc, #15803d); }
+    .poc-cover-bot { position: absolute; bottom: 10px; left: 12px; right: 12px; color: #ffffff; }
+    .poc-cover-bot .pcb-name { font-size: 15.5px; font-weight: 700; line-height: 1.25; text-shadow: 0 1px 4px rgba(0,0,0,0.45); }
+    .poc-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .poc-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .pm-box { background: #f8faf9; border: 1px solid #e6eee9; border-radius: 9px; padding: 7px 9px; }
+    .pm-lbl { font-size: 10.2px; color: var(--muted); }
+    .pm-val { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .poc-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px dashed #dce6e0; margin-top: auto; }
+    .btn-open { font-family: inherit; font-size: 12px; font-weight: 700; color: #ffffff; background: var(--green); border: 0; padding: 6px 13px; border-radius: 8px; cursor: pointer; }
+
+    /* === DETAIL VIEW === */
+    #detailView { display: none; }
+    .detail-nav {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 14px; margin-bottom: 16px; position: sticky; top: 10px; z-index: 50;
+      box-shadow: 0 4px 14px rgba(15,35,22,0.08);
+    }
+    .btn-back {
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 7px 14px; border-radius: 9px; border: 1.5px solid var(--green);
+      background: #f0fdf4; color: var(--green-dark); cursor: pointer;
+    }
+    .btn-back:hover { background: var(--green); color: #ffffff; }
+    .quick-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .qp-btn {
+      font-family: inherit; font-size: 11px; font-weight: 600;
+      padding: 4px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: #f8faf9; color: var(--muted); cursor: pointer;
+    }
+    .qp-btn.active { background: var(--green); color: #ffffff; border-color: var(--green); }
+
+    .detail-hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 60%, #0f766e 100%);
+      color: #ffffff; border-radius: 16px; padding: 22px 24px; margin-bottom: 16px;
+    }
+    .pitch-bar {
+      background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 13px;
+      padding: 13px 16px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+
+    /* Section Module Cards inside Detail View */
+    .mod-card {
+      background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--mc, #15803d);
+      border-radius: 15px; padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15,35,22,0.04);
+    }
+    .mod-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid #edf2ef;
+    }
+    .mod-title { font-size: 16.5px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .mod-pill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+    /* Module 1: Waste Volume & Opportunity Infographic */
+    .m1-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: center; }
+    .m1-bullets { display: flex; flex-direction: column; gap: 10px; }
+    .m1-box { border-radius: 11px; padding: 12px 14px; font-size: 12.8px; line-height: 1.5; }
+
+    /* Module 2: 3-5 Photo Project Cards */
+    .proj-3-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .proj-card {
+      background: #f8faf9; border: 1px solid #dce6e0; border-radius: 13px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .proj-img { position: relative; height: 140px; width: 100%; overflow: hidden; background: #dce7e0; }
+    .proj-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .proj-year {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(20, 83, 45, 0.9); color: #ffffff; font-size: 10.5px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px;
+    }
+    .proj-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; font-size: 12px; }
+    .proj-title { font-size: 13.8px; font-weight: 700; color: var(--green-dark); line-height: 1.3; }
+    .proj-row { color: #2e4538; line-height: 1.45; }
+    .proj-opp { background: #ecfdf5; border: 1px solid #bbf7d0; border-radius: 8px; padding: 7px 9px; color: #14532d; line-height: 1.45; }
+    .proj-link { margin-top: auto; padding-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--green); text-decoration: none; }
+    .proj-link:hover { text-decoration: underline; }
+
+    /* Module 3: SVG Bag Infographic */
+    .bag-3-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .bag-card {
+      background: #f8fcff; border: 1px solid #cde4f2; border-radius: 13px; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+    }
+    .bag-svg-wrap {
+      width: 78px; height: 78px; border-radius: 16px; background: #ffffff; border: 1px solid #dcebf5;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(2,132,199,0.08);
+    }
+    .bag-size-pill {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1;
+    }
+    .bag-bar { width: 100%; height: 9px; background: #e2ecf2; border-radius: 999px; overflow: hidden; }
+    .bag-fill { height: 100%; border-radius: 999px; }
+
+    /* Module 4 & 5: Strategy + Spider Web Radar Chart */
+    .bottom-2-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 16px; }
+    .d-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .d-item {
+      background: #f8faf9; border: 1px solid #e4ede7; border-left: 4px solid var(--dc, #15803d);
+      border-radius: 9px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
+    }
+    .radar-layout { display: grid; grid-template-columns: 295px 1fr; gap: 18px; align-items: center; }
+    .radar-bars { display: flex; flex-direction: column; gap: 9px; }
+    .rb-row { display: flex; flex-direction: column; gap: 3px; font-size: 12px; }
+    .rb-top { display: flex; justify-content: space-between; font-weight: 700; }
+    .rb-desc { font-size: 10.8px; color: var(--muted); line-height: 1.35; }
+    .rb-track { height: 7px; background: #e6eee9; border-radius: 999px; overflow: hidden; }
+    .rb-fill { height: 100%; border-radius: 999px; }
+
+    @media (max-width: 1100px) {
+      .fw-grid { grid-template-columns: repeat(2, 1fr); }
+      .proj-3-grid, .bag-3-grid, .bottom-2-grid, .m1-grid, .radar-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 900px) {
+      .kpi-grid, .infog-grid, .poc-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .detail-nav, .filter-bar { display: none !important; }
+    }
+  
+    
+    
+    
+    
+    
+    /* === Unified Global Left Sidebar (Pinned Open Default + Collapsible) === */
+    :root { --gs-w: 236px; }
+    body.gs-collapsed { --gs-w: 64px; }
+    body { padding-left: var(--gs-w) !important; transition: padding-left 0.2s ease; }
+    nav.global-sidebar, .global-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--gs-w);
+      background: #ffffff;
+      border-right: 1px solid #dfe7e2;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      padding: 10px 8px;
+      gap: 4px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.2s ease;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+    }
+    .gs-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 9px 14px;
+      border-bottom: 1px solid #e6eee9;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .gs-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #14532d, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .gs-brand-text { transition: opacity 0.15s ease; }
+    body.gs-collapsed .gs-brand-text { opacity: 0; pointer-events: none; }
+    .gs-brand-title { font-size: 13.5px; font-weight: 700; color: #14532d; line-height: 1.2; }
+    .gs-brand-sub { font-size: 10.5px; color: #5a6f63; }
+
+    .gs-brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 4px 12px; border-bottom: 1px solid #e6eee9; margin-bottom: 4px;
+    }
+    .gs-brand-row .gs-brand {
+      flex: 1; min-width: 0; padding: 2px 2px; border-bottom: 0; margin-bottom: 0; gap: 8px;
+      white-space: normal; overflow: hidden;
+    }
+    .gs-brand-row .gs-brand-text { min-width: 0; flex: 1; overflow: hidden; }
+    .gs-brand-row .gs-brand-title { font-size: 11.6px; line-height: 1.25; white-space: normal; word-break: keep-all; }
+    .gs-brand-row .gs-brand-sub { font-size: 10px; margin-top: 1px; }
+    .gs-edit-ico {
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid #dfe7e2;
+      background: #f8faf9; color: #465d50; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0; text-decoration: none; transition: all 0.14s ease;
+    }
+    .gs-edit-ico:hover { background: #fef3c7; border-color: #f59e0b; transform: scale(1.05); }
+    body.gs-collapsed .gs-edit-ico { display: none; }
+
+    .gs-resizer {
+      position: fixed; top: 0; bottom: 0; left: calc(var(--gs-w) - 3px); width: 6px;
+      z-index: 10000; cursor: col-resize; background: transparent; transition: background 0.15s ease;
+    }
+    .gs-resizer:hover, .gs-resizer.resizing { background: rgba(21, 128, 61, 0.35); }
+    body.gs-collapsed .gs-resizer { display: none; }
+    body.gs-resizing { user-select: none; cursor: col-resize; }
+    body.gs-resizing, body.gs-resizing .global-sidebar { transition: none !important; }
+
+    .gs-nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .gs-group-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      padding: 8px 10px 3px;
+      margin-top: 4px;
+      border-top: 1px solid #edf2ef;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+    .gs-group-lbl:first-child { margin-top: 0; border-top: 0; padding-top: 2px; }
+    body.gs-collapsed .gs-group-lbl { opacity: 0; height: 6px; padding: 0; overflow: hidden; margin-top: 6px; }
+
+    /* Strategy Accordion Groups in Sidebar */
+    .gs-acc { margin-top: 2px; border-top: 1px solid #edf2ef; padding-top: 2px; }
+    .gs-acc-sum {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #14532d;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .gs-acc-sum::-webkit-details-marker { display: none; }
+    .gs-acc-sum:hover { background: #f0fdf4; }
+    .gs-acc-ico { width: 22px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .gs-acc-title { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+    .gs-acc-chev { font-size: 10px; color: #5a6f63; transition: transform 0.15s ease; flex-shrink: 0; }
+    .gs-acc[open] > .gs-acc-sum .gs-acc-chev { transform: rotate(90deg); }
+    .gs-acc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 2px 0 4px 10px;
+      padding-left: 6px;
+      border-left: 2px solid #dcfce7;
+    }
+    .gs-acc-body .gs-item { padding: 6px 8px; gap: 8px; }
+    .gs-acc-body .gs-icon { width: 22px; font-size: 15px; }
+    .gs-acc-body .gs-name { font-size: 12px; }
+    .gs-acc-body .gs-desc { font-size: 9.8px; }
+    body.gs-collapsed .gs-acc-title, body.gs-collapsed .gs-acc-chev { display: none; }
+    body.gs-collapsed .gs-acc-body { margin-left: 0; padding-left: 0; border-left: 0; }
+    .gs-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #465d50 !important;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+    .gs-item.dragging { opacity: 0.4; border: 1.5px dashed #15803d; }
+    .gs-item.drag-over { border-top: 2.5px solid #15803d; background: #f0fdf4; }
+    .gs-drag {
+      font-size: 12px;
+      color: #9ab2a4;
+      cursor: grab;
+      padding: 0 2px;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.14s;
+    }
+    .gs-item:hover .gs-drag { opacity: 1; }
+    .gs-item.active .gs-drag { color: #bbf7d0; }
+    body.gs-collapsed .gs-drag { display: none; }
+    .gs-item:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #bbf7d0;
+    }
+    .gs-item.active {
+      background: #15803d;
+      color: #ffffff !important;
+      border-color: #15803d;
+    }
+    .gs-icon { width: 28px; text-align: center; font-size: 18px; flex-shrink: 0; }
+    .gs-label { transition: opacity 0.15s ease; min-width: 0; }
+    body.gs-collapsed .gs-label { opacity: 0; pointer-events: none; }
+    .gs-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .gs-desc { font-size: 10.5px; color: #647b6e; }
+    .gs-item.active .gs-desc { color: #dcfce7; }
+
+    .gs-spacer { flex: 1; }
+    .gs-footer { border-top: 1px solid #e6eee9; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .gs-date-pill {
+      display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 9px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11px; white-space: nowrap;
+    }
+    .gs-pin-btn {
+      font-family: inherit; display: flex; align-items: center; gap: 11px; padding: 8px 10px;
+      border-radius: 9px; background: #f8faf9; border: 1px solid #dfe7e2; color: #3d5246;
+      font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .gs-pin-btn:hover { background: #eef3f0; color: #18271f; }
+    @media print { .global-sidebar { display: none !important; } body { padding-left: 0 !important; } }
+
+
+  </style>
+</head>
+<body>
+  <!-- Unified Global Navigation Sidebar -->
+  <nav class="global-sidebar" id="globalSidebar">
+    <div class="gs-brand-row">
+      <a class="gs-brand" href="Khohong_PBAT_Project_Overview.html">
+        <div class="gs-logo">🌿</div>
+        <div class="gs-brand-text">
+          <div class="gs-brand-title">บรรจุภัณฑ์ย่อยสลายรักโลก</div>
+          <div class="gs-brand-sub">CPPC × SLP4</div>
+        </div>
+      </a>
+      <a class="gs-edit-ico" href="Khohong_PBAT_Project_Overview.html?edit=1" title="เปิดโหมดแก้ไข">✏️</a>
+    </div>
+    <div class="gs-nav-list" id="gsNavList">
+      <div class="gs-group-lbl">ภาพรวมโครงการ</div>
+      <a class="gs-item" href="Khohong_PBAT_Project_Overview.html" data-gs-key="overview" title="ภาพรวมโครงการ CPPC">
+        <span class="gs-icon">🏢</span>
+        <div class="gs-label">
+          <div class="gs-name">ภาพรวมโครงการ CPPC</div>
+          <div class="gs-desc">แผน 4 ด้าน • RACI • ทีมงาน</div>
+        </div>
+      </a>
+      <div class="gs-group-lbl">4 กลยุทธ์หลัก</div>
+      <details class="gs-acc" data-strat="product">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark"><span class="gs-acc-ico">🧪</span><span class="gs-acc-title">กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=product" data-gs-key="strat_product" title="แผนพัฒนาสินค้า & ลดต้นทุน">
+            <span class="gs-icon">🧪</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนพัฒนาสินค้า & ลดต้นทุน</div>
+              <div class="gs-desc">PHA • NPD • ปรับสูตร • Benchmark</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Bag_Usage_Infographic.html" data-gs-key="bag_usage" title="ปริมาณและราคาถุง">
+            <span class="gs-icon">🛍️</span>
+            <div class="gs-label">
+              <div class="gs-name">ปริมาณและราคาถุง</div>
+              <div class="gs-desc">ขยะคอหงส์ & เทียบราคา CP</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="sales">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 2: ช่องทางการขาย"><span class="gs-acc-ico">🛒</span><span class="gs-acc-title">กลยุทธ์ 2: ช่องทางการขาย</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=sales" data-gs-key="strat_sales" title="แผนช่องทางการขาย">
+            <span class="gs-icon">🛒</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนช่องทางการขาย</div>
+              <div class="gs-desc">CP Axtra • True Coffee • CPF</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="brand" open>
+        <summary class="gs-acc-sum" title="กลยุทธ์ 3: แบรนด์ & POC ⭐"><span class="gs-acc-ico">🌿</span><span class="gs-acc-title">กลยุทธ์ 3: แบรนด์ & POC ⭐</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=brand" data-gs-key="strat_brand" title="แผนแบรนด์ & POC นำร่อง">
+            <span class="gs-icon">🌿</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนแบรนด์ & POC นำร่อง</div>
+              <div class="gs-desc">Green packs • Web • POC</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Songkhla_Infographic.html" data-gs-key="infographic" title="แผนที่ขยะ 77 จังหวัด">
+            <span class="gs-icon">🗺️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนที่ขยะ 77 จังหวัด</div>
+              <div class="gs-desc">คัดเลือกพื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item active" href="Khohong_PBAT_POC_Expansion.html" data-gs-key="poc_other" title="POC พื้นที่อื่นๆ">
+            <span class="gs-icon">🎯</span>
+            <div class="gs-label">
+              <div class="gs-name">POC พื้นที่อื่นๆ</div>
+              <div class="gs-desc">9 พื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Immersive_Timeline.html" data-gs-key="timeline" title="คอหงส์: ไทม์ไลน์เปิดตัวงาน">
+            <span class="gs-icon">📅</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: ไทม์ไลน์เปิดตัวงาน</div>
+              <div class="gs-desc">ลำดับงาน M0 → M7</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Launch_Dashboard.html" data-gs-key="dashboard" title="คอหงส์: แผนงาน & เช็กลิสต์">
+            <span class="gs-icon">📋</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนงาน & เช็กลิสต์</div>
+              <div class="gs-desc">แผนผังงาน 32 รายการ</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Map.html" data-gs-key="map" title="คอหงส์: แผนที่ & ทริป">
+            <span class="gs-icon">📍</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนที่ & ทริป</div>
+              <div class="gs-desc">14 จุดหลัก • 23–25 ธ.ค.</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Trip_Itinerary_24_27Dec.html" data-gs-key="trip_itinerary"
+            title="ตาราง: แผนการเดินทาง 24–27 ธ.ค.">
+            <span class="gs-icon">🚐</span>
+            <div class="gs-label">
+              <div class="gs-name">ตาราง: แผนการเดินทาง 24–27 ธ.ค.</div>
+              <div class="gs-desc">คิวราชการ/เอกชน • รถตู้</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Mayor_Projects.html" data-gs-key="mayor_projects"
+            title="คอหงส์: โครงการต่อเนื่องนายกฯ">
+            <span class="gs-icon">🏛️</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: โครงการต่อเนื่องนายกฯ</div>
+              <div class="gs-desc">6 โครงการจริง ทม.คอหงส์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Influencers_Experts.html" data-gs-key="influencers" title="อินฟลูเอนเซอร์ & วิทยากร">
+            <span class="gs-icon">🌟</span>
+            <div class="gs-label">
+              <div class="gs-name">อินฟลูเอนเซอร์ & วิทยากร</div>
+              <div class="gs-desc">16 ราย • สื่อสารแบรนด์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Posters.html" data-gs-key="posters" title="ชุดโปสเตอร์ PBAT">
+            <span class="gs-icon">🖼️</span>
+            <div class="gs-label">
+              <div class="gs-name">ชุดโปสเตอร์ PBAT</div>
+              <div class="gs-desc">8 แผ่น พร้อมพิมพ์ A3</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="circular">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"><span class="gs-acc-ico">♻️</span><span class="gs-acc-title">กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=circular" data-gs-key="strat_circular" title="แผนเศรษฐกิจหมุนเวียน">
+            <span class="gs-icon">♻️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนเศรษฐกิจหมุนเวียน</div>
+              <div class="gs-desc">PPP Plastic • แยกคืน • BOI/Carbon</div>
+            </div>
+          </a>
+        </div>
+      </details>
+<div class="gs-group-lbl">ข้อมูลอ้างอิง</div>
+      <a class="gs-item" href="Khohong_PBAT_Data_Methodology.html" data-gs-key="methodology" title="ที่มาและวิธีเก็บข้อมูล">
+        <span class="gs-icon">📚</span>
+        <div class="gs-label">
+          <div class="gs-name">ที่มาและวิธีเก็บข้อมูล</div>
+          <div class="gs-desc">ชั่งรถ • Open Data • สูตร</div>
+        </div>
+      </a>
+    </div>
+    <div class="gs-spacer"></div>
+    <div class="gs-footer">
+      <div class="gs-date-pill" title="วันเปิดตัว อาทิตย์ 24 ม.ค. 70">
+        <span class="gs-icon" style="font-size:15px;">🎉</span>
+        <div class="gs-label">
+          <div style="font-weight:600;">เปิดตัว 24 ม.ค. 70</div>
+          <div style="font-size:9.5px;opacity:0.85;">พบนายกฯ 23–25 ธ.ค. 69</div>
+        </div>
+      </div>
+      <button class="gs-pin-btn" onclick="toggleGlobalSidebar()" title="หุบ / กางแถบเมนูด้านซ้าย">
+        <span class="gs-icon" id="gsToggleIcon" style="font-size:14px;">◀</span>
+        <span class="gs-label" id="gsToggleText">หุบแถบเมนู</span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      function syncBtn() {
+        const c = document.body.classList.contains('gs-collapsed');
+        const ic = document.getElementById('gsToggleIcon');
+        const tx = document.getElementById('gsToggleText');
+        if (ic) ic.textContent = c ? '▶' : '◀';
+        if (tx) tx.textContent = c ? 'กางแถบเมนู' : 'หุบแถบเมนู';
+      }
+      if (localStorage.getItem('cppc_gs_collapsed') === '1') {
+        document.body.classList.add('gs-collapsed');
+      }
+      syncBtn();
+      window.toggleGlobalSidebar = function() {
+        document.body.classList.toggle('gs-collapsed');
+        localStorage.setItem('cppc_gs_collapsed', document.body.classList.contains('gs-collapsed') ? '1' : '0');
+        syncBtn();
+        setTimeout(() => {
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        }, 220);
+      };
+
+      // Grouped sidebar uses clean fixed 3-section structure (clear legacy flat order key if present)
+      try { localStorage.removeItem('cppc_gs_order_v1'); } catch (e) {}
+
+
+      // Sidebar Right-Edge Resizer (shared width across all pages)
+      (function() {
+        const W_KEY = 'cppc_gs_width_v1';
+        try {
+          const savedW = parseInt(localStorage.getItem(W_KEY), 10);
+          if (savedW >= 200 && savedW <= 440) document.documentElement.style.setProperty('--gs-w', savedW + 'px');
+        } catch (e) {}
+        if (document.getElementById('gsResizer')) return;
+        const r = document.createElement('div');
+        r.id = 'gsResizer';
+        r.className = 'gs-resizer';
+        r.title = 'ลากเพื่อขยาย/ย่อความกว้าง Sidebar (ดับเบิลคลิกเพื่อคืนค่าเริ่มต้น)';
+        document.body.appendChild(r);
+        let drag = false;
+        r.addEventListener('mousedown', e => {
+          if (document.body.classList.contains('gs-collapsed')) return;
+          drag = true; r.classList.add('resizing'); document.body.classList.add('gs-resizing'); e.preventDefault();
+        });
+        window.addEventListener('mousemove', e => {
+          if (!drag) return;
+          const w = Math.max(200, Math.min(440, e.clientX));
+          document.documentElement.style.setProperty('--gs-w', w + 'px');
+        });
+        window.addEventListener('mouseup', () => {
+          if (!drag) return;
+          drag = false; r.classList.remove('resizing'); document.body.classList.remove('gs-resizing');
+          const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gs-w'), 10);
+          if (cur >= 200 && cur <= 440) { try { localStorage.setItem(W_KEY, String(cur)); } catch (e) {} }
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        });
+        r.addEventListener('dblclick', () => {
+          document.documentElement.style.setProperty('--gs-w', '236px');
+          try { localStorage.removeItem(W_KEY); } catch (e) {}
+          window.dispatchEvent(new Event('resize'));
+        });
+      })();
+
+      // Apply saved Sidebar custom titles & ordering from Edit Mode
+      try {
+        const raw = localStorage.getItem('cppc_gs_custom_v1');
+        if (raw) {
+          const st = JSON.parse(raw);
+          const bt = document.querySelector('.gs-brand-title');
+          const bs = document.querySelector('.gs-brand-sub');
+          if (bt && st.brandTitle) bt.textContent = st.brandTitle;
+          if (bs && st.brandSub) bs.textContent = st.brandSub;
+          const nav = document.getElementById('gsNavList');
+          if (nav) {
+            if (st.stratOrder && st.stratOrder.length) {
+              const accMap = {};
+              const accs = Array.from(nav.querySelectorAll(':scope > details.gs-acc'));
+              accs.forEach(d => { accMap[d.getAttribute('data-strat')] = d; });
+              const refAnchor = accs.length ? accs[accs.length - 1].nextSibling : null;
+              st.stratOrder.forEach(sid => { if (accMap[sid]) nav.insertBefore(accMap[sid], refAnchor); });
+            }
+            if (st.stratTitles) {
+              Object.entries(st.stratTitles).forEach(([sid, title]) => {
+                const tEl = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > summary .gs-acc-title');
+                if (tEl && title) tEl.textContent = title;
+              });
+            }
+            if (st.itemOrders) {
+              const allItemsMap = {};
+              nav.querySelectorAll('a.gs-item[data-gs-key]').forEach(a => { allItemsMap[a.getAttribute('data-gs-key')] = a; });
+              Object.entries(st.itemOrders).forEach(([sid, keys]) => {
+                const body = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > .gs-acc-body');
+                if (!body) return;
+                keys.forEach(k => { if (allItemsMap[k]) body.appendChild(allItemsMap[k]); });
+              });
+            }
+            if (st.itemLabels) {
+              Object.entries(st.itemLabels).forEach(([k, lbl]) => {
+                const a = nav.querySelector('a.gs-item[data-gs-key="' + k + '"]');
+                if (!a) return;
+                const nm = a.querySelector('.gs-name');
+                const ds = a.querySelector('.gs-desc');
+                if (nm && lbl.name) { nm.textContent = lbl.name; a.title = lbl.name; }
+                if (ds && lbl.desc !== undefined) ds.textContent = lbl.desc;
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <div class="wrap">
+
+    <!-- ==================== VIEW A: OVERVIEW ==================== -->
+    <div id="overviewView">
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <div class="hero-kicker">🎯 แผนขยายผล POC กลยุทธ์ที่ 3 • พื้นที่เป้าหมายใหม่ 9 แห่งทั่วประเทศ (นอกเหนือจาก จ.สงขลา)</div>
+            <h1>POC พื้นที่อื่นๆ — เปรียบเทียบ 9 พื้นที่เป้าหมาย (นอก จ.สงขลา)</h1>
+            <p>ประเมินครบ 6 มิติ (ปริมาณขยะ • โครงการเดิม • กำลังซื้อ B2B • ความง่ายเข้าพื้นที่ • ระบบจัดการปลายทาง • ศักยภาพขยายผล) อ้างอิงยอดขยะทางการ คพ. ปี 2568 — <strong>คลิกวงกลมบนกราฟหรือการ์ดเพื่อดูรายละเอียด</strong></p>
+          </div>
+          <button onclick="window.print()" style="font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.16);color:#fff;cursor:pointer;">🖨️ พิมพ์ / PDF</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box" style="--kc:#15803d;">
+            <div class="kpi-lbl">🎯 พื้นที่เป้าหมาย POC</div>
+            <div class="kpi-val">9 พื้นที่</div>
+            <div class="kpi-sub">4 จ. เป้าหลัก WS1n + 5 เมืองศักยภาพสูง</div>
+          </div>
+          <div class="kpi-box" style="--kc:#dc2626;">
+            <div class="kpi-lbl">🔥 ขยะรวม 9 จังหวัดเป้าหมาย (คพ. 68)</div>
+            <div class="kpi-val">23,818 <span style="font-size:13px;">ตัน/วัน</span></div>
+            <div class="kpi-sub">คิดเป็น 31.3% ของขยะทั้งประเทศไทย (76,067t)</div>
+          </div>
+          <div class="kpi-box" style="--kc:#0284c7;">
+            <div class="kpi-lbl">🕸️ คะแนนเฉลี่ย 6 มิติ (คำนวณใหม่)</div>
+            <div class="kpi-val">77.8%</div>
+            <div class="kpi-sub">รวมมิติระบบจัดการปลายทาง &amp; การขยายผลแล้ว</div>
+          </div>
+          <div class="kpi-box" style="--kc:#b45309;">
+            <div class="kpi-lbl">🌿 โครงการเดิมที่ต่อยอดได้</div>
+            <div class="kpi-val">27 โครงการ</div>
+            <div class="kpi-sub">พื้นที่ละ 3 โครงการจริง พร้อมภาพประกอบทั้งหมด</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOP 3 FOCUS RECOMMENDATION BOX (FIRST 6 MONTHS) -->
+      <section style="background:#ffffff;border:2px solid #15803d;border-radius:16px;padding:18px 20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(21,128,61,0.10);">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:11.5px;font-weight:700;color:#15803d;">🏆 คำแนะนำสำหรับผู้บริหาร (คัดจาก 9 พื้นที่นอกสงขลา ไม่กระจายกำลังเกินไป)</div>
+            <h2 style="font-size:18px;color:#14532d;">โฟกัส 3 พื้นที่ใหม่นี้ก่อน → เป้ายอดขายเฉพาะพื้นที่ ~92.4 ลบ./ปี (~46.2 ลบ. ใน 6 เดือน)</h2>
+          </div>
+          <span style="font-size:11.5px;font-weight:700;padding:4px 12px;border-radius:999px;background:#dcfce7;color:#14532d;">+ ดีล CP Axtra ทั่วประเทศ 224 ลบ./ปี (แยกนับชัดเจน)</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+          <div onclick="openDetail('poc8')" style="cursor:pointer;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:13px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:14px;color:#4c1d95;">🥇 1. กรุงเทพฯ (โครงการไม่เทรวม)</strong>
+              <span style="font-size:11px;font-weight:700;color:#6d28d9;">87%</span>
+            </div>
+            <div style="font-size:12px;color:#3b2d54;margin-bottom:6px;">โซนนำร่องปทุมวัน/จุฬาฯ/อาคารเครือ CP เจาะ 2.5% ของถุงในพื้นที่ (แยกนับจากดีล CP Axtra ทั่วประเทศ 224 ลบ./ปี)</div>
+            <div style="font-size:12.5px;font-weight:700;color:#4c1d95;">💰 เป้าเฉพาะโซน ~55.0 ลบ./ปี (~622.4 ตัน/ปี)</div>
+          </div>
+          <div onclick="openDetail('poc2')" style="cursor:pointer;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:13px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:14px;color:#92400e;">🥈 2. สระบุรีแซนด์บ็อกซ์</strong>
+              <span style="font-size:11px;font-weight:700;color:#b45309;">85%</span>
+            </div>
+            <div style="font-size:12px;color:#5c3d12;margin-bottom:6px;">โครงสร้าง PPP ภาครัฐ–เอกชนพร้อมที่สุด ใกล้โรงงาน CPPC จัดซื้อผ่าน GPP ได้ เจาะ 2.5% ของถุงในพื้นที่</div>
+            <div style="font-size:12.5px;font-weight:700;color:#92400e;">💰 เป้าปีแรก ~17.1 ลบ./ปี (~177.0 ตัน/ปี)</div>
+          </div>
+          <div onclick="openDetail('poc1')" style="cursor:pointer;background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:12px;padding:13px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:14px;color:#0369a1;">🥉 3. เกาะสมุย Green Island</strong>
+              <span style="font-size:11px;font-weight:700;color:#0284c7;">84%</span>
+            </div>
+            <div style="font-size:12px;color:#0c4a6e;margin-bottom:6px;">พื้นที่เกาะปิด ค่าขนขยะข้ามฝั่งสูง + โรงแรม 4–5 ดาวกำลังซื้อสูง เจาะ 3.0% ของถุงในพื้นที่</div>
+            <div style="font-size:12.5px;font-weight:700;color:#0369a1;">💰 เป้าปีแรก ~20.3 ลบ./ปี (~206.9 ตัน/ปี)</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:11.5px;color:#5a6f63;">
+          ℹ️ <strong>สูตรคำนวณโปร่งใสทุกพื้นที่:</strong> <code>ขยะพื้นที่ POC (ตัน/วัน) × 10.5% (สัดส่วนถุง/ฟิล์ม) × 365 วัน × เป้าเจาะปีแรก (1–3%) × ราคาขายส่ง CPPC (80–100 บ./กก. ก่อน VAT)</code>
+        </div>
+      </section>
+
+      <!-- STRATEGY 3: 5-PART STANDARDIZED FRAMEWORK (NO "ฉากที่" LABELS!) -->
+      <section class="fw-card">
+        <div class="fw-head">
+          <div>
+            <h2 style="font-size:17.5px;color:#14532d;">📋 กรอบการนำเสนอ POC กลยุทธ์ที่ 3 (โครงสร้างมาตรฐาน 5 ส่วน)</h2>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="f-btn" onclick="toggleBlankTemplate()" id="btnTplToggle">📄 เปิดเทมเพลตเปล่า</button>
+            <button class="f-btn active" onclick="copyBlankTemplate()">📋 คัดลอกเทมเพลต</button>
+          </div>
+        </div>
+
+        <div class="fw-grid">
+          <div class="fw-step" style="--sc:#dc2626;">
+            <span class="fw-num">1</span>
+            <h4>🔥 ปัญหา &amp; ขนาดพื้นที่</h4>
+            <p>Infographic ปริมาณขยะจังหวัดเทียบพื้นที่ POC พร้อมสรุปปัญหาหลักและโอกาสสั้นๆ</p>
+            <div class="fw-tag">ตอบ: ขยะเยอะแค่ไหน &amp; ทำไมต้องทำ</div>
+          </div>
+          <div class="fw-step" style="--sc:#15803d;">
+            <span class="fw-num">2</span>
+            <h4>🌿 โครงการต่อเนื่องเดิม (3–5 โครงการ)</h4>
+            <p>ภาพจริง + สรุปที่มา, ปีที่เริ่ม, วัตถุประสงค์ และโอกาสต่อยอดถุง PBAT</p>
+            <div class="fw-tag">ตอบ: ต่อยอดจากอะไร ไม่เริ่มจากศูนย์</div>
+          </div>
+          <div class="fw-step" style="--sc:#0284c7;">
+            <span class="fw-num">3</span>
+            <h4>🛍️ สินค้า PBAT &amp; กลุ่มเป้าหมาย</h4>
+            <p>SVG Infographic แสดงประเภทถุง ไซส์ขายง่าย กลุ่มลูกค้าแรก และสัดส่วนปริมาณ</p>
+            <div class="fw-tag">ตอบ: ขายถุงแบบไหน ให้ใครก่อน</div>
+          </div>
+          <div class="fw-step" style="--sc:#d97706;">
+            <span class="fw-num">4</span>
+            <h4>🎯 แนวทางกลยุทธ์เฉพาะพื้นที่</h4>
+            <p>วิธีเข้าตีตลาดที่เหมาะกับบริบทจังหวัดนั้น พร้อมปลายทางขยะและจุดระวัง</p>
+            <div class="fw-tag">ตอบ: ต้องเดินเกมยังไงให้ปิดได้จริง</div>
+          </div>
+          <div class="fw-step" style="--sc:#7c3aed;">
+            <span class="fw-num">5</span>
+            <h4>🕸️ คะแนน 6 มิติ &amp; KPI</h4>
+            <p>กราฟใยแมงมุม (Spider Web) ประเมินครบ 6 มิติ พร้อมเกณฑ์วัดผลความสำเร็จ</p>
+            <div class="fw-tag">ตอบ: โอกาสสำเร็จกี่ % &amp; วัดผลยังไง</div>
+          </div>
+        </div>
+
+        <div class="tpl-box" id="blankTplBox">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <strong style="font-size:13.5px;color:#14532d;">📄 เทมเพลตมาตรฐาน 5 ส่วน (คัดลอกไปใช้กับพื้นที่ POC ใหม่ได้เลย)</strong>
+            <button class="f-btn active" style="padding:4px 12px;font-size:11.5px;" onclick="copyBlankTemplate()">📋 คัดลอกข้อความทั้งหมด</button>
+          </div>
+          <pre class="tpl-pre" id="blankTplText">[ชื่อโครงการ POC] — จ.[จังหวัด] (ภาค[ภาค])
+==================================================
+1. 🔥 ปัญหา & ขนาดพื้นที่
+• ขยะจังหวัด (คพ. ปี 68): [___] ตัน/วัน (อันดับ #___ ของไทย) | พื้นที่ POC: ~[___] ตัน/วัน
+• ปัญหาหลัก: [ระบุปัญหาขยะของพื้นที่นี้สั้นๆ]
+• โอกาสสำคัญ: [ระบุจุดแข็งที่ทำให้ PBAT ขายได้]
+
+2. 🌿 โครงการต่อเนื่องที่ทำอยู่แล้ว (3 โครงการ + ภาพประกอบ)
+1) [ชื่อโครงการ] | เริ่ม: [พ.ศ.] | ที่มา/วัตถุประสงค์: [___] | โอกาสต่อยอด PBAT: [___]
+2) [ชื่อโครงการ] | เริ่ม: [พ.ศ.] | ที่มา/วัตถุประสงค์: [___] | โอกาสต่อยอด PBAT: [___]
+3) [ชื่อโครงการ] | เริ่ม: [พ.ศ.] | ที่มา/วัตถุประสงค์: [___] | โอกาสต่อยอด PBAT: [___]
+
+3. 🛍️ สินค้า PBAT & กลุ่มเป้าหมายนำร่อง
+• ถุงขยะดำ PBAT ([ไซส์]): กลุ่มเป้าหมาย [___] (~[___] ตัน/วัน)
+• ถุงหูหิ้ว PBAT ([ไซส์]): กลุ่มเป้าหมาย [___] (~[___] ตัน/วัน)
+• ถุงม้วนปรุ / ถุงแก้ว ([ไซส์]): กลุ่มเป้าหมาย [___] (~[___] ตัน/วัน)
+
+4. 🎯 แนวทางกลยุทธ์เฉพาะพื้นที่
+• กลยุทธ์หลัก 1–3 ข้อที่เหมาะกับพื้นที่นี้โดยเฉพาะ
+• ปลายทางขยะที่เหมาะสม: [หมักปุ๋ย/ลดขยะเข้าบ่อ]
+• ข้อควรระวัง & วิธีรับมือ: [___]
+
+5. 🕸️ ประเมินโอกาสสำเร็จ 6 มิติ (Spider Web) & KPI
+• ปริมาณขยะ __% | โครงการเดิม __% | กำลังซื้อ B2B __% | เข้าพื้นที่ __% | ปลายทางขยะ __% | ขยายผล __% → รวม __%
+• KPI วัดผล: จำนวนองค์กร/ร้านค้า, ยอดขายถุง PBAT (กก./ด.), ตันขยะเปียกที่ลดเข้าบ่อ</pre>
+        </div>
+      </section>
+
+      <!-- Overview Infographic: Matrix + Ranking -->
+      <div class="infog-grid">
+        <div class="card" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px;">
+            <div>
+              <strong style="font-size:15px;color:var(--green-dark);">1. เทียบปริมาณขยะกับคะแนนโอกาสสำเร็จ 6 มิติ</strong>
+              <div style="font-size:11.5px;color:var(--muted);">แกนนอน = คะแนนโอกาสสำเร็จ (%) • แกนตั้ง = ขยะในพื้นที่ POC • <strong>คลิกวงกลมเพื่อเปิดรายละเอียด</strong></div>
+            </div>
+            <button class="mx-expand-btn" onclick="openMatrixModal()" title="ขยายกราฟเต็มจอสำหรับนำเสนอ">⛶ ขยายใหญ่</button>
+          </div>
+          <svg class="matrix-svg" id="matrixSvg" viewBox="0 0 560 330"></svg>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin-top:6px;justify-content:center;">
+            
+            <span><strong style="color:#0284c7;">●</strong> เกาะ/ท่องเที่ยว</span>
+            <span><strong style="color:#d97706;">●</strong> Sandbox / EEC</span>
+            <span><strong style="color:#7c3aed;">●</strong> เมืองใหญ่/มหาวิทยาลัย</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <div style="margin-bottom:10px;">
+            <strong style="font-size:15px;color:var(--green-dark);">2. จัดอันดับ 9 พื้นที่ (คำนวณจาก 6 มิติ Spider Web)</strong>
+            <div style="font-size:11.5px;color:var(--muted);">คลิกแถวใดก็ได้เพื่อดูกราฟใยแมงมุมและโครงการต่อเนื่องของพื้นที่นั้น</div>
+          </div>
+          <div class="rank-list" id="rankList"></div>
+        </div>
+      </div>
+
+      <!-- Filter + 10 POC Cards -->
+      <div class="sec-head">
+        <h2>3. รายละเอียด 9 พื้นที่เป้าหมาย (คลิกการ์ดเพื่อเปิดดูครบทั้ง 5 ส่วน)</h2>
+        <span class="sec-note">อ้างอิงฐานขยะ คพ. ปี 2568 (pcd.gdcatalog.go.th) &amp; แผน CPPC WS1n</span>
+      </div>
+
+      <div class="filter-bar">
+        <button class="f-btn active" onclick="filterPoc('all', this)">📋 ทั้งหมด (9)</button>
+        <button class="f-btn" onclick="filterPoc('go', this)">🟢 ลุยก่อน Go Now (3)</button>
+        <button class="f-btn" onclick="filterPoc('ws1n', this)">⭐ เป้าหลัก WS1n (4)</button>
+        <button class="f-btn" onclick="filterPoc('island', this)">🏝️ เกาะ &amp; ท่องเที่ยว (4)</button>
+        <button class="f-btn" onclick="filterPoc('city', this)">🏙️ เมือง &amp; มหาวิทยาลัย (3)</button>
+        <button class="f-btn" onclick="filterPoc('sandbox', this)">🏭 Sandbox &amp; EEC (2)</button>
+      </div>
+
+      <div class="poc-grid" id="pocGrid"></div>
+    </div>
+
+    <!-- ==================== VIEW B: DETAIL VIEW ==================== -->
+    <div id="detailView">
+      <div class="detail-nav">
+        <button class="btn-back" onclick="showOverview()">← กลับหน้ารวม 9 POC</button>
+        <div class="quick-pills" id="quickPills"></div>
+      </div>
+      <div id="detailContent"></div>
+    </div>
+
+  </div>
+
+  <!-- Fullscreen Matrix Zoom Modal -->
+  <div class="mx-modal" id="mxModal" onclick="if(event.target===this) closeMatrixModal()">
+    <div class="mx-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+        <div>
+          <strong style="font-size:18px;color:#14532d;">📊 เทียบปริมาณขยะกับคะแนนโอกาสสำเร็จ 6 มิติ (มุมมองขยายใหญ่)</strong>
+          <div style="font-size:12.5px;color:#5a6f63;">คลิกวงกลมใดก็ได้เพื่อปิดกราฟและเข้าดูรายละเอียดพื้นที่ POC นั้นทันที</div>
+        </div>
+        <button class="f-btn" onclick="closeMatrixModal()" style="font-weight:700;">✕ ปิดหน้าต่าง (ESC)</button>
+      </div>
+      <svg class="matrix-svg" id="matrixSvgLarge" viewBox="0 0 880 490"></svg>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:#3d5547;margin-top:10px;justify-content:center;">
+        
+        <span><strong style="color:#0284c7;">●</strong> เกาะ/ท่องเที่ยว</span>
+        <span><strong style="color:#d97706;">●</strong> Sandbox / EEC</span>
+        <span><strong style="color:#7c3aed;">●</strong> เมืองใหญ่/มหาวิทยาลัย</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POCS = [{"id": "poc8", "num": 1, "img1": "assets/poc/poc8_2.jpg", "cap1": "กรุงเทพมหานคร — ตลาดขยะอันดับ 1 ของไทย (13,254 ตัน/วัน)", "img2": "assets/poc/poc8.jpg", "cap2": "จุฬาลงกรณ์มหาวิทยาลัย — ต้นแบบ Chula Zero Waste ลดถุงได้ 87%", "name": "กรุงเทพฯ (โครงการไม่เทรวม)", "short": "กรุงเทพฯ (ไม่เทรวม)", "province": "กรุงเทพมหานคร", "region": "กรุงเทพฯ", "cat": "city", "cat_label": "🔥 #1 ประเทศ · กทม.", "ws1n": false, "prov_rank": 1, "prov_tons": 13254, "poc_tons": 650, "pbat_tons": 180, "pbat_est": "~2,800+ ตัน/ปี (CP Axtra + กทม.)", "timeline": "1–6 เดือน", "scores": {"vol": 100, "proj": 86, "b2b": 98, "access": 76, "eol": 68, "scale": 96}, "problem_short": "กทม. มีขยะมากถึง 13,254 ตัน/วัน (17.4% ของทั้งประเทศ) ครึ่งหนึ่งเป็นเศษอาหารที่ปนกับถุงพลาสติกทำให้คัดแยกยาก", "opp_short": "นโยบาย กทม. 'บ้านนี้ไม่เทรวม' ลดค่าธรรมเนียมขยะให้คนที่แยกเศษอาหาร + มีดีลยักษ์ในเครือ CP (CP Axtra 2,800 ตัน/ปี ≈ 224 ลบ.)", "bag_items": [{"type": "roll", "name": "ถุงม้วนปรุ PBAT (ดีลหลัก!)", "sizes": "8×12\" • 10×15\"", "target": "โซนผักผลไม้ Makro & Lotus's ทั่ว กทม. (2,800 ตัน/ปี)", "pct": 58, "est": "~2,800 ตัน/ปี"}, {"type": "trash", "name": "ถุงขยะแยกเศษอาหาร 'ไม่เทรวม'", "sizes": "18×20\" • 24×28\" • 30×34\"", "target": "คอนโด, ห้าง, อาคารสำนักงานเครือ CP, จุฬาฯ", "pct": 30, "est": "~55 ตัน/วัน"}, {"type": "carrier", "name": "ถุงแก้ว & ถุงหูหิ้ว", "sizes": "16–22 oz • 8×16\"", "target": "True Coffee (600k บ./ปี) & โรงอาหารจุฬาฯ", "pct": 12, "est": "~22 ตัน/วัน"}], "projects": [{"title": "โครงการ กทม. 'บ้านนี้ไม่เทรวม' (ลดค่าธรรมเนียมขยะ)", "img": "assets/poc/proj/poc8_p1_real.jpg", "img_badge": "✅ ภาพข่าวจริง ThaiPBS", "started": "พ.ศ. 2566 – ปัจจุบัน", "origin": "กทม. เปิดลงทะเบียนบ้าน/คอนโดที่แยกเศษอาหารเพื่อรับส่วนลดค่าธรรมเนียมเก็บขยะรายเดือน", "opp": "ทำแพ็กถุง PBAT 'คู่บ้านไม่เทรวม' วางขายใน Lotus's / 7-Eleven ให้คนเมืองแยกเศษอาหารได้สะอาดไม่เลอะถัง", "link": "https://greener.bangkok.go.th/"}, {"title": "Chula Zero Waste (จุฬาลงกรณ์มหาวิทยาลัย)", "img": "assets/poc/proj/poc8_p2_real.jpg", "img_badge": "✅ โลโก้ Chula Zero Waste", "img_fit": "contain", "started": "พ.ศ. 2560 – ปัจจุบัน", "origin": "จุฬาฯ ทำมาตรการลดถุงพลาสติกได้ถึง 87% และมีจุดคัดแยกเศษอาหารในโรงอาหารทุกคณะ", "opp": "ใช้ถุงขยะ PBAT รองถังเศษอาหารในโรงอาหารจุฬาฯ และอาคารย่านสยาม–ปทุมวัน", "link": "https://www.chula.ac.th/"}, {"title": "CP Axtra & True Coffee Green Packaging (ในเครือ CP)", "img": "assets/poc/proj/poc8_p3_real.jpg", "img_badge": "✅ ภาพจริง AXTRA Green Together", "started": "พ.ศ. 2568 – ปัจจุบัน", "origin": "แผน WS1n วางเป้าหมายเปลี่ยนถุงม้วนปรุ Makro/Lotus's (2,800 ตัน/ปี) และถุงแก้ว True Coffee เป็น PBAT", "opp": "เป็นโครงการปิดยอดขายใหญ่ที่สุด (คิดเป็น 56% ของเป้า 400 ล้านบาทใน 6 เดือนแรก)", "link": "Khohong_PBAT_Project_Overview.html"}], "strategy": ["ใช้กลยุทธ์ 'ในเครือ CP นำร่องก่อน': เร่งปิดดีลถุงม้วนปรุ CP Axtra และ True Coffee เพื่อสร้างยอดขายหลักทันที", "เกาะกระแส 'บ้านนี้ไม่เทรวม' ของ กทม. โดยทำถุงขยะ PBAT แพ็กเล็กสำหรับคอนโดวางขายใน Lotus's และ 7-Eleven", "เริ่มพื้นที่เขตปทุมวัน (จุฬาฯ + อาคารเครือ CP) เป็นจุดเก็บข้อมูลก่อนเสนอขยายระดับมหานคร"], "eol": "ส่งเศษอาหาร+ถุง PBAT เข้าระบบรถเก็บขยะแยกประเภท (รถสีเขียว) ของ กทม. เพื่อนำไปทำปุ๋ยอินทรีย์ที่ศูนย์กำจัดขยะอ่อนนุช/หนองแขม", "risk": "การจัดซื้อตรงกับ กทม. ใช้เวลานาน → เริ่มจากขายผ่านเครือ CP และนิติบุคคลคอนโด/ห้างเอกชนก่อน", "success": 87, "tam_day": 68.2, "tam_yr": 24893, "cap_pct": 2.5, "bag_rows": [{"type": "roll", "name": "ถุงม้วนปรุ PBAT (ดีลหลัก!)", "sizes": "8×12\" • 10×15\"", "target": "โซนผักผลไม้ Makro & Lotus's ทั่ว กทม. (2,800 ตัน/ปี)", "pct": 58, "tam_yr": 14438, "som_yr": 361.0, "som_mo_kg": 30083, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 28.88}, {"type": "trash", "name": "ถุงขยะแยกเศษอาหาร 'ไม่เทรวม'", "sizes": "18×20\" • 24×28\" • 30×34\"", "target": "คอนโด, ห้าง, อาคารสำนักงานเครือ CP, จุฬาฯ", "pct": 30, "tam_yr": 7468, "som_yr": 186.7, "som_mo_kg": 15558, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 18.67}, {"type": "carrier", "name": "ถุงแก้ว & ถุงหูหิ้ว", "sizes": "16–22 oz • 8×16\"", "target": "True Coffee (600k บ./ปี) & โรงอาหารจุฬาฯ", "pct": 12, "tam_yr": 2987, "som_yr": 74.7, "som_mo_kg": 6225, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 7.47}], "som_t_yr": 622.4, "rev_m": 55.0, "rev_6m": 27.5, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 650 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 24,893 ตัน/ปี × เป้าเจาะปีแรก 2.5% = 622.4 ตัน/ปี (เฉพาะโซนนำร่อง กทม. ไม่เทรวม • ไม่นับรวมดีล CP Axtra ทั่วประเทศ 2,800 ตัน/ปี ≈ 224 ลบ./ปี)", "tier": "go", "tier_label": "🟢 ลุยก่อน (Go Now)", "tier_color": "#15803d", "tier_bg": "#dcfce7"}, {"id": "poc2", "num": 2, "img1": "assets/poc/poc2.jpg", "cap1": "จ.สระบุรี — เมืองต้นแบบคาร์บอนต่ำแห่งแรกของไทย", "img2": "assets/poc/poc2_2.jpg", "cap2": "พระพุทธบาท สระบุรี — ชุมชนท้องถิ่นและเครือข่าย อปท.", "name": "สระบุรีแซนด์บ็อกซ์ Low Carbon City (จ.สระบุรี)", "short": "สระบุรีแซนด์บ็อกซ์", "province": "สระบุรี", "region": "ภาคกลาง", "cat": "sandbox", "cat_label": "🏭 Sandbox · WS1n", "ws1n": true, "prov_rank": 40, "prov_tons": 623, "poc_tons": 185, "pbat_tons": 18, "pbat_est": "~18 ตัน/วัน (อปท. & นิคมฯ)", "timeline": "3–6 เดือน", "scores": {"vol": 58, "proj": 96, "b2b": 84, "access": 94, "eol": 92, "scale": 86}, "problem_short": "จังหวัดมีขยะ 623 ตัน/วัน และเป็นฐานอุตสาหกรรมปูนซีเมนต์ที่ต้องลดการปล่อยก๊าซเรือนกระจกตามเป้า Net Zero", "opp_short": "มีโครงสร้างความร่วมมือรัฐ–เอกชน (Saraburi Sandbox) พร้อมที่สุดในประเทศ + ใกล้โรงงาน CPPC และมีฐานโรงงานเครือ CP ในพื้นที่", "bag_items": [{"type": "trash", "name": "ถุงรองถังขยะเปียก PBAT", "sizes": "30×34\" • 24×28\"", "target": "อปท. ทั้งจังหวัด (จัดซื้อ GPP) & โรงอาหารนิคมฯ", "pct": 58, "est": "~10.5 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ตลาดสด ทม.สระบุรี, ตลาดชุมชนแก่งคอย–มวกเหล็ก", "pct": 25, "est": "~4.5 ตัน/วัน"}, {"type": "roll", "name": "ฟิล์ม & ถุง B2B โรงงาน", "sizes": "สเปกสั่งผลิต B2B", "target": "โรงงานในเครือ TCMA & โรงงานอาหารเครือ CP สระบุรี", "pct": 17, "est": "~3.0 ตัน/วัน"}], "projects": [{"title": "Saraburi Sandbox (เมืองต้นแบบคาร์บอนต่ำแห่งแรกของไทย)", "img": "assets/poc/proj/poc2_p1_real.jpg", "img_badge": "✅ ภาพจริง Saraburi Sandbox", "started": "พ.ศ. 2566 – 2573", "origin": "ความร่วมมือ จ.สระบุรี × สมาคมปูนซีเมนต์ไทย (TCMA) × ภาคเอกชน ทำเมืองต้นแบบเศรษฐกิจหมุนเวียน", "opp": "นำถุง PBAT (มอก. 17088) เข้าเป็นโครงการย่อยในหมวดจัดการขยะชุมชนและอุตสาหกรรมของ Sandbox ทันที", "link": "https://thaipublica.org/"}, {"title": "ถังขยะเปียกลดโลกร้อน & ธนาคารขยะครบทุก อปท.", "img": "assets/poc/proj/poc2_p2.jpg", "img_badge": "✅ ภาพจริงธนาคารขยะ อปท.", "started": "พ.ศ. 2562 – ปัจจุบัน", "origin": "จังหวัดผลักดันการแยกขยะเปียกและธนาคารขยะครบทุก อปท. เพื่อขึ้นทะเบียนคาร์บอนเครดิต T-VER", "opp": "ใช้ถุง PBAT รองถังเศษอาหารในหน่วยงานรัฐและตลาด ช่วยให้แยกขยะเปียกได้สะอาดและนับยอด T-VER ง่ายขึ้น", "link": "https://cc.dla.go.th/pub/abousUs.do"}, {"title": "เกษตรสีเขียว & ฐานธุรกิจเครือ CP อ.มวกเหล็ก–แก่งคอย", "img": "assets/poc/proj/poc2_p3.jpg", "img_badge": "✅ ภาพจริงอ.มวกเหล็ก สระบุรี", "started": "ดำเนินการต่อเนื่อง", "origin": "พื้นที่สระบุรีมีทั้งฟาร์มเกษตร โรงงานอาหารเครือ CP และแหล่งท่องเที่ยวเชิงเกษตรมวกเหล็ก", "opp": "นำร่องใช้จริงในโรงอาหารโรงงานเครือ CP ในสระบุรีเป็นจุดแรก แล้วนำปุ๋ยหมักกลับไปใช้ในพื้นที่เกษตร", "link": "Khohong_PBAT_Project_Overview.html"}], "strategy": ["ใช้กลยุทธ์ 'เข้าผ่านคณะทำงาน PPP': ยื่นข้อเสนอเข้าโต๊ะทำงาน Saraburi Sandbox โดยตรงเพื่อให้จังหวัดช่วยรับรองมาตรฐาน", "ใช้สิทธิ์จัดซื้อสีเขียวภาครัฐ (GPP / บัญชีนวัตกรรม) ให้ อปท. ในสระบุรีจัดซื้อถุงขยะ PBAT ได้ถูกต้องตามระเบียบ", "เปิดโรงงานและโรงอาหารเครือ CP ในสระบุรีเป็นจุดทดสอบใช้งานจริงเพื่อเก็บตัวเลขโชว์พันธมิตร TCMA"], "eol": "ส่งเข้าโครงการถังขยะเปียกลดโลกร้อนและจุดหมักปุ๋ยของ อปท. ที่มีครบทุกตำบล เพื่อนำไปคำนวณคาร์บอนเครดิต T-VER", "risk": "ยอดขยะจังหวัดไม่ใหญ่เท่าเมืองท่องเที่ยวหลัก (623t/วัน) → วางเป้าหมายเป็น 'ต้นแบบเชิงนโยบาย PPP' เพื่อขยายสู่จังหวัดอุตสาหกรรมอื่นในภาคกลาง", "success": 85, "tam_day": 19.4, "tam_yr": 7081, "cap_pct": 2.5, "bag_rows": [{"type": "trash", "name": "ถุงรองถังขยะเปียก PBAT", "sizes": "30×34\" • 24×28\"", "target": "อปท. ทั้งจังหวัด (จัดซื้อ GPP) & โรงอาหารนิคมฯ", "pct": 58, "tam_yr": 4107, "som_yr": 102.7, "som_mo_kg": 8558, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 10.27}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ตลาดสด ทม.สระบุรี, ตลาดชุมชนแก่งคอย–มวกเหล็ก", "pct": 25, "tam_yr": 1770, "som_yr": 44.2, "som_mo_kg": 3683, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 4.42}, {"type": "roll", "name": "ฟิล์ม & ถุง B2B โรงงาน", "sizes": "สเปกสั่งผลิต B2B", "target": "โรงงานในเครือ TCMA & โรงงานอาหารเครือ CP สระบุรี", "pct": 17, "tam_yr": 1204, "som_yr": 30.1, "som_mo_kg": 2508, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 2.41}], "som_t_yr": 177.0, "rev_m": 17.1, "rev_6m": 8.6, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 185 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 7,081 ตัน/ปี × เป้าเจาะปีแรก 2.5% = 177.0 ตัน/ปี", "tier": "go", "tier_label": "🟢 ลุยก่อน (Go Now)", "tier_color": "#15803d", "tier_bg": "#dcfce7"}, {"id": "poc1", "num": 3, "img1": "assets/poc/poc1.jpg", "cap1": "เกาะสมุย — แหล่งท่องเที่ยวเกาะระดับโลก จ.สุราษฎร์ธานี", "img2": "assets/poc/poc1_2.jpg", "cap2": "จ.สุราษฎร์ธานี — เมืองท่าเชื่อมเกาะสมุย พะงัน และเกาะเต่า", "name": "เกาะสมุย Green Island (จ.สุราษฎร์ธานี)", "short": "เกาะสมุย", "province": "สุราษฎร์ธานี", "region": "ภาคใต้", "cat": "island", "cat_label": "🏝️ เกาะท่องเที่ยว · WS1n", "ws1n": true, "prov_rank": 14, "prov_tons": 1368, "poc_tons": 180, "pbat_tons": 20, "pbat_est": "~20 ตัน/วัน (โรงแรม & ตลาดเกาะ)", "timeline": "3–6 เดือน", "scores": {"vol": 76, "proj": 88, "b2b": 92, "access": 82, "eol": 78, "scale": 88}, "problem_short": "เกาะสมุยมีขยะวันละ ~180 ตัน และขยะตกค้างสะสมบนเกาะจำนวนมาก ค่าขนขยะลงเรือข้ามฝั่งสูงกว่า 1,500–2,000 บาท/ตัน", "opp_short": "มีโรงแรม 4–5 ดาวกว่า 600 แห่งที่รับนักท่องเที่ยวยุโรป กำลังซื้อสูงและต้องการใบรับรอง ESG + มี Makro/Lotus's บนเกาะพร้อมช่วยกระจายของ", "bag_items": [{"type": "trash", "name": "ถุงขยะดำ PBAT 3 ไซส์", "sizes": "30×34\" • 24×28\" • 18×20\"", "target": "โรงแรมและรีสอร์ต 4–5 ดาวทั่วเกาะสมุย (>600 แห่ง)", "pct": 62, "est": "~12.5 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ถนนคนเดินบ่อผุด (Fisherman's Village), ตลาดเฉวง", "pct": 28, "est": "~5.5 ตัน/วัน"}, {"type": "roll", "name": "ถุงม้วนปรุ / รองถังเปียก", "sizes": "8×12\" • 30×40\"", "target": "Makro/Lotus's สมุย & ครัวโรงแรมแยกเศษอาหาร", "pct": 10, "est": "~2.0 ตัน/วัน"}], "projects": [{"title": "Samui Green Island & Low Carbon Tourism", "img": "assets/poc/proj/poc1_p1.jpg", "img_badge": "✅ ภาพจริงเกาะสมุย", "started": "พ.ศ. 2565 – ปัจจุบัน", "origin": "ทน.เกาะสมุยร่วมกับ ททท. และสมาคมท่องเที่ยว ดันสมุยเป็นเกาะท่องเที่ยวคาร์บอนต่ำระดับโลก", "opp": "นำถุง PBAT เข้าเป็นมาตรฐานแนะนำของโรงแรมสีเขียว (Green Hotel) บนเกาะสมุย", "link": "https://www.kohsamuicity.go.th/"}, {"title": "โครงการจัดการขยะตกค้างและขนขยะข้ามฝั่ง", "img": "assets/poc/proj/poc1_p2_real.jpg", "img_badge": "✅ ภาพข่าวจริงขยะสมุย (ThaiPBS)", "started": "พ.ศ. 2563 – ปัจจุบัน", "origin": "ทน.เกาะสมุยแก้ปัญหาขยะสะสมหน้าเตาเผาเดิมที่มีข้อจำกัดพื้นที่บนเกาะ", "opp": "แยกเศษอาหารใส่ถุง PBAT หมักปุ๋ยในรีสอร์ต/ฟาร์มบนเกาะ ลดน้ำหนักขยะเปียกที่ต้องขนข้ามเรือได้ทันที", "link": "https://www.pcd.go.th/"}, {"title": "เครือข่ายเกาะพะงัน–เกาะเต่าลดขยะพลาสติก", "img": "assets/poc/proj/poc1_p3.jpg", "img_badge": "✅ ภาพจริงเกาะเต่า", "started": "พ.ศ. 2564 – ปัจจุบัน", "origin": "กลุ่มผู้ประกอบการดำน้ำและรีสอร์ตเกาะพะงัน–เกาะเต่ารณรงค์งดถุงพลาสติกใช้ครั้งเดียว", "opp": "เมื่อสมุยสำเร็จ สามารถส่งต่อสินค้าผ่านเรือเฟอร์รี่ขยายสู่เกาะพะงันและเกาะเต่าในเครือข่ายเดียวกัน", "link": "https://www.tatnewsthai.org/"}], "strategy": ["ใช้กลยุทธ์ 'ฝากขนส่งผ่านเครือ CP': รวมรอบส่งถุง PBAT มากับรถส่งสินค้าของ Makro / Lotus's เกาะสมุย เพื่อตัดต้นทุนค่าเรือเฟอร์รี่", "ขายเป็นแพ็กเกจ 'Green Hotel Starter Kit' (ถุงขยะ 3 ไซส์ 18×20\", 24×28\", 30×34\" + ใบรับรอง ISO 17088 ให้โรงแรมติดโชว์ลูกค้าต่างชาติ)", "จัดจุดเปิดตัวที่ถนนคนเดินบ่อผุด (Fisherman's Village) สร้างภาพลักษณ์ระดับนานาชาติ"], "eol": "แยกเศษอาหาร+ถุง PBAT ส่งเข้าบ่อหมักปุ๋ยในพื้นที่สวนมะพร้าว/รีสอร์ตบนเกาะ เพื่อลดการขนขยะเปียกข้ามฝั่ง", "risk": "ค่าขนส่งข้ามเกาะและต้องคุมสต็อกไม่ให้ชื้นจากไอทะเล → เก็บในคลังควบคุมความชื้นและใช้ระบบหมุนสต็อกเข้าก่อน-ออกก่อน (FIFO 6 เดือน)", "success": 84, "tam_day": 18.9, "tam_yr": 6898, "cap_pct": 3.0, "bag_rows": [{"type": "trash", "name": "ถุงขยะดำ PBAT 3 ไซส์", "sizes": "30×34\" • 24×28\" • 18×20\"", "target": "โรงแรมและรีสอร์ต 4–5 ดาวทั่วเกาะสมุย (>600 แห่ง)", "pct": 62, "tam_yr": 4277, "som_yr": 128.3, "som_mo_kg": 10692, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 12.83}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ถนนคนเดินบ่อผุด (Fisherman's Village), ตลาดเฉวง", "pct": 28, "tam_yr": 1931, "som_yr": 57.9, "som_mo_kg": 4825, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 5.79}, {"type": "roll", "name": "ถุงม้วนปรุ / รองถังเปียก", "sizes": "8×12\" • 30×40\"", "target": "Makro/Lotus's สมุย & ครัวโรงแรมแยกเศษอาหาร", "pct": 10, "tam_yr": 690, "som_yr": 20.7, "som_mo_kg": 1725, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 1.66}], "som_t_yr": 206.9, "rev_m": 20.3, "rev_6m": 10.1, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 180 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 6,898 ตัน/ปี × เป้าเจาะปีแรก 3.0% = 206.9 ตัน/ปี", "tier": "go", "tier_label": "🟢 ลุยก่อน (Go Now)", "tier_color": "#15803d", "tier_bg": "#dcfce7"}, {"id": "poc7", "num": 4, "img1": "assets/poc/poc7.jpg", "cap1": "เมืองเชียงใหม่ — ศูนย์กลางการท่องเที่ยวและตลาดถนนคนเดินภาคเหนือ", "img2": "assets/poc/poc7_2.jpg", "cap2": "ดอยสุเทพ & โซน มช. — พื้นที่นำร่อง CMU Zero Waste", "name": "เชียงใหม่เมืองนิเวศ — มช. • นิมมาน • ท่าแพ (จ.เชียงใหม่)", "short": "เชียงใหม่–มช.", "province": "เชียงใหม่", "region": "ภาคเหนือ", "cat": "city", "cat_label": "🎓 เมืองมหาวิทยาลัย", "ws1n": false, "prov_rank": 10, "prov_tons": 1523, "poc_tons": 380, "pbat_tons": 40, "pbat_est": "~40 ตัน/วัน (เมือง+มช.+รพ.)", "timeline": "4–6 เดือน", "scores": {"vol": 82, "proj": 88, "b2b": 80, "access": 60, "eol": 86, "scale": 82}, "problem_short": "จ.เชียงใหม่มีขยะ 1,523 ตัน/วัน (อันดับ 10 ประเทศ) โซนเมือง–มช.–นิมมานมีขยะอาหารและถุงพลาสติกจากนักท่องเที่ยวและหอพักหนาแน่น", "opp_short": "โครงสร้างเหมือนคอหงส์–ม.อ. 100% (มี มช. + รพ.มหาราชฯ + ถนนคนเดิน + คาเฟ่นิมมาน) และ มช. มีโรงหมักก๊าซชีวภาพรองรับอยู่แล้ว", "bag_items": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "รพ.มหาราชนครเชียงใหม่, โรงอาหาร มช., โรงแรมนิมมาน", "pct": 48, "est": "~19 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "กาดหน้า มช., ถนนคนเดินท่าแพ–วัวลาย, กาดต้นพยอม", "pct": 37, "est": "~15 ตัน/วัน"}, {"type": "roll", "name": "ถุงแก้ว & ถุงคาเฟ่", "sizes": "16–22 oz", "target": "ร้านกาแฟโซนนิมมาน–ช้างคลาน (>500 ร้าน)", "pct": 15, "est": "~6 ตัน/วัน"}], "projects": [{"title": "CMU Zero Waste & โรงหมักก๊าซชีวภาพ (ม.เชียงใหม่)", "img": "assets/poc/proj/poc7_p1_real.jpg", "img_badge": "✅ ภาพจริง CMU Zero Waste", "started": "พ.ศ. 2561 – ปัจจุบัน", "origin": "มช. สร้างศูนย์จัดการขยะครบระบบ แยกเศษอาหารเข้าโรงหมักก๊าซชีวภาพและผลิตปุ๋ยอินทรีย์เอง", "opp": "นำถุง PBAT เข้าใช้ในโรงอาหาร มช. และกาดหน้า มช. ส่งเข้าศูนย์จัดการขยะ มช. ได้ทันที", "link": "https://www.cmu.ac.th/"}, {"title": "ถนนคนเดินท่าแพ–วัวลาย & ทน.เชียงใหม่แยกขยะเปียก", "img": "assets/poc/proj/poc7_p2.jpg", "img_badge": "✅ ภาพจริงประตูท่าแพ", "started": "พ.ศ. 2563 – ปัจจุบัน", "origin": "ทน.เชียงใหม่ตั้งจุดคัดแยกขยะ 4 ประเภทตลอดแนวถนนคนเดินและตลาดสดในเขตเทศบาล", "opp": "ทำแคมเปญ 'ถนนคนเดินท่าแพใช้ถุง PBAT' คล้ายหลาดสายเตราะ เพื่อเจาะกลุ่มนักท่องเที่ยวทั้งไทยและต่างชาติ", "link": "https://www.cmcity.go.th/"}, {"title": "เครือข่ายคาเฟ่และโรงแรมสีเขียวนิมมาน", "img": "assets/poc/proj/poc7_p3.jpg", "img_badge": "✅ ภาพจริงย่านนิมมาน", "started": "พ.ศ. 2564 – ปัจจุบัน", "origin": "ผู้ประกอบการร้านกาแฟและบูติกโฮเทลในเชียงใหม่ตื่นตัวเรื่องลดขยะพลาสติกและฝุ่น PM2.5 สูง", "opp": "ขายถุงแก้ว PBAT และถุงขยะ 24×28\" ให้กลุ่มคาเฟ่–โรงแรมที่พร้อมจ่ายเพื่อภาพลักษณ์รักษ์โลก", "link": "https://www.tatnewsthai.org/"}], "strategy": ["ใช้กลยุทธ์ 'คัดลอกโมเดลคอหงส์–ม.อ. 100%': เริ่มจากโรงอาหาร มช. + กาดหน้า มช. + ทต.สุเทพ ก่อนขยายเข้าตัวเมือง", "จับคู่สินค้า 'ถุงแก้ว PBAT + ถุงขยะดำ' เจาะกลุ่มคาเฟ่นิมมานที่มีความหนาแน่นสูงที่สุดในภาคเหนือ", "กระจายสินค้าผ่านศูนย์กระจายสินค้า CP Axtra เชียงใหม่ เพื่อลดค่าขนส่งระยะไกลจากภาคกลาง"], "eol": "ส่งเศษอาหาร+ถุง PBAT เข้าศูนย์จัดการขยะและระบบหมักปุ๋ยของ มช. และจุดแยกขยะอินทรีย์ของ ทน.เชียงใหม่", "risk": "ค่าขนส่งจากโรงงานภาคกลางสูง → รวมเที่ยวส่งกับ Makro เชียงใหม่ (มีสาขาใหญ่รองรับโซนเหนือ)", "success": 80, "tam_day": 39.9, "tam_yr": 14564, "cap_pct": 2.0, "bag_rows": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "รพ.มหาราชนครเชียงใหม่, โรงอาหาร มช., โรงแรมนิมมาน", "pct": 48, "tam_yr": 6991, "som_yr": 139.8, "som_mo_kg": 11650, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 13.98}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "กาดหน้า มช., ถนนคนเดินท่าแพ–วัวลาย, กาดต้นพยอม", "pct": 37, "tam_yr": 5389, "som_yr": 107.8, "som_mo_kg": 8983, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 10.78}, {"type": "roll", "name": "ถุงแก้ว & ถุงคาเฟ่", "sizes": "16–22 oz", "target": "ร้านกาแฟโซนนิมมาน–ช้างคลาน (>500 ร้าน)", "pct": 15, "tam_yr": 2185, "som_yr": 43.7, "som_mo_kg": 3642, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 3.5}], "som_t_yr": 291.3, "rev_m": 28.3, "rev_6m": 14.1, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 380 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 14,564 ตัน/ปี × เป้าเจาะปีแรก 2.0% = 291.3 ตัน/ปี", "tier": "next", "tier_label": "🟡 เตรียมขยาย (Next Wave)", "tier_color": "#b45309", "tier_bg": "#fef3c7"}, {"id": "poc6", "num": 5, "img1": "assets/poc/poc6.jpg", "cap1": "เมืองพัทยา จ.ชลบุรี — ศูนย์รวมโรงแรมและท่องเที่ยว EEC", "img2": "assets/poc/poc6_2.jpg", "cap2": "หาดบางแสน (ทม.แสนสุข) — เทศบาลต้นแบบชายหาดปลอดโฟม", "name": "ชลบุรี EEC — พัทยา • บางแสน • ศรีราชา (จ.ชลบุรี)", "short": "ชลบุรี–พัทยา EEC", "province": "ชลบุรี", "region": "ภาคตะวันออก", "cat": "sandbox", "cat_label": "🔥 #2 ประเทศ · EEC", "ws1n": false, "prov_rank": 2, "prov_tons": 3520, "poc_tons": 1250, "pbat_tons": 130, "pbat_est": "~130 ตัน/วัน (ใหญ่สุดนอก กทม.)", "timeline": "4–9 เดือน", "scores": {"vol": 96, "proj": 76, "b2b": 88, "access": 66, "eol": 64, "scale": 84}, "problem_short": "จ.ชลบุรีมีขยะมากเป็นอันดับ 2 ของประเทศ (3,520 ตัน/วัน) ทั้งจากท่องเที่ยวพัทยา–บางแสน และชุมชนรอบนิคมอุตสาหกรรม EEC", "opp_short": "มีทั้ง B2G (ทม.แสนสุขต้นแบบชายหาด), B2B โรงแรมพัทยา และ B2B นิคมฯ อมตะ/แหลมฉบัง ครบในจังหวัดเดียว แถมใกล้ฐานผลิต CPPC", "bag_items": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 36×45\"", "target": "โรงแรมพัทยา, รพ., โรงอาหารนิคมฯ อมตะ/ปิ่นทอง", "pct": 55, "est": "~71 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ชายหาดบางแสน (ทม.แสนสุข), ตลาดหนองมน, อ่างศิลา", "pct": 30, "est": "~39 ตัน/วัน"}, {"type": "roll", "name": "ถุงม้วนปรุ PBAT", "sizes": "8×12\" • 10×15\"", "target": "Makro / Lotus's สาขาชลบุรี–พัทยา–ศรีราชา", "pct": 15, "est": "~20 ตัน/วัน"}], "projects": [{"title": "ทม.แสนสุข (บางแสน) ชายหาดปลอดโฟม & คัดแยกขยะ", "img": "assets/poc/proj/poc6_p1_real.jpg", "img_badge": "✅ ภาพข่าวจริงหาดบางแสน", "started": "พ.ศ. 2560 – ปัจจุบัน", "origin": "ทม.แสนสุขจัดระเบียบเตียงผ้าใบและร้านค้าชายหาดบางแสน งดโฟมและแยกขยะอย่างเข้มแข็ง", "opp": "นำถุงหูหิ้วและถุงขยะ PBAT เข้าเสริมในโซนร้านอาหารริมหาดบางแสนและตลาดหนองมน", "link": "https://www.saensukcity.go.th/"}, {"title": "Pattaya Smart City & เมืองพัทยาลดขยะทะเล", "img": "assets/poc/proj/poc6_p2.jpg", "img_badge": "✅ ภาพจริงเกาะล้าน พัทยา", "started": "พ.ศ. 2564 – ปัจจุบัน", "origin": "เมืองพัทยาและสมาคมโรงแรมภาคตะวันออกเร่งลดขยะพลาสติกชายหาดและเกาะล้าน", "opp": "เจาะโรงแรมพัทยาและท่าเรือไปเกาะล้านด้วยถุงขยะ PBAT 30×34\" และ 24×28\"", "link": "https://www.pattaya.go.th/"}, {"title": "โรงงานสีเขียวในนิคมฯ อมตะซิตี้ – ศรีราชา – แหลมฉบัง", "img": "assets/poc/proj/poc6_p3.jpg", "img_badge": "✅ ภาพจริงนิคมอุตสาหกรรม", "started": "พ.ศ. 2563 – ปัจจุบัน", "origin": "โรงงานส่งออกในเขต EEC ต้องทำรายงาน ESG และลดขยะฝังกลบเป็นศูนย์ (Zero Waste to Landfill)", "opp": "เสนอขายถุงขยะ PBAT ระดับ B2B เข้าโรงอาหารและสำนักงานของโรงงานในนิคมฯ", "link": "https://www.ieat.go.th/"}], "strategy": ["ใช้กลยุทธ์ 'แบ่งตี 2 โซนพร้อมกัน': ฝั่งเทศบาลเริ่มที่ ทม.แสนสุข (บางแสน) ที่ระบบพร้อมสุด + ฝั่ง B2B เจาะโรงแรมพัทยาและนิคมฯ อมตะ", "ใช้จุดแข็งใกล้ฐานโรงงานภาคตะวันออก ส่งของตรงได้เร็วและต้นทุนขนส่งต่ำ", "ทำข้อเสนอ ESG Package ให้โรงงานในเขต EEC นำยอดใช้ถุง PBAT ไปใส่ในรายงานความยั่งยืนประจำปี"], "eol": "แยกขยะเปียก+ถุง PBAT ในโรงอาหารนิคมฯ และโรงแรมส่งเข้าจุดหมักปุ๋ย/ทำเชื้อเพลิงชีวภาพของเอกชนในพื้นที่ EEC", "risk": "จังหวัดกว้างและมีหลาย อปท. → โฟกัสเฉพาะ 3 จุดหลัก (บางแสน + พัทยา + อมตะซิตี้) ไม่กระจายกำลังเกินไป", "success": 79, "tam_day": 131.2, "tam_yr": 47888, "cap_pct": 1.0, "bag_rows": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 36×45\"", "target": "โรงแรมพัทยา, รพ., โรงอาหารนิคมฯ อมตะ/ปิ่นทอง", "pct": 55, "tam_yr": 26338, "som_yr": 263.4, "som_mo_kg": 21950, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 26.34}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ชายหาดบางแสน (ทม.แสนสุข), ตลาดหนองมน, อ่างศิลา", "pct": 30, "tam_yr": 14366, "som_yr": 143.7, "som_mo_kg": 11975, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 14.37}, {"type": "roll", "name": "ถุงม้วนปรุ PBAT", "sizes": "8×12\" • 10×15\"", "target": "Makro / Lotus's สาขาชลบุรี–พัทยา–ศรีราชา", "pct": 15, "tam_yr": 7183, "som_yr": 71.8, "som_mo_kg": 5983, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 5.74}], "som_t_yr": 478.9, "rev_m": 46.5, "rev_6m": 23.2, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 1,250 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 47,888 ตัน/ปี × เป้าเจาะปีแรก 1.0% = 478.9 ตัน/ปี", "tier": "next", "tier_label": "🟡 เตรียมขยาย (Next Wave)", "tier_color": "#b45309", "tier_bg": "#fef3c7"}, {"id": "poc5", "num": 6, "img1": "assets/poc/poc5.jpg", "cap1": "จ.ภูเก็ต — เมืองท่องเที่ยวระดับโลกที่มีปริมาณขยะหนาแน่นสูง", "img2": "assets/poc/poc5_2.jpg", "cap2": "หาดป่าตอง — ศูนย์รวมโรงแรมและร้านอาหาร B2B กำลังซื้อสูง", "name": "ภูเก็ต Zero Waste — ป่าตอง & เมืองเก่า (จ.ภูเก็ต)", "short": "ภูเก็ต Zero Waste", "province": "ภูเก็ต", "region": "ภาคใต้", "cat": "island", "cat_label": "🏝️ เกาะขยะสูง", "ws1n": false, "prov_rank": 16, "prov_tons": 1320, "poc_tons": 760, "pbat_tons": 80, "pbat_est": "~80 ตัน/วัน (หนาแน่นสุดนอก กทม.)", "timeline": "4–6 เดือน", "scores": {"vol": 88, "proj": 74, "b2b": 92, "access": 58, "eol": 58, "scale": 82}, "problem_short": "เกาะเล็กมีแค่ 3 อำเภอ แต่ขยะพุ่งถึง 1,320 ตัน/วัน ขณะที่เตาเผาหลักสะพานหินรับได้เพียง 700 ตัน/วัน จนล้นพิกัด", "opp_short": "ความหนาแน่นของโรงแรม 5 ดาวและร้านอาหาร HoReCa สูงมาก ลูกค้าต่างชาติให้คุณค่ากับมาตรฐาน ISO 17088 และยอมรับราคา B2B ได้ดี", "bag_items": [{"type": "trash", "name": "ถุงขยะดำ PBAT 3 ไซส์", "sizes": "30×34\" • 24×28\" • 18×20\"", "target": "โรงแรมหรูโซนป่าตอง, กะตะ, กะรน, ลากูน่า", "pct": 64, "est": "~51 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ถนนคนเดินหลาดใหญ่ (เมืองเก่า), ตลาดชิลวา, ตลาดบันซ้าน", "pct": 24, "est": "~19 ตัน/วัน"}, {"type": "roll", "name": "ถุงม้วนปรุ / ถุงอาหาร", "sizes": "8×12\" • 10×15\"", "target": "Makro ภูเก็ต & ซูเปอร์มาร์เก็ตท่องเที่ยว", "pct": 12, "est": "~10 ตัน/วัน"}], "projects": [{"title": "แผนลดขยะเปียกเข้าเตาเผาสะพานหิน (ทน.ภูเก็ต)", "img": "assets/poc/proj/poc5_p1_real.jpg", "img_badge": "✅ ภาพจริง Phuket Zero Waste", "started": "พ.ศ. 2565 – ปัจจุบัน", "origin": "ทน.ภูเก็ตและจังหวัดเร่งดึงเศษอาหารออกจากเตาเผาที่รับเกินพิกัด (700 vs 1,320 ตัน/วัน)", "opp": "เสนอถุง PBAT รองถังเศษอาหารให้โรงแรมและตลาดสด เพื่อส่งเข้าโรงหมักปุ๋ยแทนการเผา", "link": "https://www.phuketcity.go.th/"}, {"title": "Phuket Hotels Association — Green Initiative", "img": "assets/poc/proj/poc5_p2.jpg", "img_badge": "✅ ภาพจริงหาดกะตะ ภูเก็ต", "started": "พ.ศ. 2561 – ปัจจุบัน", "origin": "สมาคมโรงแรมภูเก็ต (>80 โรงแรมชั้นนำ) มีนโยบายเลิกพลาสติกใช้ครั้งเดียวและจัดการขยะอาหาร", "opp": "ปิดดีล B2B แบบกลุ่มผ่านสมาคมโรงแรม ทำให้ได้ยอดสั่งซื้อถุงขยะ PBAT ล็อตใหญ่ทันที", "link": "https://www.tatnewsthai.org/"}, {"title": "ถนนคนเดินหลาดใหญ่ เมืองเก่าภูเก็ต (Green Market)", "img": "assets/poc/proj/poc5_p3.jpg", "img_badge": "✅ ภาพจริงเมืองเก่าภูเก็ต", "started": "พ.ศ. 2562 – ปัจจุบัน", "origin": "ชุมชนย่านเมืองเก่าภูเก็ตส่งเสริมการใช้ภาชนะรักษ์โลกในตลาดนัดวันอาทิตย์หลาดใหญ่", "opp": "นำโมเดลหลาดสายเตราะคอหงส์มาจัดบูธเปิดตัวที่หลาดใหญ่ สร้างการรับรู้แก่นักท่องเที่ยวทั่วโลก", "link": "https://www.phuketcity.go.th/"}], "strategy": ["ใช้กลยุทธ์ 'เจาะตรงสมาคมโรงแรม + Makro ภูเก็ต': ปิดดีลล็อตใหญ่กับเครือโรงแรมและวางขายหน้าร้าน Makro ภูเก็ตให้โรงแรมขนาดกลางมาซื้อซ้ำเองได้", "ชูจุดขาย 'ลดขยะเปียกไม่ให้เตาเผาล้น' เวลาคุยกับ ทน.ภูเก็ต และ ทม.ป่าตอง", "ใช้ใบรับรอง ISO 17088 / EN 13432 แนบใบเสนอราคาเพื่อเอาชนะคู่แข่งท้องถิ่น"], "eol": "แยกเศษอาหาร+ถุง PBAT ออกจากระบบเตาเผาสะพานหิน ส่งเข้าจุดหมักปุ๋ย/ฟาร์มเกษตรใน อ.ถลาง", "risk": "คู่แข่งซัพพลายเออร์โรงแรมเยอะ → ใช้ข้อได้เปรียบราคาตรงจากโรงงาน CPPC + ความมั่นคงสต็อกผ่าน Makro ภูเก็ต", "success": 75, "tam_day": 79.8, "tam_yr": 29127, "cap_pct": 1.2, "bag_rows": [{"type": "trash", "name": "ถุงขยะดำ PBAT 3 ไซส์", "sizes": "30×34\" • 24×28\" • 18×20\"", "target": "โรงแรมหรูโซนป่าตอง, กะตะ, กะรน, ลากูน่า", "pct": 64, "tam_yr": 18641, "som_yr": 223.7, "som_mo_kg": 18642, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 22.37}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ถนนคนเดินหลาดใหญ่ (เมืองเก่า), ตลาดชิลวา, ตลาดบันซ้าน", "pct": 24, "tam_yr": 6990, "som_yr": 83.9, "som_mo_kg": 6992, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 8.39}, {"type": "roll", "name": "ถุงม้วนปรุ / ถุงอาหาร", "sizes": "8×12\" • 10×15\"", "target": "Makro ภูเก็ต & ซูเปอร์มาร์เก็ตท่องเที่ยว", "pct": 12, "tam_yr": 3495, "som_yr": 41.9, "som_mo_kg": 3492, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 3.35}], "som_t_yr": 349.5, "rev_m": 34.1, "rev_6m": 17.1, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 760 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 29,127 ตัน/ปี × เป้าเจาะปีแรก 1.2% = 349.5 ตัน/ปี", "tier": "next", "tier_label": "🟡 เตรียมขยาย (Next Wave)", "tier_color": "#b45309", "tier_bg": "#fef3c7"}, {"id": "poc4", "num": 7, "img1": "assets/poc/poc4.jpg", "cap1": "อ่าวนาง จ.กระบี่ — ศูนย์กลางโรงแรมและท่าเรือท่องเที่ยว", "img2": "assets/poc/poc4_2.jpg", "cap2": "หมู่เกาะพีพี — พื้นที่เป้าหมายลดขยะพลาสติกทางทะเล", "name": "กระบี่ Go Green — อ่าวนาง & เกาะพีพี (จ.กระบี่)", "short": "กระบี่ Go Green", "province": "กระบี่", "region": "ภาคใต้", "cat": "island", "cat_label": "🏝️ เกาะ/ท่องเที่ยว · WS1n", "ws1n": true, "prov_rank": 47, "prov_tons": 566, "poc_tons": 215, "pbat_tons": 23, "pbat_est": "~23 ตัน/วัน (โรงแรม & ท่าเรือ)", "timeline": "3–6 เดือน", "scores": {"vol": 62, "proj": 82, "b2b": 78, "access": 72, "eol": 68, "scale": 76}, "problem_short": "โซนอ่าวนาง–เกาะพีพี–เมืองกระบี่มีขยะท่องเที่ยวหนาแน่น ~215 ตัน/วัน โดยเฉพาะเกาะพีพีที่ต้องขนขยะทางเรือกลับฝั่งทุกวัน", "opp_short": "จังหวัดมีนโยบาย 'Krabi Go Green' ชัดเจน และอยู่ภาคใต้เช่นเดียวกับสงขลา ทีมภาคใต้ขยายงานต่อจากหาดใหญ่ได้ทันที", "bag_items": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "โรงแรมอ่าวนาง, เกาะพีพี, เกาะลันตา (Green Hotel)", "pct": 56, "est": "~13 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ถนนคนเดินกระบี่, ตลาดปูดำ, ท่าเรือนพรัตน์ธารา", "pct": 34, "est": "~7.8 ตัน/วัน"}, {"type": "roll", "name": "ถุงอาหาร / ถุงแก้ว", "sizes": "16–22 oz • 6×9\"", "target": "ร้านอาหารหาดไร่เลย์ และเรือทัวร์เกาะ", "pct": 10, "est": "~2.2 ตัน/วัน"}], "projects": [{"title": "ยุทธศาสตร์จังหวัด Krabi Go Green", "img": "assets/poc/proj/poc4_p1_real.jpg", "img_badge": "✅ ภาพจริงงาน Krabi Go Green", "started": "พ.ศ. 2558 – ปัจจุบัน", "origin": "จ.กระบี่ หอการค้า และสมาคมโรงแรมผลักดันเมืองท่องเที่ยวสีเขียวที่เป็นมิตรต่อสิ่งแวดล้อม", "opp": "เสนอตัวเป็นพันธมิตรบรรจุภัณฑ์ย่อยสลายได้ของโครงการ Krabi Go Green สำหรับโรงแรมสมาชิก", "link": "https://www.krabi.go.th/"}, {"title": "ระบบจัดการขยะเกาะพีพี (อบต.อ่าวนาง)", "img": "assets/poc/proj/poc4_p2.jpg", "img_badge": "✅ ภาพจริงเกาะพีพีดอน", "started": "พ.ศ. 2562 – ปัจจุบัน", "origin": "อบต.อ่าวนางเร่งลดขยะสะสมบนเกาะพีพีและลดค่าจ้างเรือขนขยะกลับขึ้นฝั่ง", "opp": "นำถุงขยะ PBAT แยกเศษอาหารในร้านอาหารและโรงแรมเกาะพีพีเข้าเครื่องย่อย/หมักปุ๋ยบนเกาะ", "link": "https://www.pcd.go.th/"}, {"title": "อุทยานฯ หาดนพรัตน์ธารา–หมู่เกาะพีพี & อ่าวไร่เลย์ ปลอดพลาสติก", "img": "assets/poc/proj/poc4_p3.jpg", "img_badge": "✅ ภาพจริงหาดไร่เลย์", "started": "พ.ศ. 2561 – ปัจจุบัน", "origin": "อุทยานฯ ตรวจเข้มห้ามโฟมและถุงพลาสติกหูหิ้วบริเวณท่าเรือและหาดไร่เลย์", "opp": "วางขายถุงหูหิ้ว PBAT ที่ท่าเรือหลักและร้านค้าหน้าหาดไร่เลย์ให้ผู้ประกอบการทัวร์ใช้แทน PE", "link": "https://portal.dnp.go.th/"}], "strategy": ["ใช้กลยุทธ์ 'พ่วงทีมภาคใต้': บริหารร่วมกับทีมสงขลาและภูเก็ต (ระยะทาง 2–3 ชม.) เพื่อแชร์สต็อกและทีมขาย", "จับมือสมาคมโรงแรมกระบี่จัดสัมมนาสั้นเรื่องแยกเศษอาหารคู่ถุง PBAT พร้อมแจกตัวอย่าง 30×34\" ให้ทดลองในครัวโรงแรม", "เน้นสื่อสารให้ชัดเรื่อง 'ห้ามทิ้งลงทะเล' เพื่อไม่ให้เกิดกระแสวิจารณ์จากนักท่องเที่ยวต่างชาติ"], "eol": "ส่งเศษอาหาร+ถุง PBAT เข้าเครื่องหมักปุ๋ยของโรงแรม/อบต.อ่าวนาง ลดปริมาณขยะเปียกลงเรือขนส่ง", "risk": "นักท่องเที่ยวเข้าใจผิดว่าถุงย่อยสลายได้ทิ้งลงทะเลได้ → พิมพ์สัญลักษณ์ชัดเจนบนถุงว่า 'ทิ้งลงถังขยะเปียก/หมักปุ๋ยเท่านั้น ห้ามทิ้งลงทะเล'", "success": 73, "tam_day": 22.6, "tam_yr": 8249, "cap_pct": 2.0, "bag_rows": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "โรงแรมอ่าวนาง, เกาะพีพี, เกาะลันตา (Green Hotel)", "pct": 56, "tam_yr": 4619, "som_yr": 92.4, "som_mo_kg": 7700, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 9.24}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ถนนคนเดินกระบี่, ตลาดปูดำ, ท่าเรือนพรัตน์ธารา", "pct": 34, "tam_yr": 2805, "som_yr": 56.1, "som_mo_kg": 4675, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 5.61}, {"type": "roll", "name": "ถุงอาหาร / ถุงแก้ว", "sizes": "16–22 oz • 6×9\"", "target": "ร้านอาหารหาดไร่เลย์ และเรือทัวร์เกาะ", "pct": 10, "tam_yr": 825, "som_yr": 16.5, "som_mo_kg": 1375, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 1.32}], "som_t_yr": 165.0, "rev_m": 16.2, "rev_6m": 8.1, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 215 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 8,249 ตัน/ปี × เป้าเจาะปีแรก 2.0% = 165.0 ตัน/ปี", "tier": "next", "tier_label": "🟡 เตรียมขยาย (Next Wave)", "tier_color": "#b45309", "tier_bg": "#fef3c7"}, {"id": "poc3", "num": 8, "img1": "assets/poc/poc3.jpg", "cap1": "เกาะช้าง จ.ตราด — พื้นที่เกาะในเขตอุทยานแห่งชาติ", "img2": "assets/poc/poc3_2.jpg", "cap2": "เกาะหมาก — ต้นแบบเกาะคาร์บอนต่ำระดับโลก (อพท.)", "name": "เกาะช้าง – เกาะหมาก Low Carbon (จ.ตราด)", "short": "เกาะช้าง–เกาะหมาก", "province": "ตราด", "region": "ภาคตะวันออก", "cat": "island", "cat_label": "🏝️ เกาะ Low Carbon · WS1n", "ws1n": true, "prov_rank": 73, "prov_tons": 214, "poc_tons": 52, "pbat_tons": 6, "pbat_est": "~6 ตัน/วัน (พื้นที่ปิดต้นแบบ)", "timeline": "2–4 เดือน", "scores": {"vol": 36, "proj": 92, "b2b": 68, "access": 84, "eol": 82, "scale": 64}, "problem_short": "เกิดปัญหา 'ขยะติดเกาะ' ในเขตอุทยานแห่งชาติหมู่เกาะช้าง ขยะขาเข้ามากกว่าขาออก และไม่มีพื้นที่ขยายหลุมฝังกลบ", "opp_short": "เกาะหมากมีธรรมนูญเกาะลดพลาสติกและติด Top 100 Green Destinations ของโลก — คุมพื้นที่ปิดให้เปลี่ยนเป็น PBAT 100% ได้ง่ายที่สุด", "bag_items": [{"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ร้านค้าชุมชน, มินิมาร์ท และท่าเรือเกาะช้าง–เกาะหมาก", "pct": 50, "est": "~3.0 ตัน/วัน"}, {"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "รีสอร์ตและร้านอาหารริมหาดบนเกาะช้าง–เกาะหมาก–เกาะกูด", "pct": 42, "est": "~2.5 ตัน/วัน"}, {"type": "roll", "name": "ถุงแก้ว / ถุงอาหาร", "sizes": "16–22 oz", "target": "บีชคลับ คาเฟ่ และเรือทัวร์ดำน้ำ", "pct": 8, "est": "~0.5 ตัน/วัน"}], "projects": [{"title": "Koh Mak Low Carbon Destination (อพท.)", "img": "assets/poc/proj/poc3_p1_real.jpg", "img_badge": "✅ ภาพจริง อพท. เกาะหมาก", "started": "พ.ศ. 2562 – ปัจจุบัน", "origin": "อพท. และชุมชนเกาะหมากจัดทำธรรมนูญเกาะ งดโฟมและลดพลาสติกใช้ครั้งเดียว จนติดอันดับโลก", "opp": "ทำ 'เกาะหมาก ปลอดถุง PE 100%' เป็นพื้นที่ต้นแบบแรกที่ใช้ถุง PBAT ทั้งเกาะ สร้างข่าว PR ระดับประเทศ", "link": "https://www.dasta.or.th/"}, {"title": "โครงการ 'เก็บ' ไทยให้สวยงาม (เกาะช้าง)", "img": "assets/poc/proj/poc3_p2_real.jpg", "img_badge": "✅ ภาพจริงเก็บขยะเกาะ (NBT)", "started": "พ.ศ. 2566 – ปัจจุบัน", "origin": "มูลนิธิโคคา-โคลา × ม.แม่ฟ้าหลวง × ทต.เกาะช้าง ร่วมแก้ปัญหาขยะติดเกาะและหนุนค่าขนส่งรีไซเคิล", "opp": "เสริมส่วนขยะเปียกและถุงพลาสติกปนเปื้อนที่โครงการเดิมยังรีไซเคิลไม่ได้ ด้วยถุง PBAT หมักปุ๋ยบนเกาะ", "link": "https://thaipublica.org/"}, {"title": "มาตรการอุทยานฯ หมู่เกาะช้าง & เกาะกูดสีเขียว", "img": "assets/poc/proj/poc3_p3.jpg", "img_badge": "✅ ภาพจริงเกาะกูด", "started": "พ.ศ. 2561 – ปัจจุบัน", "origin": "อุทยานฯ บังคับใช้กฎห้ามนำกล่องโฟมและถุงพลาสติกหูหิ้วเข้าเขตอุทยานฯ และขยายผลสู่เกาะกูด", "opp": "ตอบโจทย์กฎอุทยานฯ โดยตรงด้วยถุงที่ผ่านมาตรฐาน มอก. 17088 พร้อมขยายต่อสู่เกาะกูด", "link": "https://www.pcd.go.th/"}], "strategy": ["ใช้กลยุทธ์ 'เริ่มเล็กแต่คุมได้ 100%': ปิดพื้นที่เกาะหมากเป็นเกาะต้นแบบปลอดถุง PE ภายใน 60 วัน แล้วใช้สื่อประชาสัมพันธ์ดึงรีสอร์ตเกาะช้าง–เกาะกูดเข้าร่วม", "ร่วมมือกับ อพท. (DASTA) เพื่อใช้ช่องทางเครือข่ายผู้ประกอบการบนเกาะที่มีอยู่แล้ว ไม่ต้องเดินเคาะประตูทีละร้าน", "ตั้งจุดรับถุง PBAT พร้อมเศษอาหารส่งฟาร์ม/สวนยางบนเกาะ เพื่อปิดลูปขยะบนเกาะไม่ต้องขนข้ามเรือ"], "eol": "หมักปุ๋ยเศษอาหารพร้อมถุง PBAT ในแปลงเกษตร/สวนผลไม้บนเกาะ (ห้ามทิ้งลงทะเลหรือชายหาดเด็ดขาด)", "risk": "ปริมาณยอดขายไม่สูง (52t/วัน) → วางบทบาทเป็น 'พื้นที่ต้นแบบสร้างแบรนด์ Green Packs' คู่กับการขายจริงในจังหวัดใหญ่", "success": 71, "tam_day": 5.5, "tam_yr": 2008, "cap_pct": 3.0, "bag_rows": [{"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ร้านค้าชุมชน, มินิมาร์ท และท่าเรือเกาะช้าง–เกาะหมาก", "pct": 50, "tam_yr": 1004, "som_yr": 30.1, "som_mo_kg": 2508, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 3.01}, {"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "รีสอร์ตและร้านอาหารริมหาดบนเกาะช้าง–เกาะหมาก–เกาะกูด", "pct": 42, "tam_yr": 843, "som_yr": 25.3, "som_mo_kg": 2108, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 2.53}, {"type": "roll", "name": "ถุงแก้ว / ถุงอาหาร", "sizes": "16–22 oz", "target": "บีชคลับ คาเฟ่ และเรือทัวร์ดำน้ำ", "pct": 8, "tam_yr": 161, "som_yr": 4.8, "som_mo_kg": 400, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 0.38}], "som_t_yr": 60.2, "rev_m": 5.9, "rev_6m": 3.0, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 52 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 2,008 ตัน/ปี × เป้าเจาะปีแรก 3.0% = 60.2 ตัน/ปี", "tier": "watch", "tier_label": "⚪ รอเฟสหลัง (Watchlist)", "tier_color": "#475569", "tier_bg": "#f1f5f9"}, {"id": "poc9", "num": 9, "img1": "assets/poc/poc9.jpg", "cap1": "เมืองขอนแก่น — ศูนย์กลางเศรษฐกิจและการแพทย์ภาคอีสาน", "img2": "assets/poc/poc9_2.jpg", "cap2": "มหาวิทยาลัยขอนแก่น (มข.) — โครงสร้างคล้าย ม.อ. คอหงส์", "name": "ขอนแก่น Smart City — มข. • รพ.ศรีนครินทร์ • ตลาดต้นตาล (จ.ขอนแก่น)", "short": "ขอนแก่น–มข.", "province": "ขอนแก่น", "region": "ภาคอีสาน", "cat": "city", "cat_label": "🎓 หัวหอกภาคอีสาน", "ws1n": false, "prov_rank": 11, "prov_tons": 1430, "poc_tons": 280, "pbat_tons": 29, "pbat_est": "~29 ตัน/วัน (มข.+รพ.+ตลาด)", "timeline": "6–9 เดือน", "scores": {"vol": 78, "proj": 68, "b2b": 66, "access": 48, "eol": 64, "scale": 74}, "problem_short": "จ.ขอนแก่นมีขยะ 1,430 ตัน/วัน (อันดับ 11 ประเทศ) โซน มข.–รพ.ศรีนครินทร์–ตลาดต้นตาลมีขยะอาหารและถุงพลาสติกหนาแน่นทุกเย็น", "opp_short": "โครงสร้างเหมือน ต.คอหงส์ (มข. นักศึกษา >40,000 คน + รพ.ศูนย์ขนาดใหญ่ + ตลาดต้นตาลคล้ายกรีนเวย์) ใช้เป็นประตูขยายสู่โคราชและอุดรธานี", "bag_items": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "รพ.ศรีนครินทร์, รพ.ขอนแก่น, ศูนย์อาหารคอมเพล็กซ์ มข.", "pct": 50, "est": "~14.5 ตัน/วัน"}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ตลาดต้นตาล, ตลาดกังสดาล, ตลาดโนนม่วง", "pct": 38, "est": "~11.0 ตัน/วัน"}, {"type": "roll", "name": "ถุงแก้ว & ถุงอาหาร", "sizes": "16–22 oz • 6×9\"", "target": "ร้านชากาแฟและสตรีทฟู้ดรอบ มข.", "pct": 12, "est": "~3.5 ตัน/วัน"}], "projects": [{"title": "Khon Kaen Smart City & โรงไฟฟ้าขยะ ทน.ขอนแก่น", "img": "assets/poc/proj/poc9_p1.jpg", "img_badge": "✅ ภาพจริงเมืองขอนแก่น", "started": "พ.ศ. 2560 – ปัจจุบัน", "origin": "ทน.ขอนแก่นพัฒนาเมืองอัจฉริยะด้านสิ่งแวดล้อม พร้อมโรงไฟฟ้าขยะชุมชนและระบบแยกขยะต้นทาง", "opp": "เชื่อมต่อระบบคัดแยกขยะเปียกในตลาดสดเขตเทศบาลด้วยถุง PBAT เพื่อลดความชื้นขยะก่อนเข้าโรงไฟฟ้า", "link": "https://www.kkmuni.go.th/"}, {"title": "KKU Green Campus & รพ.ศรีนครินทร์ (ม.ขอนแก่น)", "img": "assets/poc/poc9_2.jpg", "img_badge": "✅ ภาพจริง ม.ขอนแก่น (KKU)", "started": "พ.ศ. 2561 – ปัจจุบัน", "origin": "มข. มีนโยบายมหาวิทยาลัยสีเขียว ลดพลาสติกในคอมเพล็กซ์และแยกขยะใน รพ.ศรีนครินทร์", "opp": "ยกชุดสื่อและแผนดำเนินงานจาก ม.อ. + รพ.มอ. คอหงส์ ไปปรับใช้กับ มข. + รพ.ศรีนครินทร์ ได้ทันที", "link": "https://www.kku.ac.th/"}, {"title": "ตลาดต้นตาล กรีนไนท์มาร์เก็ต & ย่านบึงแก่นนคร", "img": "assets/poc/proj/poc9_p3.jpg", "img_badge": "✅ ภาพจริงตลาดนัดกลางคืน", "started": "ดำเนินการต่อเนื่อง", "origin": "ตลาดนัดกลางคืนและโซนร้านอาหารใหญ่สุดในขอนแก่น มีกลุ่มวัยรุ่นและนักท่องเที่ยวหนาแน่น", "opp": "จัดกิจกรรมเปิดตัวตลาดต้นตาลใช้ถุง PBAT เป็นจุดสร้างกระแสภาคอีสาน", "link": "https://www.tontannmarket.com/"}], "strategy": ["ใช้กลยุทธ์ 'ขยายภาคอีสานหลังคอหงส์นิ่ง': รอสรุปผลสำเร็จจากคอหงส์–ม.อ. แล้วนำเคสจริงมาเสนอ มข. และ ทน.ขอนแก่น ในไตรมาส 3", "เจาะจุดศูนย์อาหารคอมเพล็กซ์ มข. และตลาดต้นตาลเป็นคู่แรก เพราะมีกลุ่มวัยรุ่นที่เปิดรับสินค้ารักษ์โลกสูง", "ใช้ขอนแก่นเป็นศูนย์กลางขยายต่อสู่ นครราชสีมา (#4 ประเทศ) และอุดรธานี (#9 ประเทศ)"], "eol": "แยกขยะเปียก+ถุง PBAT ส่งเข้าแปลงเกษตรคณะเกษตรศาสตร์ มข. และระบบทำปุ๋ยอินทรีย์ของ ทน.ขอนแก่น", "risk": "ยังไม่มีทีมงานประจำในพื้นที่ช่วงแรก → ประสานผ่านทีมขายภูมิภาค CPPC / CP Axtra ภาคอีสานเป็นผู้เปิดทาง", "success": 66, "tam_day": 29.4, "tam_yr": 10731, "cap_pct": 1.5, "bag_rows": [{"type": "trash", "name": "ถุงขยะดำ PBAT", "sizes": "30×34\" • 24×28\"", "target": "รพ.ศรีนครินทร์, รพ.ขอนแก่น, ศูนย์อาหารคอมเพล็กซ์ มข.", "pct": 50, "tam_yr": 5366, "som_yr": 80.5, "som_mo_kg": 6708, "price_kg": 100, "price_lbl": "100 บ./กก. (จริง CPPC ก่อน VAT)", "pcs_kg": "15–22 ใบ/กก.", "rev_m": 8.05}, {"type": "carrier", "name": "ถุงหูหิ้ว PBAT", "sizes": "8×16\" • 6×14\"", "target": "ตลาดต้นตาล, ตลาดกังสดาล, ตลาดโนนม่วง", "pct": 38, "tam_yr": 4078, "som_yr": 61.2, "som_mo_kg": 5100, "price_kg": 100, "price_lbl": "~100 บ./กก. (สมมติฐาน • รอราคาจริง)", "pcs_kg": "136–260 ใบ/กก.", "rev_m": 6.12}, {"type": "roll", "name": "ถุงแก้ว & ถุงอาหาร", "sizes": "16–22 oz • 6×9\"", "target": "ร้านชากาแฟและสตรีทฟู้ดรอบ มข.", "pct": 12, "tam_yr": 1288, "som_yr": 19.3, "som_mo_kg": 1608, "price_kg": 80, "price_lbl": "80 บ./กก. (เรตดีล CP Axtra)", "pcs_kg": "ม้วนปรุ/ถุงแก้ว", "rev_m": 1.54}], "som_t_yr": 161.0, "rev_m": 15.7, "rev_6m": 7.9, "rev_note": "สูตรคำนวณ: ขยะพื้นที่ 280 ตัน/วัน × 10.5% (ฟิล์ม/ถุง) × 365 วัน = ตลาดรวม 10,731 ตัน/ปี × เป้าเจาะปีแรก 1.5% = 161.0 ตัน/ปี", "tier": "watch", "tier_label": "⚪ รอเฟสหลัง (Watchlist)", "tier_color": "#475569", "tier_bg": "#f1f5f9"}];
+
+    const CAT_STYLE = {
+      scale:   { c: '#15803d', bg: '#dcfce7' },
+      island:  { c: '#0284c7', bg: '#e0f2fe' },
+      sandbox: { c: '#d97706', bg: '#fef3c7' },
+      city:    { c: '#7c3aed', bg: '#ede9fe' }
+    };
+
+    const RADAR_AXES = [
+      { key: 'vol',    label: 'ปริมาณขยะ',      desc: 'ขนาดปริมาณขยะในพื้นที่ (ตัน/วัน) สะท้อนศักยภาพยอดขายถุง',             c: '#dc2626' },
+      { key: 'proj',   label: 'โครงการเดิม',     desc: 'มีโครงการรักษ์โลก/แยกขยะทำอยู่แล้ว ต่อยอดได้โดยไม่เริ่มจากศูนย์',       c: '#15803d' },
+      { key: 'b2b',    label: 'กำลังซื้อ B2B',   desc: 'ความหนาแน่นของโรงแรม รพ. ห้าง หรือเครือ CP ที่รับราคาถุง PBAT ได้',    c: '#0284c7' },
+      { key: 'access', label: 'เข้าพื้นที่ง่าย',  desc: 'มีทีมงาน ยี่ปั๊ว หรือช่องทางประสานเทศบาล/ผู้ประกอบการพร้อมอยู่แล้ว',   c: '#d97706' },
+      { key: 'eol',    label: 'ระบบปลายทาง',    desc: 'มีบ่อหมักปุ๋ย ถังขยะเปียก หรือระบบแยกเศษอาหารรองรับถุงหลังใช้แล้ว',   c: '#0f766e' },
+      { key: 'scale',  label: 'ศักยภาพขยายผล',  desc: 'โอกาสสร้างชื่อเสียง (PR) และขยายโมเดลต่อสู่จังหวัดใกล้เคียงได้ง่าย',     c: '#7c3aed' }
+    ];
+
+    function getBagSvg(type) {
+      if (type === 'trash') {
+        return `<svg viewBox="0 0 64 64" width="54" height="54">
+          <path d="M22 16 L17 7 C16 5 19 4 22 6 L32 11 L42 6 C45 4 48 5 47 7 L42 16 Z" fill="#1e293b"/>
+          <rect x="20" y="14" width="24" height="5" rx="2.5" fill="#16a34a"/>
+          <path d="M18 19 C9 26 7 40 11 52 C13 57 20 60 32 60 C44 60 51 57 53 52 C57 40 55 26 46 19 Z" fill="#334155"/>
+          <path d="M26 36 C28 31 35 30 38 35 C35 39 29 41 26 36 Z" fill="#4ade80"/>
+          <line x1="25" y1="43" x2="36" y2="34" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === 'carrier') {
+        return `<svg viewBox="0 0 64 64" width="54" height="54">
+          <path d="M16 20 L16 11 C16 8 22 8 22 11 L22 20 L42 20 L42 11 C42 8 48 8 48 11 L48 20 L52 20 L54 55 C54 58 51 60 48 60 L16 60 C13 60 10 58 10 55 L12 20 Z" fill="#dcfce7" stroke="#15803d" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="32" cy="40" r="10" fill="#15803d"/>
+          <path d="M28 41 C29 36 34 35 37 39 C34 43 30 44 28 41 Z" fill="#ffffff"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 64 64" width="54" height="54">
+        <rect x="14" y="16" width="36" height="40" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+        <line x1="14" y1="26" x2="50" y2="26" stroke="#0284c7" stroke-width="2" stroke-dasharray="4,3"/>
+        <ellipse cx="32" cy="14" rx="18" ry="5" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/>
+        <ellipse cx="32" cy="14" rx="6" ry="2" fill="#0284c7"/>
+        <path d="M26 42 C28 36 35 35 38 40 C35 44 29 46 26 42 Z" fill="#0284c7"/>
+      </svg>`;
+    }
+
+    function buildSpiderSvg(scores, avg) {
+      const cx = 160, cy = 132, R = 74;
+      const n = RADAR_AXES.length;
+      const pt = (i, r) => {
+        const ang = (-Math.PI / 2) + (i * 2 * Math.PI / n);
+        return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      };
+
+      // Concentric polygons (25%, 50%, 75%, 100%)
+      let grid = '';
+      [0.25, 0.5, 0.75, 1.0].forEach((lv, idx) => {
+        const pts = RADAR_AXES.map((_, i) => pt(i, R * lv).map(v => v.toFixed(1)).join(',')).join(' ');
+        grid += `<polygon points="${pts}" fill="${idx === 3 ? '#f8faf9' : 'none'}" stroke="#cbd9d1" stroke-width="${idx === 3 ? 1.5 : 1}" stroke-dasharray="${idx === 3 ? '' : '3,3'}"/>`;
+      });
+
+      // Axis spokes + labels
+      let spokes = '';
+      RADAR_AXES.forEach((ax, i) => {
+        const [x2, y2] = pt(i, R);
+        const [lx, ly] = pt(i, R + 16);
+        const anchor = Math.abs(lx - cx) < 10 ? 'middle' : (lx > cx ? 'start' : 'end');
+        spokes += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#d4e2da" stroke-width="1"/>`;
+        spokes += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}" font-size="10" font-weight="700" fill="#2b4135">${ax.label}</text>`;
+      });
+
+      // Data polygon
+      const dataPts = RADAR_AXES.map((ax, i) => {
+        const v = (scores[ax.key] || 0) / 100;
+        return pt(i, R * v);
+      });
+      const polyStr = dataPts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+      const dots = dataPts.map((p, i) => {
+        const ax = RADAR_AXES[i];
+        return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="${ax.c}" stroke="#ffffff" stroke-width="1.6"><title>${ax.label}: ${scores[ax.key]}%</title></circle>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 320 264" width="100%" style="max-width:305px;display:block;margin:0 auto;">
+          ${grid}
+          ${spokes}
+          <polygon points="${polyStr}" fill="rgba(21, 128, 61, 0.22)" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round"/>
+          ${dots}
+          <circle cx="${cx}" cy="${cy}" r="21" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+          <text x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">${avg}%</text>
+          <text x="${cx}" y="${cy + 13}" text-anchor="middle" font-size="8" font-weight="600" fill="#5a6f63">คะแนนรวม</text>
+        </svg>
+      `;
+    }
+
+    function buildWasteInfogSvg(p) {
+      const pctPoc = Math.min(100, Math.max(8, Math.round((p.poc_tons / p.prov_tons) * 100)));
+      const pctPbat = Math.min(100, Math.max(5, Math.round((p.pbat_tons / p.prov_tons) * 100)));
+      return `
+        <svg viewBox="0 0 460 165" width="100%" style="display:block;overflow:visible;">
+          <rect x="0" y="0" width="460" height="165" rx="12" fill="#f8faf9" stroke="#dfe7e2"/>
+          <!-- Bar 1: Province -->
+          <text x="16" y="28" font-size="11.5" font-weight="700" fill="#18271f">✅ ขยะทั้ง จ.${p.province} (คพ. ปี 68 จริง • อันดับ #${p.prov_rank} ไทย)</text>
+          <text x="444" y="28" text-anchor="end" font-size="12.5" font-weight="700" fill="#dc2626">${p.prov_tons.toLocaleString()} ตัน/วัน</text>
+          <rect x="16" y="36" width="428" height="14" rx="7" fill="#fee2e2"/>
+          <rect x="16" y="36" width="428" height="14" rx="7" fill="#dc2626"/>
+
+          <!-- Bar 2: POC Area -->
+          <text x="16" y="76" font-size="11.5" font-weight="700" fill="#18271f">📐 ขยะพื้นที่ POC (${p.short}) — ประมาณการเบื้องต้น</text>
+          <text x="444" y="76" text-anchor="end" font-size="12.5" font-weight="700" fill="#0284c7">~${p.poc_tons.toLocaleString()} ตัน/วัน (${pctPoc}% ของ จ.)</text>
+          <rect x="16" y="84" width="428" height="14" rx="7" fill="#e0f2fe"/>
+          <rect x="16" y="84" width="${Math.round(428 * pctPoc / 100)}" height="14" rx="7" fill="#0284c7"/>
+
+          <!-- Bar 3: PBAT Potential -->
+          <text x="16" y="124" font-size="11.5" font-weight="700" fill="#18271f">📐 ศักยภาพกลุ่มถุง/ฟิล์ม PBAT — ประมาณการก่อนสำรวจจริง</text>
+          <text x="444" y="124" text-anchor="end" font-size="12.5" font-weight="700" fill="#15803d">${p.pbat_est}</text>
+          <rect x="16" y="132" width="428" height="14" rx="7" fill="#dcfce7"/>
+          <rect x="16" y="132" width="${Math.max(24, Math.round(428 * pctPbat / 100))}" height="14" rx="7" fill="#15803d"/>
+        </svg>
+      `;
+    }
+
+    function buildMatrixMarkup(W, H, isLarge = false) {
+      const padL = isLarge ? 66 : 52, padR = isLarge ? 36 : 26, padT = isLarge ? 34 : 26, padB = isLarge ? 48 : 40;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      // Wide X-axis 60..96 matching strict recalibrated scores (66%..92%) -> 3 clear Tiers!
+      const xPos = s => padL + ((s - 60) / 36) * plotW;
+      const yPos = t => padT + plotH - ((Math.log10(Math.max(t, 40)) - 1.55) / 1.72) * plotH;
+      const fs = isLarge ? 12.5 : 10;
+
+      let out = `
+        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" rx="10" fill="#f8faf9" stroke="#dfe7e2"/>
+        <rect x="${xPos(84)}" y="${padT}" width="${W - padR - xPos(84)}" height="${yPos(150) - padT}" fill="#dcfce7" opacity="0.45"/>
+        <text x="${xPos(84) + 8}" y="${padT + (isLarge ? 20 : 15)}" text-anchor="start" font-size="${isLarge ? 12.5 : 10}" font-weight="700" fill="#15803d">⭐ กลุ่มน่าทำก่อน (ขยะเยอะ + พร้อมสูง)</text>
+        <line x1="${xPos(84)}" y1="${padT}" x2="${xPos(84)}" y2="${padT + plotH}" stroke="#94a3b8" stroke-dasharray="4,4"/>
+        <line x1="${padL}" y1="${yPos(150)}" x2="${W - padR}" y2="${yPos(150)}" stroke="#94a3b8" stroke-dasharray="4,4"/>
+        <text x="${padL + plotW/2}" y="${H - (isLarge ? 10 : 7)}" text-anchor="middle" font-size="${isLarge ? 13 : 11}" font-weight="700" fill="#3d5547">คะแนนโอกาสสำเร็จรวม 6 มิติ (%) →</text>
+        <text x="${isLarge ? 18 : 14}" y="${padT + plotH/2}" text-anchor="middle" font-size="${isLarge ? 13 : 11}" font-weight="700" fill="#3d5547" transform="rotate(-90 ${isLarge ? 18 : 14} ${padT + plotH/2})">ปริมาณขยะพื้นที่ POC (ตัน/วัน) →</text>
+        <text x="${xPos(65)}" y="${H - (isLarge ? 28 : 22)}" text-anchor="middle" font-size="${fs}" fill="#5a6f63">65%</text>
+        <text x="${xPos(75)}" y="${H - (isLarge ? 28 : 22)}" text-anchor="middle" font-size="${fs}" fill="#5a6f63">75%</text>
+        <text x="${xPos(84)}" y="${H - (isLarge ? 28 : 22)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#15803d">84% (Go)</text>
+        <text x="${xPos(92)}" y="${H - (isLarge ? 28 : 22)}" text-anchor="middle" font-size="${fs}" fill="#5a6f63">92%</text>
+        <text x="${padL - 7}" y="${yPos(50) + 4}" text-anchor="end" font-size="${fs}" fill="#5a6f63">50t</text>
+        <text x="${padL - 7}" y="${yPos(150) + 4}" text-anchor="end" font-size="${fs}" fill="#5a6f63">150t</text>
+        <text x="${padL - 7}" y="${yPos(500) + 4}" text-anchor="end" font-size="${fs}" fill="#5a6f63">500t</text>
+        <text x="${padL - 7}" y="${yPos(1200) + 4}" text-anchor="end" font-size="${fs}" fill="#5a6f63">1,200t</text>
+      `;
+
+      // Carefully tuned (dx, dy, anchor) per bubble so ZERO labels collide!
+      const posMap = {
+        poc10: { dx: 0,   dy: 28,  a: 'middle' }, // #1 สงขลา เฟส 2 (below bubble)
+        poc8:  { dx: 0,   dy: 28,  a: 'middle' }, // #2 กทม. (below bubble — zero overlap with #1!)
+        poc2:  { dx: 18,  dy: 4,   a: 'start'  }, // #3 สระบุรี (to the right)
+        poc1:  { dx: -18, dy: 4,   a: 'end'    }, // #4 เกาะสมุย (to the left)
+        poc6:  { dx: 0,   dy: -22, a: 'middle' }, // #5 ชลบุรี (above)
+        poc7:  { dx: 0,   dy: 25,  a: 'middle' }, // #6 เชียงใหม่ (below)
+        poc5:  { dx: -20, dy: 4,   a: 'end'    }, // #7 ภูเก็ต (to the left)
+        poc4:  { dx: -17, dy: 4,   a: 'end'    }, // #8 กระบี่ (to the left)
+        poc3:  { dx: 15,  dy: 4,   a: 'start'  }, // #9 เกาะช้าง (to the right)
+        poc9:  { dx: 0,   dy: 25,  a: 'middle' }, // #10 ขอนแก่น (below)
+      };
+
+      POCS.forEach(p => {
+        const cx = xPos(p.success);
+        const cy = yPos(p.poc_tons);
+        const r = isLarge
+          ? Math.max(13, Math.min(25, 8 + Math.log10(p.poc_tons) * 5.2))
+          : Math.max(9, Math.min(18, 6 + Math.log10(p.poc_tons) * 3.8));
+        const st = CAT_STYLE[p.cat] || CAT_STYLE.city;
+        const cfg = posMap[p.id] || { dx: 0, dy: -16, a: 'middle' };
+        const scale = isLarge ? 1.32 : 1;
+        const lx = cx + cfg.dx * scale;
+        const ly = cy + cfg.dy * scale;
+        const clickAction = isLarge ? `closeMatrixModal();openDetail('${p.id}')` : `openDetail('${p.id}')`;
+        out += `
+          <g class="bubble-node" onclick="${clickAction}">
+            <title>${p.name} • ขยะพื้นที่ ${p.poc_tons}t/วัน • คะแนน 6 มิติ ${p.success}%</title>
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${st.c}" fill-opacity="0.86" stroke="#ffffff" stroke-width="2.2"/>
+            <text x="${cx.toFixed(1)}" y="${(cy + (isLarge ? 4.5 : 3.5)).toFixed(1)}" text-anchor="middle" font-size="${isLarge ? 13 : 10}" font-weight="700" fill="#ffffff">${p.num}</text>
+            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${cfg.a}" font-size="${isLarge ? 12.5 : 9.8}" font-weight="700" fill="#18271f" style="paint-order:stroke;stroke:#ffffff;stroke-width:3.5px;stroke-linejoin:round;">${p.short}${isLarge ? ' (' + p.success + '%)' : ''}</text>
+          </g>
+        `;
+      });
+      return out;
+    }
+
+    function renderMatrix() {
+      document.getElementById('matrixSvg').innerHTML = buildMatrixMarkup(560, 330, false);
+      document.getElementById('matrixSvgLarge').innerHTML = buildMatrixMarkup(880, 490, true);
+    }
+
+    function openMatrixModal() {
+      document.getElementById('mxModal').classList.add('open');
+    }
+    function closeMatrixModal() {
+      document.getElementById('mxModal').classList.remove('open');
+    }
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeMatrixModal(); });
+
+    function renderRankList() {
+      document.getElementById('rankList').innerHTML = POCS.map((p, i) => {
+        const st = CAT_STYLE[p.cat] || CAT_STYLE.city;
+        return `
+          <div class="rank-row" onclick="openDetail('${p.id}')">
+            <div class="rk-num">${i + 1}</div>
+            <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.short}</div>
+            <div class="rk-bar-track"><div class="rk-bar-fill" style="width:${p.success}%;background:${st.c};"></div></div>
+            <div style="font-weight:700;color:${st.c};text-align:right;">${p.success}%</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCards(filter = 'all') {
+      let list = POCS;
+      if (filter === 'go') list = POCS.filter(p => p.tier === 'go');
+      else if (filter === 'ws1n') list = POCS.filter(p => p.ws1n);
+      else if (filter !== 'all') list = POCS.filter(p => p.cat === filter);
+
+      document.getElementById('pocGrid').innerHTML = list.map(p => {
+        const st = CAT_STYLE[p.cat] || CAT_STYLE.city;
+        return `
+          <article class="poc-card" style="--pc:${st.c};--pbg:${st.bg};" onclick="openDetail('${p.id}')">
+            <div class="poc-cover">
+              <img src="${p.img1}" alt="${p.cap1}" loading="lazy" />
+              <div class="poc-cover-grad"></div>
+              <div class="poc-cover-top">
+                <span class="poc-num-pill">#${p.num} • จ.${p.province} (${p.region})</span>
+                <span class="poc-badge" style="color:${p.tier_color};background:${p.tier_bg};border:1px solid ${p.tier_color}44;">${p.tier_label}</span>
+              </div>
+              <div class="poc-cover-bot">
+                <div class="pcb-name">${p.name}</div>
+              </div>
+            </div>
+            <div class="poc-body">
+              <div style="font-size:12.3px;color:#354c3f;">${p.opp_short}</div>
+              <div class="poc-metrics">
+                <div class="pm-box">
+                  <div class="pm-lbl">ขยะจังหวัด ✅</div>
+                  <div class="pm-val">${p.prov_tons.toLocaleString()}t</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-lbl">พื้นที่ POC 📐</div>
+                  <div class="pm-val" style="color:${st.c};">~${p.poc_tons.toLocaleString()}t</div>
+                </div>
+                <div class="pm-box" style="background:#f0fdf4;border-color:#bbf7d0;">
+                  <div class="pm-lbl">เป้ายอดขาย/ปี</div>
+                  <div class="pm-val" style="color:#14532d;">~${p.rev_m} ลบ.</div>
+                </div>
+                <div class="pm-box">
+                  <div class="pm-lbl">คะแนน 6 มิติ</div>
+                  <div class="pm-val" style="color:${p.tier_color};">${p.success}%</div>
+                </div>
+              </div>
+              <div class="poc-proj-list">
+                <strong>🌿 โครงการต่อเนื่องที่ทำอยู่แล้ว (${p.projects.length} โครงการ):</strong>
+                <ul>
+                  ${p.projects.map(x => `<li><span><strong>${x.title}</strong> <span style="color:var(--muted);">(${x.started})</span></span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="poc-foot">
+                <span style="font-size:11.5px;color:var(--muted);">⏱️ เริ่มเห็นผล: ${p.timeline}</span>
+                <button class="btn-open" onclick="event.stopPropagation();openDetail('${p.id}')">ดูรายละเอียด ›</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterPoc(cat, btn) {
+      document.querySelectorAll('.filter-bar .f-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCards(cat);
+    }
+
+    function openDetail(id) {
+      const p = POCS.find(x => x.id === id);
+      if (!p) return;
+      const st = CAT_STYLE[p.cat] || CAT_STYLE.city;
+
+      document.getElementById('overviewView').style.display = 'none';
+      document.getElementById('detailView').style.display = 'block';
+
+      document.getElementById('quickPills').innerHTML = POCS.map(x =>
+        `<button class="qp-btn ${x.id === id ? 'active' : ''}" onclick="openDetail('${x.id}')">#${x.num} ${x.short}</button>`
+      ).join('');
+
+      document.getElementById('detailContent').innerHTML = `
+        <section class="detail-hero">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="hero-kicker">#${p.num} • จ.${p.province} (${p.region}) • ${p.cat_label}</div>
+              <h1 style="font-size:24px;margin-bottom:4px;">${p.name}</h1>
+              <p style="font-size:13.5px;color:rgba(255,255,255,0.92);">${p.opp_short}</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button onclick="copyPocScript('${p.id}')" style="font-family:inherit;font-size:12px;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.18);color:#ffffff;cursor:pointer;">📋 คัดลอกสรุป 5 ส่วน</button>
+              <a href="Khohong_PBAT_Songkhla_Infographic.html" style="font-size:12px;font-weight:700;padding:8px 14px;border-radius:10px;background:#fef08a;color:#451a03;text-decoration:none;">🗺️ ดูแผนที่ จ.${p.province} ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 30-Second Pitch Script -->
+        <div class="pitch-bar">
+          <div style="flex:1;min-width:260px;">
+            <div style="font-size:12px;font-weight:700;color:#92400e;margin-bottom:3px;">🗣️ บทพูดสรุป 30 วินาที (หยิบเล่าหน้าห้องประชุมได้ทันที)</div>
+            <div style="font-size:13.2px;color:#451a03;line-height:1.55;">
+              "<strong>${p.short} (จ.${p.province})</strong> มีขยะทั้งจังหวัด <strong>${p.prov_tons.toLocaleString()} ตัน/วัน</strong> (อันดับ #${p.prov_rank} ไทย) พื้นที่เป้าหมายราว <strong>${p.poc_tons.toLocaleString()} ตัน/วัน</strong> โดยมีโครงการ <strong>${p.projects[0].title}</strong> ทำอยู่แล้ว เราจึงนำถุง PBAT ต่อยอดได้ทันที คะแนนความพร้อม 6 มิติอยู่ที่ <strong>${p.success}%</strong> เริ่มเห็นผลใน <strong>${p.timeline}</strong>"
+            </div>
+          </div>
+          <button class="f-btn active" onclick="copyPocScript('${p.id}')">📋 คัดลอกบทสรุป</button>
+        </div>
+
+        <!-- 1. ปัญหา & ขนาดพื้นที่ (Infographic) -->
+        <section class="mod-card" style="--mc:#dc2626;">
+          <div class="mod-head">
+            <div class="mod-title">🔥 1. ปัญหา &amp; ขนาดโอกาสในพื้นที่</div>
+            <span class="mod-pill" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca;">ฐานข้อมูล คพ. ปี 2568</span>
+          </div>
+          <div class="m1-grid">
+            <div>${buildWasteInfogSvg(p)}</div>
+            <div class="m1-bullets">
+              <div class="m1-box" style="background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;">
+                <strong>⚠️ ปัญหาหลักตอนนี้:</strong><br/>${p.problem_short}
+              </div>
+              <div class="m1-box" style="background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;">
+                <strong>💡 โอกาสสำคัญของ PBAT:</strong><br/>${p.opp_short}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. โครงการต่อเนื่องที่ทำอยู่แล้ว (3 Photo Cards with structured summary) -->
+        <section class="mod-card" style="--mc:#15803d;">
+          <div class="mod-head">
+            <div class="mod-title">🌿 2. โครงการต่อเนื่องที่ทำอยู่แล้ว (${p.projects.length} โครงการจริงพร้อมภาพประกอบ)</div>
+            <span class="mod-pill">ต่อยอดได้ทันที ไม่เริ่มจากศูนย์</span>
+          </div>
+          <div class="proj-3-grid">
+            ${p.projects.map(pr => `
+              <article class="proj-card">
+                <div class="proj-img">
+                  <img src="${pr.img}" alt="${pr.title}" style="${pr.img_fit === 'contain' ? 'object-fit:contain;background:#ffffff;padding:8px;' : ''}" />
+                  <span class="proj-year">📅 ${pr.started}</span>
+                  <span style="position:absolute;bottom:6px;right:6px;background:${pr.img_badge ? 'rgba(20,83,45,0.88)' : 'rgba(15,23,42,0.72)'};color:#f8fafc;font-size:9.5px;font-weight:600;padding:2px 7px;border-radius:6px;">${pr.img_badge || '📷 ภาพพื้นที่อ้างอิง'}</span>
+                </div>
+                <div class="proj-body">
+                  <div class="proj-title">${pr.title}</div>
+                  <div class="proj-row"><strong>📌 ที่มา &amp; วัตถุประสงค์:</strong> ${pr.origin}</div>
+                  <div class="proj-opp"><strong>🌿 โอกาสต่อยอด PBAT:</strong> ${pr.opp}</div>
+                  ${pr.link ? `<a class="proj-link" href="${pr.link}" ${pr.link.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>🔗 ดูแหล่งข้อมูลโครงการ ↗</a>` : ''}
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 3. สินค้า PBAT & กลุ่มเป้าหมายนำร่อง (SVG Infographic) -->
+        <section class="mod-card" style="--mc:#0284c7;">
+          <div class="mod-head">
+            <div class="mod-title">🛍️ 3. สินค้า PBAT &amp; กลุ่มเป้าหมายนำร่อง</div>
+            <span class="mod-pill" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd;">ศักยภาพรวม ${p.pbat_est}</span>
+          </div>
+          <div class="bag-3-grid">
+            ${p.bag_items.map(b => {
+              const barCol = b.type === 'trash' ? '#334155' : (b.type === 'carrier' ? '#15803d' : '#0284c7');
+              return `
+                <div class="bag-card">
+                  <div class="bag-svg-wrap">${getBagSvg(b.type)}</div>
+                  <strong style="font-size:14px;color:var(--text);">${b.name}</strong>
+                  <span class="bag-size-pill">📏 ${b.sizes}</span>
+                  <div style="font-size:12px;color:#354c3f;min-height:36px;">${b.target}</div>
+                  <div style="width:100%;display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:${barCol};">
+                    <span>สัดส่วนเป้า ${b.pct}%</span>
+                    <span>${b.est}</span>
+                  </div>
+                  <div class="bag-bar"><div class="bag-fill" style="width:${b.pct}%;background:${barCol};"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Per-Target-Bag Detailed Breakdown Table (Audited Math, No Breakeven) -->
+          <div style="margin-top:16px;background:#f8faf9;border:1.5px solid #bbf7d0;border-radius:12px;padding:14px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:14px;color:#14532d;">🧮 ตารางคำนวณเป้าหมายแยกเฉพาะถุงที่เป็นเป้าหมาย (เป้าเจาะปีแรก ${p.cap_pct}% ของตลาดถุงในพื้นที่)</strong>
+              <span style="font-size:12px;font-weight:700;color:#14532d;background:#dcfce7;padding:3px 10px;border-radius:999px;">รวม ~${p.som_t_yr.toLocaleString()} ตัน/ปี • ~${p.rev_m} ลบ./ปี (~${p.rev_6m} ลบ. / 6 ด.)</span>
+            </div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:12px;background:#ffffff;border-radius:9px;overflow:hidden;border:1px solid #dfe7e2;">
+                <thead>
+                  <tr style="background:#f0fdf4;color:#14532d;text-align:left;">
+                    <th style="padding:8px 10px;border-bottom:1px solid #cce3d2;">ประเภท &amp; ไซส์ถุงเป้าหมาย</th>
+                    <th style="padding:8px 10px;border-bottom:1px solid #cce3d2;text-align:right;">ตลาดถุงในพื้นที่ (ตัน/ปี)</th>
+                    <th style="padding:8px 10px;border-bottom:1px solid #cce3d2;text-align:right;">เป้าขายปีแรก (ตัน/ปี)</th>
+                    <th style="padding:8px 10px;border-bottom:1px solid #cce3d2;text-align:right;">เฉลี่ยต่อเดือน (กก./ด.)</th>
+                    <th style="padding:8px 10px;border-bottom:1px solid #cce3d2;">ราคาฐาน CPPC (ก่อน VAT)</th>
+                    <th style="padding:8px 10px;border-bottom:1px solid #cce3d2;text-align:right;">เป้ายอดขาย (ลบ./ปี)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${p.bag_rows.map(r => `
+                    <tr>
+                      <td style="padding:8px 10px;border-bottom:1px solid #edf2ef;">
+                        <strong>${r.name}</strong> <span style="font-size:11px;color:#0369a1;font-weight:600;">(${r.sizes})</span><br/>
+                        <span style="font-size:10.8px;color:#5a6f63;">${r.pcs_kg} • ${r.target}</span>
+                      </td>
+                      <td style="padding:8px 10px;border-bottom:1px solid #edf2ef;text-align:right;">${r.tam_yr.toLocaleString()} t <span style="font-size:10.5px;color:#5a6f63;">(${r.pct}%)</span></td>
+                      <td style="padding:8px 10px;border-bottom:1px solid #edf2ef;text-align:right;font-weight:700;color:#0369a1;">${r.som_yr.toLocaleString()} t</td>
+                      <td style="padding:8px 10px;border-bottom:1px solid #edf2ef;text-align:right;">${r.som_mo_kg.toLocaleString()} กก.</td>
+                      <td style="padding:8px 10px;border-bottom:1px solid #edf2ef;font-size:11.2px;">${r.price_lbl}</td>
+                      <td style="padding:8px 10px;border-bottom:1px solid #edf2ef;text-align:right;font-weight:700;color:#14532d;">${r.rev_m.toFixed(2)} ลบ.</td>
+                    </tr>
+                  `).join('')}
+                  <tr style="background:#f0fdf4;font-weight:700;color:#14532d;">
+                    <td style="padding:9px 10px;">รวมเฉพาะถุงเป้าหมายทั้งหมด (${p.short})</td>
+                    <td style="padding:9px 10px;text-align:right;">${p.tam_yr.toLocaleString()} t (100%)</td>
+                    <td style="padding:9px 10px;text-align:right;color:#0369a1;">${p.som_t_yr.toLocaleString()} t</td>
+                    <td style="padding:9px 10px;text-align:right;">${Math.round(p.som_t_yr * 1000 / 12).toLocaleString()} กก./ด.</td>
+                    <td style="padding:9px 10px;font-size:11px;">ครึ่งปี (6 ด.): ~${p.rev_6m} ลบ.</td>
+                    <td style="padding:9px 10px;text-align:right;font-size:13.5px;">~${p.rev_m} ลบ./ปี</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:8px;font-size:11.2px;color:#166534;">
+              <strong>📐 ทวนสอบสูตรคำนวณ:</strong> ${p.rev_note}
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 & 5: Tailored Area Strategy + 6-Axis Spider Web Chart -->
+        <div class="bottom-2-grid">
+          <!-- 4. แนวทางกลยุทธ์เฉพาะพื้นที่ -->
+          <section class="mod-card" style="--mc:#d97706;margin-bottom:0;">
+            <div class="mod-head">
+              <div class="mod-title">🎯 4. แนวทางกลยุทธ์เฉพาะพื้นที่</div>
+              <span class="mod-pill" style="background:#fef3c7;color:#92400e;border-color:#fde68a;">ปรับตามบริบท จ.${p.province}</span>
+            </div>
+            <ul class="d-list" style="margin-bottom:12px;">
+              ${p.strategy.map((s, idx) => `<li class="d-item" style="--dc:#d97706;"><strong>กลยุทธ์ที่ ${idx + 1}:</strong> ${s}</li>`).join('')}
+            </ul>
+            <div class="d-item" style="--dc:#0f766e;background:#f0fdfa;margin-bottom:8px;">
+              <strong>♻️ การจัดการปลายทาง:</strong> ${p.eol}
+            </div>
+            <div class="d-item" style="--dc:#dc2626;background:#fef2f2;">
+              <strong>⚠️ ข้อควรระวัง &amp; วิธีรับมือ:</strong> ${p.risk}
+            </div>
+          </section>
+
+          <!-- 5. คะแนนโอกาสสำเร็จ 6 มิติ (Spider Web Graph) & KPI -->
+          <section class="mod-card" style="--mc:#7c3aed;margin-bottom:0;">
+            <div class="mod-head">
+              <div class="mod-title">🕸️ 5. ประเมินโอกาสสำเร็จ 6 มิติ &amp; ตัวชี้วัด (KPI)</div>
+              <span class="mod-pill" style="background:#ede9fe;color:#6d28d9;border-color:#ddd6fe;">รวม ${p.success}%</span>
+            </div>
+            <div class="radar-layout">
+              <div>${buildSpiderSvg(p.scores, p.success)}</div>
+              <div class="radar-bars">
+                ${RADAR_AXES.map(ax => `
+                  <div class="rb-row">
+                    <div class="rb-top"><span>${ax.label}</span><span style="color:${ax.c};">${p.scores[ax.key]}%</span></div>
+                    <div class="rb-track"><div class="rb-fill" style="width:${p.scores[ax.key]}%;background:${ax.c};"></div></div>
+                    <div class="rb-desc">${ax.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="d-item" style="--dc:#7c3aed;background:#f5f3ff;margin-top:12px;">
+              <strong>🎯 เกณฑ์วัดผลความสำเร็จ (KPI):</strong> จำนวนองค์กร/โรงแรม/ร้านค้าที่เข้าร่วม • ยอดใช้ถุง PBAT จริง (กก./เดือน) • ปริมาณขยะเปียกที่ลดส่งเข้าบ่อ/เตาเผา (ตัน/เดือน)
+            </div>
+          </section>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showOverview() {
+      document.getElementById('detailView').style.display = 'none';
+      document.getElementById('overviewView').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleBlankTemplate() {
+      const box = document.getElementById('blankTplBox');
+      const btn = document.getElementById('btnTplToggle');
+      const open = box.classList.toggle('open');
+      btn.textContent = open ? '✕ ปิดเทมเพลตเปล่า' : '📄 เปิดเทมเพลตเปล่า';
+    }
+
+    function copyBlankTemplate() {
+      const txt = document.getElementById('blankTplText').textContent;
+      navigator.clipboard.writeText(txt).then(() => alert('คัดลอกเทมเพลต 5 ส่วนแล้วครับ!'));
+    }
+
+    function copyPocScript(id) {
+      const p = POCS.find(x => x.id === id);
+      if (!p) return;
+      const sc = p.scores;
+      const out = [
+        `🎯 #${p.num} ${p.name} (จ.${p.province})`,
+        `==================================================`,
+        `1. ปัญหา & ขนาดพื้นที่\n• ขยะจังหวัด ${p.prov_tons.toLocaleString()} ตัน/วัน (#${p.prov_rank} ไทย) | พื้นที่ POC ~${p.poc_tons.toLocaleString()} ตัน/วัน\n• ปัญหา: ${p.problem_short}\n• โอกาส: ${p.opp_short}`,
+        `2. โครงการต่อเนื่องที่ทำอยู่แล้ว (3 โครงการ)\n` + p.projects.map((x,i) => `  ${i+1}) ${x.title} (${x.started}) — ${x.origin} | ต่อยอด: ${x.opp}`).join('\n'),
+        `3. สินค้า PBAT & กลุ่มเป้าหมาย (${p.pbat_est})\n` + p.bag_items.map(b => `  • ${b.name} (${b.sizes}): ${b.target} [${b.est}]`).join('\n'),
+        `4. แนวทางกลยุทธ์เฉพาะพื้นที่\n` + p.strategy.map((s,i) => `  ${i+1}) ${s}`).join('\n') + `\n  • ปลายทางขยะ: ${p.eol}\n  • ข้อควรระวัง: ${p.risk}`,
+        `5. คะแนน 6 มิติ (รวม ${p.success}%): ปริมาณขยะ ${sc.vol}% | โครงการเดิม ${sc.proj}% | B2B ${sc.b2b}% | เข้าพื้นที่ ${sc.access}% | ปลายทาง ${sc.eol}% | ขยายผล ${sc.scale}%`
+      ].join('\n\n');
+      navigator.clipboard.writeText(out).then(() => alert(`คัดลอกสรุป "${p.short}" เรียบร้อยครับ!`));
+    }
+
+    renderMatrix();
+    renderRankList();
+    renderCards('all');
+  </script>
+</body>
+</html>

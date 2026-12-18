@@ -1,0 +1,4522 @@
+<!doctype html>
+<html lang="th">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ภาพรวมโครงการบรรจุภัณฑ์รักษ์โลก CPPC (WS1) | แผนปฏิบัติการ &amp; RACI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --panel: #ffffff;
+      --surface: #f8faf9;
+      --border: #dfe7e2;
+      --ink: #18271f;
+      --muted: #5a6f63;
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Executive Hero */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 56%, #16a34a 100%);
+      color: #ffffff;
+      padding: 26px 28px 30px;
+      border-bottom: 1px solid #14532d;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #fef08a;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(22px, 2.9vw, 31px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: #dcfce7;
+      margin-top: 6px;
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .hero-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* North Star Goal Strip */
+    .goal-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .g-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(10, 38, 20, 0.15);
+      border-top: 4px solid #22c55e;
+    }
+
+    .g-card.amber {
+      border-top-color: #f59e0b;
+    }
+
+    .g-card.sky {
+      border-top-color: #0ea5e9;
+    }
+
+    .g-card.purple {
+      border-top-color: #8b5cf6;
+    }
+
+    .g-lbl {
+      font-size: 11.2px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .g-val {
+      font-size: clamp(20px, 2.1vw, 25px);
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1.2;
+      margin: 4px 0 3px;
+    }
+
+    .g-card.amber .g-val {
+      color: #b45309;
+    }
+
+    .g-card.sky .g-val {
+      color: #0369a1;
+    }
+
+    .g-card.purple .g-val {
+      color: #6d28d9;
+    }
+
+    .g-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Main */
+    main {
+      padding: 20px 28px 54px;
+    }
+
+    /* Executive Visual Infographic Zone */
+    .viz-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .viz-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .viz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf2ef;
+    }
+
+    .viz-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .viz-sub {
+      font-size: 11.2px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .viz-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      white-space: nowrap;
+    }
+
+    .viz-badge.sky {
+      background: var(--sky-soft);
+      color: #0369a1;
+    }
+
+    .viz-badge.amber {
+      background: var(--amber-soft);
+      color: #92400e;
+    }
+
+    /* Pipeline Bars */
+    .pipe-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pipe-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pipe-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.2px;
+    }
+
+    .pipe-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .pipe-val {
+      font-weight: 700;
+      color: #15803d;
+      white-space: nowrap;
+    }
+
+    .pipe-track {
+      height: 10px;
+      background: #e8f0eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .pipe-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #15803d, #22c55e);
+    }
+
+    .pipe-fill.sky {
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .pipe-fill.amber {
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+    }
+
+    .pipe-fill.purple {
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+    }
+
+    .pipe-meta {
+      font-size: 10.8px;
+      color: var(--muted);
+    }
+
+    .insight-pill {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 11.6px;
+      color: #14532d;
+      line-height: 1.48;
+      margin-top: auto;
+    }
+
+    /* 6-Pillar Visual แผนงานหลัก Strip */
+    .blueprint-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bp-tile {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--c, #15803d);
+      border-radius: 13px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bp-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 35, 22, 0.09);
+      border-color: var(--c, #15803d);
+    }
+
+    .bp-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bp-ico {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .bp-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .bp-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .bp-strat {
+      background: #f0fdf4;
+      border: 1px solid #dcfce7;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11.2px;
+      color: #14532d;
+      line-height: 1.45;
+    }
+
+    .bp-tactic {
+      background: #f8faf9;
+      border: 1px solid #e6eee9;
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 11px;
+      color: #2d4236;
+      line-height: 1.45;
+    }
+
+    .bp-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-bottom: 3px;
+    }
+
+    .bp-tag.s {
+      background: #15803d;
+      color: #ffffff;
+    }
+
+    .bp-tag.t {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .bp-tactic ul {
+      margin: 2px 0 0 15px;
+      padding: 0;
+    }
+
+    .bp-tactic li {
+      margin-bottom: 2px;
+    }
+
+    .bp-pic {
+      font-size: 10.6px;
+      font-weight: 600;
+      color: #0369a1;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed #e6eee9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Strategy Banner (1 Full Row) + Tactics Action Tracker */
+    .strat-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, #f0fdf4, #f8fdf9);
+      border: 1.5px solid #86efac;
+      border-radius: 11px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+    }
+
+    .strat-banner-badge {
+      background: #15803d;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .strat-banner-txt {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #14532d;
+      line-height: 1.45;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .tactic-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #d5e2da;
+    }
+
+    .tactic-sec-title {
+      font-size: 12.8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tactic-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10.8px;
+      font-weight: 600;
+    }
+
+    .tl-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tl-pill.done {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .tl-pill.prog {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #7dd3fc;
+    }
+
+    .tl-pill.none {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .tactic-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tactic-card {
+      background: #ffffff;
+      border: 1px solid #dce7e0;
+      border-radius: 12px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 1px 4px rgba(15, 35, 22, 0.03);
+    }
+
+    .tactic-card.hot {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .tactic-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf2ef;
+    }
+
+    .tactic-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tactic-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tactic-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .tactic-cols {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tc-box {
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tc-box.done {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+    }
+
+    .tc-box.prog {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      color: #0c4a6e;
+    }
+
+    .tc-box.none {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+    }
+
+    .tc-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+      margin-bottom: 2px;
+    }
+
+    .tc-ul {
+      margin: 0 0 0 15px;
+      padding: 0;
+    }
+
+    .tc-ul li {
+      margin-bottom: 3px;
+    }
+
+    .tc-empty {
+      font-size: 11.4px;
+      opacity: 0.72;
+      font-style: italic;
+    }
+
+    .tactic-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #e6eee9;
+      font-size: 11.2px;
+      color: var(--muted);
+    }
+
+    /* Inline Edit & Save Toolbar + Editable Field Styles */
+    .edit-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 9px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+    }
+
+    .edit-bar.editing {
+      display: flex;
+    }
+
+    .gs-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 4px 12px;
+      border-bottom: 1px solid #e6eee9;
+      margin-bottom: 4px;
+    }
+
+    .gs-brand-row .gs-brand {
+      flex: 1;
+      min-width: 0;
+      padding: 2px 2px;
+      border-bottom: 0;
+      margin-bottom: 0;
+      gap: 8px;
+      white-space: normal;
+      overflow: hidden;
+    }
+
+    .gs-brand-row .gs-brand-text {
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .gs-brand-row .gs-brand-title {
+      font-size: 11.6px;
+      line-height: 1.25;
+      white-space: normal;
+      word-break: keep-all;
+    }
+
+    .gs-brand-row .gs-brand-sub {
+      font-size: 10px;
+      margin-top: 1px;
+    }
+
+    .gs-edit-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid #dfe7e2;
+      background: #f8faf9;
+      color: #465d50;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      text-decoration: none;
+      transition: all 0.14s ease;
+    }
+
+    .gs-edit-ico:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      transform: scale(1.05);
+    }
+
+    .gs-edit-ico.active {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+    }
+
+    body.gs-collapsed .gs-edit-ico {
+      display: none;
+    }
+
+    /* Sidebar Edit Controls (Rename & Reorder in Edit Mode) */
+    .gs-mv-grp {
+      display: none;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    body.gs-editing .gs-mv-grp {
+      display: inline-flex;
+    }
+
+    body.gs-collapsed .gs-mv-grp {
+      display: none !important;
+    }
+
+    .gs-mv-btn {
+      font-family: inherit;
+      font-size: 9px;
+      line-height: 1;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .gs-mv-btn:hover {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+
+    body.gs-editing .gs-item.active .gs-name[contenteditable="true"],
+    body.gs-editing .gs-item.active .gs-desc[contenteditable="true"] {
+      color: #14532d;
+      background: #ffffff;
+    }
+
+    /* Sidebar Right-Edge Resizer */
+    .gs-resizer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--gs-w) - 3px);
+      width: 6px;
+      z-index: 10000;
+      cursor: col-resize;
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+
+    .gs-resizer:hover,
+    .gs-resizer.resizing {
+      background: rgba(21, 128, 61, 0.35);
+    }
+
+    body.gs-collapsed .gs-resizer {
+      display: none;
+    }
+
+    body.gs-resizing {
+      user-select: none;
+      cursor: col-resize;
+    }
+
+    body.gs-resizing,
+    body.gs-resizing .global-sidebar {
+      transition: none !important;
+    }
+
+    /* Sidebar Drag & Drop Visual Feedback */
+    .gs-drag-hdl {
+      display: none;
+      font-size: 12px;
+      color: #94a3b8;
+      cursor: grab;
+      padding: 0 2px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    body.gs-editing .gs-drag-hdl {
+      display: inline-block;
+    }
+
+    body.gs-collapsed .gs-drag-hdl {
+      display: none !important;
+    }
+
+    .gs-dragging {
+      opacity: 0.42;
+    }
+
+    .gs-drop-over {
+      border-top: 2.5px solid #15803d !important;
+      background: #f0fdf4 !important;
+    }
+
+    .gs-acc.gs-drop-into>.gs-acc-sum {
+      background: #dcfce7 !important;
+      outline: 1.5px dashed #15803d;
+    }
+
+    /* Strategy Focus Mode (?pillar=...) — hide Overview-only executive widgets */
+    body.strat-focus-mode .goal-strip,
+    body.strat-focus-mode .viz-grid-2,
+    body.strat-focus-mode .blueprint-head,
+    body.strat-focus-mode .blueprint-grid,
+    body.strat-focus-mode .mini-viz-row,
+    body.strat-focus-mode .nav-tabs,
+    body.strat-focus-mode .pillar-chips {
+      display: none !important;
+    }
+
+    /* New Product Sales Matrix Table (Overview Page 1) */
+    .npd-matrix-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.04);
+    }
+
+    .npd-tbl-wrap {
+      overflow-x: auto;
+      border: 1px solid #d5e2da;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    table.npd-tbl {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      font-size: 12.2px;
+    }
+
+    table.npd-tbl th {
+      background: #0f6b64;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 8px;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.6px;
+    }
+
+    table.npd-tbl th:first-child {
+      text-align: left;
+      padding-left: 14px;
+      min-width: 160px;
+    }
+
+    table.npd-tbl td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #e6eee9;
+      border-right: 1px solid #edf2ef;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    table.npd-tbl tbody tr:nth-child(even) td {
+      background: #f4f7f8;
+    }
+
+    table.npd-tbl td.prod-col {
+      text-align: left;
+      padding-left: 14px;
+      font-weight: 700;
+      color: #14532d;
+      white-space: nowrap;
+    }
+
+    table.npd-tbl td.c-win {
+      background: #dcfce7 !important;
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    table.npd-tbl td.c-prog {
+      background: #e0f2fe !important;
+      color: #0c4a6e;
+      font-weight: 500;
+    }
+
+    table.npd-tbl td.c-warn {
+      background: #fef3c7 !important;
+      color: #92400e;
+      font-weight: 500;
+    }
+
+    table.npd-tbl td.c-empty {
+      color: #cbd5e1;
+    }
+    /* Scientific Evidence Summary Card (Top of Strategy 3) */
+    .ev-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid #15803d;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.04);
+    }
+    .ev-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+      margin: 12px 0;
+    }
+    .ev-kpi {
+      background: #f8faf9;
+      border: 1px solid #e2ebe5;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 11.4px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .ev-kpi-t { font-size: 11.5px; font-weight: 700; color: #14532d; margin-bottom: 4px; }
+    .ev-comm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .ev-comm {
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 11.8px;
+      line-height: 1.5;
+    }
+    .ev-comm.do { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+    .ev-comm.dont { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+    .ev-comm-h { font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+    .ev-comm ul { margin: 0 0 0 16px; padding: 0; }
+    .ev-comm li { margin-bottom: 3px; }
+    .ev-src {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #d5e2da;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    @media (max-width: 980px) {
+      .ev-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ev-comm-grid { grid-template-columns: 1fr; }
+    }
+
+
+    body.strat-focus-mode .hero {
+      padding-bottom: 20px;
+    }
+
+    .focus-back-btn {
+      display: none;
+    }
+
+    body.strat-focus-mode .focus-back-btn {
+      display: inline-flex;
+    }
+
+    .edit-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .edit-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .eb-btn {
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .eb-btn:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: var(--green-dark);
+    }
+
+    .eb-btn.primary {
+      background: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .eb-btn.primary:hover {
+      background: #14532d;
+    }
+
+    .eb-btn.amber {
+      background: #f59e0b;
+      color: #ffffff;
+      border-color: #d97706;
+    }
+
+    .eb-btn.amber:hover {
+      background: #d97706;
+    }
+
+    .eb-btn.danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .eb-btn.danger:hover {
+      background: #fee2e2;
+    }
+
+    [contenteditable="true"] {
+      outline: none;
+      border-radius: 5px;
+      padding: 1px 4px;
+      border: 1px dashed #86efac;
+      background: rgba(255, 255, 255, 0.85);
+      cursor: text;
+      transition: border-color 0.14s, box-shadow 0.14s;
+    }
+
+    [contenteditable="true"]:focus {
+      border: 1.5px solid #15803d;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+    }
+
+    .tc-item-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .tc-item-txt {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tc-mini-acts {
+      display: inline-flex;
+      gap: 2px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .tc-act-btn {
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .tc-act-btn:hover {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+    }
+
+    .tc-act-btn.del:hover {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    .tc-add-btn {
+      margin-top: 5px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px dashed #94a3b8;
+      background: rgba(255, 255, 255, 0.7);
+      color: #334155;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .tc-add-btn:hover {
+      background: #ffffff;
+      border-color: #15803d;
+      color: #14532d;
+    }
+
+    .st-select {
+      font-family: inherit;
+      font-size: 10.8px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .save-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+      background: #14532d;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 35, 22, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .save-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Version Control & Edit Log Modal */
+    .vc-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10001;
+      background: rgba(15, 23, 20, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .vc-backdrop.open {
+      display: flex;
+    }
+
+    .vc-modal {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: min(860px, 96vw);
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 48px rgba(15, 35, 22, 0.25);
+      overflow: hidden;
+    }
+
+    .vc-head {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #14532d, #15803d);
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vc-head h3 {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .vc-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vc-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .vc-bar {
+      padding: 10px 18px;
+      background: #f8faf9;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vc-body {
+      padding: 14px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vc-entry {
+      border: 1px solid #e2ebe5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .vc-entry-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .vc-entry-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .vc-ver {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .vc-act {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .vc-ts {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .vc-det {
+      font-size: 12.2px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .vc-sec-lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-top: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px dashed #d5e2da;
+    }
+
+    /* Status Donut + Team Workload Mini Row */
+    .mini-viz-row {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .donut-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .donut-leg {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.8px;
+      flex: 1;
+    }
+
+    .dl-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    /* View Tabs */
+    .nav-tabs {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 35, 22, 0.04);
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+
+    .tab-btn:hover {
+      border-color: #86efac;
+      color: var(--green-dark);
+      background: #f0fdf4;
+    }
+
+    .tab-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .search-inp {
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      width: 240px;
+      outline: none;
+    }
+
+    .search-inp:focus {
+      border-color: var(--green);
+      background: #ffffff;
+    }
+
+    /* Pillar Filter Chips */
+    .pillar-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .p-chip {
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .p-chip:hover {
+      border-color: #86efac;
+      color: var(--green-dark);
+    }
+
+    .p-chip.active {
+      background: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    /* Strategy Cards */
+    .strat-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .s-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--green);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.04);
+    }
+
+    .s-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #edf2ef;
+      margin-bottom: 12px;
+    }
+
+    .s-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s-pics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pic-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .pic-pill.shadow {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .act-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .act-box {
+      background: var(--surface);
+      border: 1px solid #e4ede7;
+      border-radius: 11px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .act-box.hot {
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+    }
+
+    .act-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .h-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e8f0eb;
+      color: #2d4739;
+    }
+
+    .st-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .st-hot {
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .st-progress {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .st-plan {
+      background: #f3e8ff;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .st-wait {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .act-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .act-ul {
+      margin-left: 16px;
+      font-size: 12.4px;
+      color: #2d4236;
+      line-height: 1.55;
+    }
+
+    .act-ul li {
+      margin-bottom: 3px;
+    }
+
+    .act-next {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed #d5e2da;
+      font-size: 11.8px;
+      color: #14532d;
+    }
+
+    .act-pic {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .act-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .mini-lnk {
+      font-size: 11.2px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .mini-lnk:hover {
+      background: #14532d;
+    }
+
+    /* ตารางแบ่งหน้าที่ (RACI) Table */
+    .panel-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.04);
+    }
+
+    .raci-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    table.raci-tbl {
+      width: 100%;
+      min-width: 960px;
+      border-collapse: collapse;
+      font-size: 12.2px;
+    }
+
+    table.raci-tbl th,
+    table.raci-tbl td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #e9f0ec;
+      border-right: 1px solid #edf2ef;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    table.raci-tbl th.subj-col,
+    table.raci-tbl td.subj-col {
+      text-align: left;
+      padding-left: 12px;
+      padding-right: 10px;
+    }
+
+    table.raci-tbl thead tr.grp-row th {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px;
+    }
+
+    table.raci-tbl thead th.grp-slp {
+      background: #dcfce7;
+      color: #14532d;
+      border-bottom: 2px solid #86efac;
+    }
+
+    table.raci-tbl thead th.grp-shd {
+      background: #e0f2fe;
+      color: #0369a1;
+      border-bottom: 2px solid #7dd3fc;
+    }
+
+    table.raci-tbl thead th.person-th {
+      background: #f6faf7;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: background 0.14s;
+      white-space: nowrap;
+      min-width: 56px;
+    }
+
+    table.raci-tbl thead th.person-th.shd-th {
+      background: #f3f9fd;
+      color: #0c4a6e;
+    }
+
+    table.raci-tbl thead th.person-th:hover {
+      background: #dcfce7;
+    }
+
+    table.raci-tbl thead th.person-th.col-hl,
+    table.raci-tbl td.col-hl {
+      background: #fef9c3 !important;
+    }
+
+    table.raci-tbl th.sep-left,
+    table.raci-tbl td.sep-left {
+      border-left: 2.5px solid #b7d7c3;
+    }
+
+    table.raci-tbl tbody tr:hover td {
+      background: #f8fdf9;
+    }
+
+    table.raci-tbl tfoot td {
+      background: #f1f7f3;
+      font-weight: 700;
+      font-size: 11px;
+      color: var(--ink);
+      border-top: 2px solid #cde0d4;
+    }
+
+    .m-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 26px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .m-R {
+      background: #15803d;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(21, 128, 61, 0.28);
+    }
+
+    .m-C {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1.5px solid #f59e0b;
+    }
+
+    .m-S {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(2, 132, 199, 0.24);
+    }
+
+    .m-dot {
+      color: #cbd5ce;
+      font-size: 14px;
+    }
+
+    /* Shadow Team Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .t-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--green);
+      border-radius: 13px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.04);
+    }
+
+    .t-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .t-av {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #14532d, #16a34a);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .t-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .t-dept {
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+
+    .t-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .t-role {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: #f0fdf4;
+      color: #14532d;
+      border: 1px solid #bbf7d0;
+    }
+
+    .t-actions {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid #edf2ef;
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .t-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--green-dark);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .t-btn:hover {
+      background: #dcfce7;
+      border-color: #86efac;
+    }
+
+    .sec-view {
+      display: none;
+    }
+
+    .sec-view.active {
+      display: block;
+    }
+
+    @media (max-width: 980px) {
+      .goal-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .viz-grid-2,
+      .mini-viz-row,
+      .tactic-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .blueprint-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .goal-strip,
+      .team-grid,
+      .blueprint-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media print {
+
+      .nav-tabs,
+      .pillar-chips,
+      .hero-actions,
+      .edit-bar,
+      .tc-mini-acts,
+      .tc-add-btn {
+        display: none !important;
+      }
+
+      .sec-view {
+        display: block !important;
+        margin-bottom: 24px;
+      }
+    }
+
+
+
+
+
+
+    /* === Unified Global Left Sidebar (Pinned Open Default + Collapsible) === */
+    :root {
+      --gs-w: 236px;
+    }
+
+    body.gs-collapsed {
+      --gs-w: 64px;
+    }
+
+    body {
+      padding-left: var(--gs-w) !important;
+      transition: padding-left 0.2s ease;
+    }
+
+    nav.global-sidebar,
+    .global-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--gs-w);
+      background: #ffffff;
+      border-right: 1px solid #dfe7e2;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      padding: 10px 8px;
+      gap: 4px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.2s ease;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+    }
+
+    .gs-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 9px 14px;
+      border-bottom: 1px solid #e6eee9;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .gs-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #14532d, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .gs-brand-text {
+      transition: opacity 0.15s ease;
+    }
+
+    body.gs-collapsed .gs-brand-text {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gs-brand-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #14532d;
+      line-height: 1.2;
+    }
+
+    .gs-brand-sub {
+      font-size: 10.5px;
+      color: #5a6f63;
+    }
+
+    .gs-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .gs-group-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      padding: 8px 10px 3px;
+      margin-top: 4px;
+      border-top: 1px solid #edf2ef;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+
+    .gs-group-lbl:first-child {
+      margin-top: 0;
+      border-top: 0;
+      padding-top: 2px;
+    }
+
+    body.gs-collapsed .gs-group-lbl {
+      opacity: 0;
+      height: 6px;
+      padding: 0;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    /* Strategy Accordion Groups in Sidebar */
+    .gs-acc {
+      margin-top: 2px;
+      border-top: 1px solid #edf2ef;
+      padding-top: 2px;
+    }
+
+    .gs-acc-sum {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #14532d;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+
+    .gs-acc-sum::-webkit-details-marker {
+      display: none;
+    }
+
+    .gs-acc-sum:hover {
+      background: #f0fdf4;
+    }
+
+    .gs-acc-ico {
+      width: 22px;
+      text-align: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .gs-acc-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .gs-acc-chev {
+      font-size: 10px;
+      color: #5a6f63;
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .gs-acc[open]>.gs-acc-sum .gs-acc-chev {
+      transform: rotate(90deg);
+    }
+
+    .gs-acc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 2px 0 4px 10px;
+      padding-left: 6px;
+      border-left: 2px solid #dcfce7;
+    }
+
+    .gs-acc-body .gs-item {
+      padding: 6px 8px;
+      gap: 8px;
+    }
+
+    .gs-acc-body .gs-icon {
+      width: 22px;
+      font-size: 15px;
+    }
+
+    .gs-acc-body .gs-name {
+      font-size: 12px;
+    }
+
+    .gs-acc-body .gs-desc {
+      font-size: 9.8px;
+    }
+
+    body.gs-collapsed .gs-acc-title,
+    body.gs-collapsed .gs-acc-chev {
+      display: none;
+    }
+
+    body.gs-collapsed .gs-acc-body {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .gs-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #465d50 !important;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .gs-item.dragging {
+      opacity: 0.4;
+      border: 1.5px dashed #15803d;
+    }
+
+    .gs-item.drag-over {
+      border-top: 2.5px solid #15803d;
+      background: #f0fdf4;
+    }
+
+    .gs-drag {
+      font-size: 12px;
+      color: #9ab2a4;
+      cursor: grab;
+      padding: 0 2px;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.14s;
+    }
+
+    .gs-item:hover .gs-drag {
+      opacity: 1;
+    }
+
+    .gs-item.active .gs-drag {
+      color: #bbf7d0;
+    }
+
+    body.gs-collapsed .gs-drag {
+      display: none;
+    }
+
+    .gs-item:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #bbf7d0;
+    }
+
+    .gs-item.active {
+      background: #15803d;
+      color: #ffffff !important;
+      border-color: #15803d;
+    }
+
+    .gs-icon {
+      width: 28px;
+      text-align: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .gs-label {
+      transition: opacity 0.15s ease;
+      min-width: 0;
+    }
+
+    body.gs-collapsed .gs-label {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gs-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .gs-desc {
+      font-size: 10.5px;
+      color: #647b6e;
+    }
+
+    .gs-item.active .gs-desc {
+      color: #dcfce7;
+    }
+
+    .gs-spacer {
+      flex: 1;
+    }
+
+    .gs-footer {
+      border-top: 1px solid #e6eee9;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gs-date-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .gs-pin-btn {
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: #f8faf9;
+      border: 1px solid #dfe7e2;
+      color: #3d5246;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .gs-pin-btn:hover {
+      background: #eef3f0;
+      color: #18271f;
+    }
+
+    @media print {
+      .global-sidebar {
+        display: none !important;
+      }
+
+      body {
+        padding-left: 0 !important;
+      }
+    }
+  
+    /* Overview Page ends cleanly after Shadow Workload row; details live in Strategy Focus pages (?pillar=...) */
+    body:not(.strat-focus-mode) .nav-tabs,
+    body:not(.strat-focus-mode) #view-strat,
+    body:not(.strat-focus-mode) #view-raci,
+    body:not(.strat-focus-mode) #view-team {
+      display: none !important;
+    }
+    body.strat-focus-mode #view-raci,
+    body.strat-focus-mode #view-team {
+      display: none !important;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- Unified Global Navigation Sidebar -->
+  <nav class="global-sidebar" id="globalSidebar">
+    <div class="gs-brand-row">
+      <a class="gs-brand" href="Khohong_PBAT_Project_Overview.html">
+        <div class="gs-logo">🌿</div>
+        <div class="gs-brand-text">
+          <div class="gs-brand-title">บรรจุภัณฑ์ย่อยสลายรักโลก</div>
+          <div class="gs-brand-sub">CPPC × SLP4</div>
+        </div>
+      </a>
+      <button class="gs-edit-ico" id="btnToggleEdit" onclick="toggleEditMode()" title="เปิด / ปิดโหมดแก้ไข">✏️</button>
+    </div>
+    <div class="gs-nav-list" id="gsNavList">
+      <div class="gs-group-lbl">ภาพรวมโครงการ</div>
+      <a class="gs-item active" href="Khohong_PBAT_Project_Overview.html" data-gs-key="overview"
+        title="ภาพรวมโครงการ CPPC">
+        <span class="gs-icon">🏢</span>
+        <div class="gs-label">
+          <div class="gs-name">ภาพรวมโครงการ CPPC</div>
+          <div class="gs-desc">แผน 4 ด้าน • RACI • ทีมงาน</div>
+        </div>
+      </a>
+      <div class="gs-group-lbl">4 กลยุทธ์หลัก</div>
+      <details class="gs-acc" data-strat="product">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark"><span class="gs-acc-ico">🧪</span><span
+            class="gs-acc-title">กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=product" data-gs-key="strat_product"
+            title="แผนพัฒนาสินค้า & ลดต้นทุน">
+            <span class="gs-icon">🧪</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนพัฒนาสินค้า & ลดต้นทุน</div>
+              <div class="gs-desc">PHA • NPD • ปรับสูตร • Benchmark</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Bag_Usage_Infographic.html" data-gs-key="bag_usage"
+            title="ปริมาณและราคาถุง">
+            <span class="gs-icon">🛍️</span>
+            <div class="gs-label">
+              <div class="gs-name">ปริมาณและราคาถุง</div>
+              <div class="gs-desc">ขยะคอหงส์ & เทียบราคา CP</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="sales">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 2: ช่องทางการขาย"><span class="gs-acc-ico">🛒</span><span
+            class="gs-acc-title">กลยุทธ์ 2: ช่องทางการขาย</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=sales" data-gs-key="strat_sales"
+            title="แผนช่องทางการขาย">
+            <span class="gs-icon">🛒</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนช่องทางการขาย</div>
+              <div class="gs-desc">CP Axtra • True Coffee • CPF</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="brand" open>
+        <summary class="gs-acc-sum" title="กลยุทธ์ 3: แบรนด์ & POC ⭐"><span class="gs-acc-ico">🌿</span><span
+            class="gs-acc-title">กลยุทธ์ 3: แบรนด์ & POC ⭐</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=brand" data-gs-key="strat_brand"
+            title="แผนแบรนด์ & POC นำร่อง">
+            <span class="gs-icon">🌿</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนแบรนด์ & POC นำร่อง</div>
+              <div class="gs-desc">Green packs • Web • POC</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Songkhla_Infographic.html" data-gs-key="infographic"
+            title="แผนที่ขยะ 77 จังหวัด">
+            <span class="gs-icon">🗺️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนที่ขยะ 77 จังหวัด</div>
+              <div class="gs-desc">คัดเลือกพื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_POC_Expansion.html" data-gs-key="poc_other" title="POC พื้นที่อื่นๆ">
+            <span class="gs-icon">🎯</span>
+            <div class="gs-label">
+              <div class="gs-name">POC พื้นที่อื่นๆ</div>
+              <div class="gs-desc">9 พื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Immersive_Timeline.html" data-gs-key="timeline"
+            title="คอหงส์: ไทม์ไลน์เปิดตัวงาน">
+            <span class="gs-icon">📅</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: ไทม์ไลน์เปิดตัวงาน</div>
+              <div class="gs-desc">ลำดับงาน M0 → M7</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Launch_Dashboard.html" data-gs-key="dashboard"
+            title="คอหงส์: แผนงาน & เช็กลิสต์">
+            <span class="gs-icon">📋</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนงาน & เช็กลิสต์</div>
+              <div class="gs-desc">แผนผังงาน 32 รายการ</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Map.html" data-gs-key="map" title="คอหงส์: แผนที่ & ทริป">
+            <span class="gs-icon">📍</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนที่ & ทริป</div>
+              <div class="gs-desc">14 จุดหลัก • 23–25 ธ.ค.</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Trip_Itinerary_24_27Dec.html" data-gs-key="trip_itinerary"
+            title="ตาราง: แผนการเดินทาง 24–27 ธ.ค.">
+            <span class="gs-icon">🚐</span>
+            <div class="gs-label">
+              <div class="gs-name">ตาราง: แผนการเดินทาง 24–27 ธ.ค.</div>
+              <div class="gs-desc">คิวราชการ/เอกชน • รถตู้</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Mayor_Projects.html" data-gs-key="mayor_projects"
+            title="คอหงส์: โครงการต่อเนื่องนายกฯ">
+            <span class="gs-icon">🏛️</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: โครงการต่อเนื่องนายกฯ</div>
+              <div class="gs-desc">6 โครงการจริง ทม.คอหงส์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Influencers_Experts.html" data-gs-key="influencers"
+            title="อินฟลูเอนเซอร์ & วิทยากร">
+            <span class="gs-icon">🌟</span>
+            <div class="gs-label">
+              <div class="gs-name">อินฟลูเอนเซอร์ & วิทยากร</div>
+              <div class="gs-desc">16 ราย • สื่อสารแบรนด์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Posters.html" data-gs-key="posters" title="ชุดโปสเตอร์ PBAT">
+            <span class="gs-icon">🖼️</span>
+            <div class="gs-label">
+              <div class="gs-name">ชุดโปสเตอร์ PBAT</div>
+              <div class="gs-desc">8 แผ่น พร้อมพิมพ์ A3</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="circular">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"><span class="gs-acc-ico">♻️</span><span
+            class="gs-acc-title">กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=circular" data-gs-key="strat_circular"
+            title="แผนเศรษฐกิจหมุนเวียน">
+            <span class="gs-icon">♻️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนเศรษฐกิจหมุนเวียน</div>
+              <div class="gs-desc">PPP Plastic • แยกคืน • BOI/Carbon</div>
+            </div>
+          </a>
+        </div>
+      </details>
+<div class="gs-group-lbl">ข้อมูลอ้างอิง</div>
+      <a class="gs-item" href="Khohong_PBAT_Data_Methodology.html" data-gs-key="methodology"
+        title="ที่มาและวิธีเก็บข้อมูล">
+        <span class="gs-icon">📚</span>
+        <div class="gs-label">
+          <div class="gs-name">ที่มาและวิธีเก็บข้อมูล</div>
+          <div class="gs-desc">ชั่งรถ • Open Data • สูตร</div>
+        </div>
+      </a>
+    </div>
+    <div class="gs-spacer"></div>
+    <div class="gs-footer">
+      <div class="gs-date-pill" title="วันเปิดตัว อาทิตย์ 24 ม.ค. 70">
+        <span class="gs-icon" style="font-size:15px;">🎉</span>
+        <div class="gs-label">
+          <div style="font-weight:600;">เปิดตัว 24 ม.ค. 70</div>
+          <div style="font-size:9.5px;opacity:0.85;">พบนายกฯ 23–25 ธ.ค. 69</div>
+        </div>
+      </div>
+      <button class="gs-pin-btn" onclick="toggleGlobalSidebar()" title="หุบ / กางแถบเมนูด้านซ้าย">
+        <span class="gs-icon" id="gsToggleIcon" style="font-size:14px;">◀</span>
+        <span class="gs-label" id="gsToggleText">หุบแถบเมนู</span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function () {
+      function syncBtn() {
+        const c = document.body.classList.contains('gs-collapsed');
+        const ic = document.getElementById('gsToggleIcon');
+        const tx = document.getElementById('gsToggleText');
+        if (ic) ic.textContent = c ? '▶' : '◀';
+        if (tx) tx.textContent = c ? 'กางแถบเมนู' : 'หุบแถบเมนู';
+      }
+      if (localStorage.getItem('cppc_gs_collapsed') === '1') {
+        document.body.classList.add('gs-collapsed');
+      }
+      syncBtn();
+      window.toggleGlobalSidebar = function () {
+        document.body.classList.toggle('gs-collapsed');
+        localStorage.setItem('cppc_gs_collapsed', document.body.classList.contains('gs-collapsed') ? '1' : '0');
+        syncBtn();
+        setTimeout(() => {
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        }, 220);
+      };
+
+      // Grouped sidebar uses clean fixed 3-section structure (clear legacy flat order key if present)
+      try { localStorage.removeItem('cppc_gs_order_v1'); } catch (e) { }
+    })();
+  </script>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker" id="heroKicker">🏢 CPPC × SLP4 (WS1) • โครงการมุ่งสู่บรรจุภัณฑ์รักษ์โลกและย่อยสลายได้
+          </div>
+          <h1 id="heroTitle">ภาพรวมโครงการ CPPC และแผนงาน 4 ด้าน</h1>
+          <p class="hero-sub" id="heroSub">สรุปเป้าหมายโครงการ (2027–2031), แผนปฏิบัติการ 4 กลยุทธ์หลัก, ตาราง RACI ทีม
+            SLP
+            และทำเนียบทีม Shadow 6 ท่าน จากไฟล์ <code>Key Summary _ แผนปฏิบัติการ_WS1n.xlsx</code></p>
+        </div>
+        <div class="hero-actions">
+          <a class="hero-btn focus-back-btn" href="Khohong_PBAT_Project_Overview.html">← กลับหน้าภาพรวมโครงการ</a>
+          <button class="hero-btn" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+          <a class="hero-btn" href="Key Summary _ แผนปฏิบัติการ_WS1n.xlsx">📥 เปิดไฟล์ Excel ต้นฉบับ ↗</a>
+        </div>
+      </div>
+
+      <div class="goal-strip">
+        <div class="g-card">
+          <div class="g-lbl">🎯 เป้าหมายระยะยาว (ปี 2031)</div>
+          <div class="g-val">6,500 <span style="font-size:13px;font-weight:500;">ลบ.</span></div>
+          <div class="g-sub">กำไรสุทธิ <strong>10%</strong> — มุ่งสู่ผู้นำบรรจุภัณฑ์รักษ์โลก</div>
+        </div>
+        <div class="g-card amber">
+          <div class="g-lbl">🚀 เป้าหมายระยะสั้น (ปี 2027)</div>
+          <div class="g-val">400 <span style="font-size:13px;font-weight:500;">ลบ.</span></div>
+          <div class="g-sub">กำไรสุทธิ <strong>3%</strong> — เป้าหมายเฟส 1 (ปี 2027)</div>
+        </div>
+        <div class="g-card sky">
+          <div class="g-lbl">🔥 โอกาสขาย PBAT ทำได้ก่อน ในเครือ</div>
+          <div class="g-val">2,800 <span style="font-size:13px;font-weight:500;">ตัน/ปี</span></div>
+          <div class="g-sub">CP Axtra ถุงม้วนปรุ (80 บ./กก.) + True Coffee 600k บ./ปี</div>
+        </div>
+        <div class="g-card purple">
+          <div class="g-lbl">⭐ โมเดลทดลองนำร่อง (POC #1)</div>
+          <div class="g-val">คอหงส์ <span style="font-size:13px;font-weight:500;">หาดใหญ่</span></div>
+          <div class="g-sub">พบนายกฯ 23–25 ธ.ค. • เปิดตัว 24 ม.ค. 2027 (ตลาดเกษตร/Food Station ม.อ.) • ขยาย อุทัยธานี
+            กทม. สระบุรี</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="edit-bar" id="editBar">
+        <div class="edit-bar-left">
+          <button class="eb-btn primary" onclick="saveEdits(true)">💾 บันทึก (Save)</button>
+          <button class="eb-btn" onclick="toggleEditMode()">✅ เสร็จสิ้น</button>
+          <span id="saveStatusTxt">✏️ กำลังอยู่ในโหมดแก้ไข — คลิกพิมพ์แก้ได้ทุกช่อง</span>
+        </div>
+        <div class="edit-bar-right">
+          <button class="eb-btn" id="btnOpenLog" onclick="openVersionLog()"
+            title="ดูประวัติการแก้ไขและ Version Control">🕒 ประวัติการแก้ไข (0)</button>
+          <button class="eb-btn" onclick="exportEditsJson()" title="ส่งออกข้อมูลที่แก้ไขเป็นไฟล์ JSON">📤 Export
+            JSON</button>
+          <button class="eb-btn" onclick="document.getElementById('importJsonInp').click()"
+            title="นำเข้าข้อมูลจากไฟล์ JSON">📥 Import JSON</button>
+          <input type="file" id="importJsonInp" accept=".json" style="display:none;"
+            onchange="importEditsJson(event)" />
+          <button class="eb-btn danger" onclick="resetEdits()" title="ล้างค่าที่แก้ไขและกลับไปใช้ข้อมูลเริ่มต้น">🔄
+            คืนค่าเริ่มต้น</button>
+        </div>
+      </div>
+    <!-- EXECUTIVE INFOGRAPHIC ZONE (GRASP IN 10 SECONDS!) -->
+    <div class="viz-grid-2">
+      <!-- Chart 1: Revenue & Net Profit Growth Trajectory (2027 -> 2031 Annual Breakdown) -->
+      <article class="viz-card">
+        <div class="viz-head">
+          <div>
+            <div class="viz-title">📈 เส้นทางเติบโตยอดขาย &amp; กำไรสุทธิรายปี (ปี 2027 → ปี 2031)</div>
+            <div class="viz-sub">แยกตามรายปี 2027–2031 เทียบเป้าระยะสั้น (400 ลบ. · 3%) สู่เป้าระยะยาว (6,500 ลบ. · 10%
+              = โต 16.25 เท่า)</div>
+          </div>
+          <span class="viz-badge">Annual Target Growth</span>
+        </div>
+
+        <svg viewBox="0 0 620 226"
+          style="width:100%;max-width:760px;height:auto;margin:0 auto;display:block;overflow:visible;" role="img"
+          aria-label="กราฟเติบโตยอดขายรายปี 2027 ถึง 2031 จาก 400 ล้านบาท สู่ 6,500 ล้านบาท">
+          <defs>
+            <linearGradient id="gBar1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f59e0b" />
+              <stop offset="100%" stop-color="#d97706" />
+            </linearGradient>
+            <linearGradient id="gBar2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+            <linearGradient id="gBar3a" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4ade80" />
+              <stop offset="100%" stop-color="#16a34a" />
+            </linearGradient>
+            <linearGradient id="gBar3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22c55e" />
+              <stop offset="100%" stop-color="#14532d" />
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="48" y1="26" x2="596" y2="26" stroke="#e8f0eb" stroke-dasharray="3,3" />
+          <line x1="48" y1="71" x2="596" y2="71" stroke="#e8f0eb" stroke-dasharray="3,3" />
+          <line x1="48" y1="116" x2="596" y2="116" stroke="#e8f0eb" stroke-dasharray="3,3" />
+          <line x1="48" y1="162" x2="596" y2="162" stroke="#cbd8d0" />
+          <text x="42" y="30" text-anchor="end" font-size="10" fill="#5a6f63">6,500</text>
+          <text x="42" y="75" text-anchor="end" font-size="10" fill="#5a6f63">4,000</text>
+          <text x="42" y="120" text-anchor="end" font-size="10" fill="#5a6f63">2,000</text>
+          <text x="42" y="165" text-anchor="end" font-size="10" fill="#5a6f63">0 ลบ.</text>
+
+          <!-- Growth Curve Arrow -->
+          <path d="M104 136 Q 315 112, 514 34" fill="none" stroke="#15803d" stroke-width="2.2" stroke-dasharray="5,4" />
+          <polygon points="520,31 508,31 514,42" fill="#15803d" />
+          <rect x="248" y="42" width="118" height="22" rx="11" fill="#dcfce7" stroke="#86efac" />
+          <text x="307" y="57" text-anchor="middle" font-size="10.8" font-weight="700" fill="#14532d">🚀 โต ×16.25
+            เท่า</text>
+
+          <!-- Bar 1: 2027 (Phase 1 - 400M, 3% profit = 12M) -->
+          <rect x="75" y="144" width="58" height="18" rx="5" fill="url(#gBar1)" />
+          <text x="104" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">400 ลบ.</text>
+          <text x="104" y="139" text-anchor="middle" font-size="9.5" font-weight="600" fill="#78350f">กำไร 3% (~12
+            ลบ.)</text>
+          <text x="104" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18271f">ปี 2027</text>
+
+          <!-- Bar 2: 2028 (Phase 2) -->
+          <rect x="181" y="126" width="58" height="36" rx="5" fill="url(#gBar2)" opacity="0.78" />
+          <text x="210" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">ขยายผล</text>
+          <text x="210" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18271f">ปี 2028</text>
+
+          <!-- Bar 3: 2029 (Phase 2) -->
+          <rect x="287" y="98" width="58" height="64" rx="5" fill="url(#gBar2)" opacity="0.92" />
+          <text x="316" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">Scale-Up</text>
+          <text x="316" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18271f">ปี 2029</text>
+
+          <!-- Bar 4: 2030 (Phase 3) -->
+          <rect x="393" y="64" width="58" height="98" rx="6" fill="url(#gBar3a)" opacity="0.88" />
+          <text x="422" y="57" text-anchor="middle" font-size="10.5" font-weight="700"
+            fill="#15803d">เร่งกำลังผลิต</text>
+          <text x="422" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">ปี 2030</text>
+
+          <!-- Bar 5: 2031 (Phase 3 - 6,500M, 10% profit = 650M) -->
+          <rect x="499" y="26" width="60" height="136" rx="6" fill="url(#gBar3)" />
+          <text x="529" y="11" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">6,500 ลบ.</text>
+          <text x="529" y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">กำไร 10% (~650
+            ลบ.)</text>
+          <text x="529" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">ปี 2031 ★</text>
+
+          <!-- Phase Grouping Pills underneath years -->
+          <rect x="54" y="188" width="100" height="32" rx="7" fill="#fef3c7" stroke="#fde68a" />
+          <text x="104" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">เฟส 1 (2027)</text>
+          <text x="104" y="214" text-anchor="middle" font-size="8.8" fill="#78350f">ทำได้ก่อน + POC คอหงส์</text>
+
+          <rect x="166" y="188" width="194" height="32" rx="7" fill="#e0f2fe" stroke="#bae6fd" />
+          <text x="263" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">เฟส 2 (ปี
+            2028–2029)</text>
+          <text x="263" y="214" text-anchor="middle" font-size="8.8" fill="#0c4a6e">ขยายผล ท่องเที่ยว +
+            นอกเครือ/ตปท.</text>
+
+          <rect x="372" y="188" width="208" height="32" rx="7" fill="#dcfce7" stroke="#86efac" />
+          <text x="476" y="201" text-anchor="middle" font-size="10" font-weight="700" fill="#14532d">เฟส 3 (ปี
+            2030–2031)</text>
+          <text x="476" y="214" text-anchor="middle" font-size="8.8" fill="#15803d">PHA + BDO ต้นทุนต่ำ +
+            Circular</text>
+        </svg>
+
+        <div class="insight-pill">
+          <strong>💡 จุดเปลี่ยนสำคัญ:</strong> เป้าระยะสั้นเฟส 1 (ปี 2027) <strong>400 ลบ. (กำไร 3%)</strong>
+          ขยายผลต่อเนื่องในเฟส 2 (ปี 2028–2029) สู่เป้าระยะยาวเฟส 3 (ปี 2030–2031) ที่ <strong>6,500 ลบ. (กำไร
+            10%)</strong> — เร่งปิดดีล Big Volume ในเครือ (CP Axtra / CPF / CP All) คู่กับสร้างต้นแบบ <strong>POC
+            คอหงส์</strong>
+        </div>
+      </article>
+    </div>
+
+<!-- 6-PILLAR CLICKABLE VISUAL BLUEPRINT -->
+    <div class="blueprint-head"
+      style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+      <strong style="font-size:14px;color:var(--green-dark);">🧭 แผนผัง 4 เสาหลักกลยุทธ์สู่เป้าหมาย 6,500 ล้านบาท —
+        แยกกลยุทธ์ &amp; ยุทธวิธี (คลิกแต่ละเสาเพื่อเปิดดูรายละเอียดเชิงลึก)</strong>
+      <span style="font-size:11.2px;color:var(--muted);">🎯 กลยุทธ์ = ทิศทางหลัก • ⚡ ยุทธวิธี = แนวทางลงมือทำ</span>
+    </div>
+    <div class="blueprint-grid">
+      <div class="bp-tile" style="--c:#15803d;" onclick="jumpPillar('product')">
+        <div class="bp-top">
+          <div class="bp-ico">🧪</div>
+          <div>
+            <div class="bp-num">เสาหลัก 1</div>
+            <div class="bp-name">พัฒนาสินค้า, ลดต้นทุน &amp; Benchmarking</div>
+          </div>
+        </div>
+        <div class="bp-strat">
+          <span class="bp-tag s">🎯 กลยุทธ์</span>
+          <div>พัฒนาสินค้าบรรจุภัณฑ์รักษ์โลกครบทุกกลุ่ม (3R/PBAT/PCR/PHA) ควบคู่ลดต้นทุนทั้งห่วงโซ่และเทียบเคียงเทคโนโลยีต้นน้ำระดับโลก</div>
+        </div>
+        <div class="bp-tactic">
+          <span class="bp-tag t">⚡ ยุทธวิธี</span>
+          <ul>
+            <li>ร่วมกับนักวิจัยจัดหาวัสดุนวัตกรรมชีวภาพ (PHA) และทำ NPD ราย BU ตามปริมาณการใช้จริง</li>
+            <li>ปรับสูตร PBAT+PLA, หา New Sourcing และลดต้นทุน Logistic</li>
+            <li>Benchmarking ต้นน้ำ: โมเดลผลิต PBAT ต้นทุนต่ำในจีน และแหล่งวัตถุดิบ BDO มองโกเลียใน</li>
+          </ul>
+        </div>
+        <div class="bp-pic"><span>👤 K.Nu • เชล, แอร์, ป๊อบ</span><span>ดูรายละเอียด ↗</span></div>
+      </div>
+
+      <div class="bp-tile" style="--c:#0284c7;" onclick="jumpPillar('sales')">
+        <div class="bp-top">
+          <div class="bp-ico">🛒</div>
+          <div>
+            <div class="bp-num">เสาหลัก 2 (อัปเดต Dec 2026)</div>
+            <div class="bp-name">ช่องทางการขาย</div>
+          </div>
+        </div>
+        <div class="bp-strat">
+          <span class="bp-tag s">🎯 กลยุทธ์</span>
+          <div>เร่งปิดดีลสินค้าใหม่ PBAT / PE Recycle ในเครือ CP (True Coffee, Makro/Lotus, CPF, CP All) เป็นฐานรายได้หลัก</div>
+        </div>
+        <div class="bp-tactic">
+          <span class="bp-tag t">⚡ ยุทธวิธี</span>
+          <ul>
+            <li><strong>True Coffee PBAT</strong> ผ่านแล้ว ขายจริง Wk.2 ม.ค. 2027 • <strong>Makro/Lotus</strong> ติดตามราคาถุงกระตุก PBAT &amp; feedback ถุงหูหิ้ว</li>
+            <li><strong>CPF/5 ดาว</strong> รอผลประมูลถุงชิ้นส่วน &amp; หูหิ้ว (60–62 บ./กก.) • <strong>CP All</strong> ขึ้นทะเบียนสั่ง PCR 50 กก. ทำตัวอย่าง 3 สเปก</li>
+            <li><strong>โครงการ 5 ประสาน</strong> (3,500 ตัน/ปี · 68 สเปก): วิเคราะห์และลดช่องว่างราคาถุงขยะ PBAT / PE Recycle</li>
+          </ul>
+        </div>
+        <div class="bp-pic"><span>👤 P'Dear/K.Max/P'Ta • โจ้</span><span>ดูรายละเอียด ↗</span></div>
+      </div>
+
+      <div class="bp-tile" style="--c:#16a34a;background:#fcfffd;" onclick="jumpPillar('brand')">
+        <div class="bp-top">
+          <div class="bp-ico">🌿</div>
+          <div>
+            <div class="bp-num">เสาหลัก 3 ⭐ (อัปเดต MoM 15 Dec)</div>
+            <div class="bp-name">แบรนด์ &amp; POC นำร่อง</div>
+          </div>
+        </div>
+        <div class="bp-strat">
+          <span class="bp-tag s">🎯 กลยุทธ์</span>
+          <div>สร้างแบรนด์และสื่อสารความน่าเชื่อถือทางวิชาการ พร้อมปั้นพื้นที่ต้นแบบจริง (POC) สู่การจำหน่ายเชิงพาณิชย์และขยายผลทั่วไทย</div>
+        </div>
+        <div class="bp-tactic">
+          <span class="bp-tag t">⚡ ยุทธวิธี</span>
+          <ul>
+            <li>Green packs + เว็บ/E-com + ประสาน <strong>Unbranded</strong> ทำ Corporate Video &amp; Influencer</li>
+            <li><strong>POC คอหงส์</strong> (พบนายกฯ 23–25 ธ.ค. / จัดงาน 24 ม.ค. 2027): ตลาดเกษตร, Food Station ม.อ., ยืนยัน R&amp;D/Certification &amp; Composting</li>
+            <li>เก็บ <strong>Customer Feedback</strong> + วางแผน Pricing/Subsidy ขายจริง และขยาย POC สู่ <strong>อุทัยธานี (ตลาดเมืองเก่า), กทม., สระบุรี</strong></li>
+          </ul>
+        </div>
+        <div class="bp-pic"><span>👤 K.Quet/K.Dear • ฮาร์ท, โจ้</span><span>ดูรายละเอียด ↗</span></div>
+      </div>
+
+      <div class="bp-tile" style="--c:#0f766e;" onclick="jumpPillar('circular')">
+        <div class="bp-top">
+          <div class="bp-ico">♻️</div>
+          <div>
+            <div class="bp-num">เสาหลัก 4</div>
+            <div class="bp-name">เศรษฐกิจหมุนเวียน &amp; ภาครัฐ/BOI</div>
+          </div>
+        </div>
+        <div class="bp-strat">
+          <span class="bp-tag s">🎯 กลยุทธ์</span>
+          <div>สร้างระบบนิเวศจัดการขยะครบวงจร (แยก–เก็บคืน–จัดการปลายทาง) ควบคู่ใช้สิทธิประโยชน์ภาครัฐ BOI ภาษี และคาร์บอนเครดิต</div>
+        </div>
+        <div class="bp-tactic">
+          <span class="bp-tag t">⚡ ยุทธวิธี</span>
+          <ul>
+            <li>เชื่อมภาคี PPP Plastic, True Connect ED และผนึก CPPC × CP Axtra × CP All ตั้งจุดแยกขยะและรับคืนหน้าร้าน</li>
+            <li>ศึกษาข้อกฎหมาย/มาตรการรัฐด้านพลาสติกย่อยสลายได้ และขอสิทธิประโยชน์ BOI / ลดหย่อนภาษี 1.25 เท่า</li>
+            <li>จัดทำ Carbon Footprint ผลิตภัณฑ์ และต่อยอดโครงการ Carbon Credit (T-VER) ร่วมกับเทศบาล</li>
+          </ul>
+        </div>
+        <div class="bp-pic"><span>👤 K.Dear/K.Max/K.Jinny • โจ้, บอส, เชล</span><span>ดูรายละเอียด ↗</span></div>
+      </div>
+    </div>
+
+    <!-- MINI VIZ ROW: ACTION STATUS DONUT + SHADOW WORKLOAD -->
+    <div class="mini-viz-row">
+      <article class="viz-card">
+        <div class="viz-head">
+          <div>
+            <div class="viz-title">🍩 สัดส่วนสถานะกลุ่มงานหลัก (16 กลุ่มงาน)</div>
+            <div class="viz-sub">โฟกัส ทำได้ก่อน &amp; งานที่กำลังเร่งเดินหน้า (อัปเดต Dec 2026)</div>
+          </div>
+          <span class="viz-badge amber">Action Status</span>
+        </div>
+        <div class="donut-box">
+          <!-- Circumference r=44 -> 2*pi*44 = 276.46 -->
+          <svg viewBox="0 0 120 120" width="112" height="112" style="flex-shrink:0;">
+            <circle cx="60" cy="60" r="44" fill="#f8faf9" stroke="#eef3ef" stroke-width="18" />
+            <g transform="rotate(-90 60 60)">
+              <!-- Hot 5/17 (29.4%) = 81.3 -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#16a34a" stroke-width="18"
+                stroke-dasharray="69.1 276.5" stroke-dashoffset="0" />
+              <!-- Progress 9/17 (52.9%) = 146.4 -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#0284c7" stroke-width="18"
+                stroke-dasharray="155.5 276.5" stroke-dashoffset="-69.1" />
+              <!-- Plan 3/17 (17.6%) = 48.8 -->
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#7c3aed" stroke-width="18"
+                stroke-dasharray="51.8 276.5" stroke-dashoffset="-224.6" />
+            </g>
+            <text x="60" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">16</text>
+            <text x="60" y="71" text-anchor="middle" font-size="9.5" fill="#5a6f63">กลุ่มงาน</text>
+          </svg>
+          <div class="donut-leg">
+            <div class="dl-row"><span><i class="dl-dot" style="background:#16a34a"></i>🔥 ทำได้ก่อน /
+                โฟกัสหลัก</span><strong>4 (25%)</strong></div>
+            <div class="dl-row"><span><i class="dl-dot" style="background:#0284c7"></i>🔄 กำลังดำเนินการ</span><strong>9 (56%)</strong></div>
+            <div class="dl-row"><span><i class="dl-dot" style="background:#7c3aed"></i>📌 วางแผน / ศึกษา</span><strong>3 (19%)</strong></div>
+            <div class="dl-row"><span><i class="dl-dot" style="background:#f59e0b"></i>⏳
+                ยังไม่เริ่มดำเนินการ</span><strong>0 (0%)</strong></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="viz-card">
+        <div class="viz-head">
+          <div>
+            <div class="viz-title">👥 ภาพรวมภาระงานทีม Shadow (6 ท่าน — อิงตาราง RACI)</div>
+            <div class="viz-sub">เห็นชัดว่าใครรับผิดชอบสายงานไหนเพื่อช่วยประสานงานได้เร็วขึ้น</div>
+          </div>
+          <span class="viz-badge">6 Shadow PICs</span>
+        </div>
+        <div class="pipe-list" style="gap:7px;">
+          <div class="pipe-item">
+            <div class="pipe-top"><span class="pipe-name">คุณศตวรรษ (โจ้) — ฝ่ายขายในเครือ</span><span
+                class="pipe-val">5 หัวข้อ (ขาย / Brand / POC / Circular)</span></div>
+            <div class="pipe-track" style="height:8px;">
+              <div class="pipe-fill sky" style="width:100%"></div>
+            </div>
+          </div>
+          <div class="pipe-item">
+            <div class="pipe-top"><span class="pipe-name">คุณสุรศักดิ์ (เชล) — R&amp;D ผลิตภัณฑ์</span><span
+                class="pipe-val">4 หัวข้อ (นวัตกรรม / NPD / สูตร / Gov-BOI)</span></div>
+            <div class="pipe-track" style="height:8px;">
+              <div class="pipe-fill" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="pipe-item">
+            <div class="pipe-top"><span class="pipe-name">คุณนรเศรษฐ์ (ฮาร์ท) — วางแผนและคลังฯ</span><span
+                class="pipe-val">2 หัวข้อหลัก (Brand Green packs + ⭐ POC คอหงส์)</span></div>
+            <div class="pipe-track" style="height:8px;">
+              <div class="pipe-fill amber" style="width:45%"></div>
+            </div>
+          </div>
+          <div class="pipe-item">
+            <div class="pipe-top"><span class="pipe-name">คุณธนาวิน (แอร์) / คุณคชภาส (บอส) / คุณอัฐฬส (ป๊อบ) — โรงงาน
+                PBAT</span><span class="pipe-val">ท่านละ 1 สายงานเฉพาะทาง</span></div>
+            <div class="pipe-track" style="height:8px;">
+              <div class="pipe-fill purple" style="width:25%"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="nav-tabs" id="detailAnchor">
+      <div class="tab-group" id="viewTabs">
+        <button class="tab-btn active" onclick="switchView('all', this)">📊 ดูครบทั้งหมด</button>
+        <button class="tab-btn" onclick="switchView('strat', this)">🧭 4 กลยุทธ์ &amp; แผนปฏิบัติการ</button>
+        <button class="tab-btn" onclick="switchView('raci', this)">📋 ตาราง RACI (SLP × Shadow)</button>
+        <button class="tab-btn" onclick="switchView('team', this)">👥 ทีม Shadow (6 ท่าน)</button>
+      </div>
+      <input type="text" class="search-inp" id="searchInp" placeholder="🔍 ค้นหากลยุทธ์, BU, ชื่อผู้รับผิดชอบ..."
+        oninput="renderAll()" />
+    </div>
+
+    <!-- VIEW 1: 6 STRATEGIES -->
+    <section class="sec-view active" id="view-strat">
+<div class="pillar-chips" id="pillarChips"></div>
+      <!-- NEW PRODUCT SALES MATRIX (FROM performance ในเครือ dec26.pptx) -->
+    <section class="npd-matrix-card" id="npdMatrixCard">
+      <div class="viz-head">
+        <div>
+          <div class="viz-title">📊 ตารางติดตามโครงการสินค้าใหม่ในเครือ CP (สัปดาห์ที่ 2 ธันวาคม 2026)</div>
+          <div class="viz-sub">สรุปสถานะการเสนอขาย ทดสอบ และประมูลแยกตามกลุ่มสินค้า × บริษัทในเครือ (อ้างอิง
+            <code>performance ในเครือ dec26.pptx</code>)</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <span class="viz-badge">🟢 ผ่าน / ขายจริง</span>
+          <span class="viz-badge sky">🔵 ทดสอบ / รอประมูล</span>
+          <span class="viz-badge amber">🟠 ติดประเด็นราคา</span>
+        </div>
+      </div>
+      <div class="npd-tbl-wrap">
+        <table class="npd-tbl" id="npdMatrixTbl">
+          <thead>
+            <tr>
+              <th>กลุ่มสินค้า</th>
+              <th>แม็คโคร</th>
+              <th>โลตัส</th>
+              <th>ซีพี ออล</th>
+              <th>ทรูคอฟฟี่</th>
+              <th>CPF / 5 ดาว</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="prod-col">1. ถุงกระตุก</td>
+              <td class="c-warn" colspan="2">คุณแม็ก SLP CPAXTRA แจ้งว่าราคาสูงกว่า 40% ฝ่ายขายประสานขอรายละเอียด SLP แจ้งว่าจัดซื้อส่งไม่ได้เนื่องจากธรรมาภิบาล</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+            </tr>
+            <tr>
+              <td class="prod-col">2. ถุงชิ้นส่วนไก่</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+              <td class="c-prog">รอประกาศผลประมูล</td>
+            </tr>
+            <tr>
+              <td class="prod-col">3. ถุงหูหิ้ว</td>
+              <td class="c-empty">—</td>
+              <td class="c-prog">ส่งตัวอย่างครบ รอ feedback</td>
+              <td class="c-prog">ส่งราคา idea PE แล้ว ลูกค้าว่าแข่งได้ จึงส่งสูตร PE ให้ทำ</td>
+              <td class="c-win">ผ่านแล้ว รอเครื่อง&amp;เม็ดเข้า ขายจริง wk2 ม.ค.</td>
+              <td class="c-prog">รอประกาศผลประมูล</td>
+            </tr>
+            <tr>
+              <td class="prod-col">4. ถุงกาแฟ</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+              <td class="c-empty">—</td>
+              <td class="c-win">ผ่านแล้ว รอเครื่อง&amp;เม็ดเข้า ขายจริง wk2 ม.ค.</td>
+              <td class="c-empty">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+      <!-- SCIENTIFIC EVIDENCE REVIEW (FROM PE_to_PBAT_Evidence_Review.pptx) -->
+      <section class="ev-card" id="pbatEvidenceCard" style="display:none;">
+        <div class="viz-head">
+          <div>
+            <div class="viz-title">🔬 หลักฐานทางวิทยาศาสตร์: เปลี่ยนจาก PE สู่ PBAT (Evidence-Based Review)</div>
+            <div class="viz-sub">สังเคราะห์จาก Literature Review 4 ฉบับ — MTEC/สวทช. 3 ฉบับ (ดร.ศุภณัฐ ภัทรธีรา) + ม.มหิดล 1 ฉบับ (ดร.ณัฐพงษ์, 28 กรณีศึกษา LCA)</div>
+          </div>
+          <span class="viz-badge">MTEC × ม.มหิดล</span>
+        </div>
+
+        <div class="ev-kpi-row">
+          <div class="ev-kpi">
+            <div class="ev-kpi-t">🧪 การย่อยสลาย</div>
+            ครึ่งชีวิตในดิน <strong>1.5–2.5 ปี</strong> (PE 100–500+ ปี) • ปุ๋ยหมักอุตสาหกรรมย่อย <strong>~88% ใน 9–15 วัน</strong> (ในทะเลย่อยช้า 2.25% ใน 180 วัน)
+          </div>
+          <div class="ev-kpi">
+            <div class="ev-kpi-t">🌱 สุขภาพ &amp; นิเวศ</div>
+            ระดับจริงในดินไม่เป็นพิษเฉียบพลันต่อสัตว์ในดิน • ปุ๋ยหมัก PBAT ผ่านทดสอบการงอกของข้าวและถั่วเขียว *(ข้อมูลมนุษย์รอผลแลป)*
+          </div>
+          <div class="ev-kpi">
+            <div class="ev-kpi-t">♻️ การจัดการขยะ</div>
+            เหมาะกับ <strong>ปุ๋ยหมักอุตสาหกรรม / บ่อก๊าซชีวภาพ (AD)</strong> • ห้ามปนกระแสรีไซเคิล PE และฝังกลบเสียประโยชน์
+          </div>
+          <div class="ev-kpi">
+            <div class="ev-kpi-t">📉 LCA &amp; Carbon</div>
+            เข้า AD/ปุ๋ยหมักแล้ว GWP ต่ำกว่า PE ในหลายงานวิจัย • จุดปล่อยคาร์บอนหลักอยู่ที่การผลิตเม็ด PBAT
+          </div>
+          <div class="ev-kpi">
+            <div class="ev-kpi-t">📦 อายุจัดเก็บ</div>
+            แห้งเย็น 15–25°C เก็บได้ <strong>12–18 เดือน</strong> • ร้อนชื้น 25–35°C เหลือ <strong>6–12 เดือน</strong> (ต้องวางระบบ FIFO)
+          </div>
+        </div>
+
+        <div class="ev-comm-grid">
+          <div class="ev-comm do">
+            <div class="ev-comm-h">✅ ใช้สื่อสารได้ (ระบุเงื่อนไขชัดเจน)</div>
+            <ul>
+              <li>ย่อยสลายได้ทางชีวภาพในระบบปุ๋ยหมักอุตสาหกรรม/ก๊าซชีวภาพ กลายเป็นน้ำ CO₂ และมวลชีวภาพ</li>
+              <li>ไม่ตกค้างถาวรในสิ่งแวดล้อมเหมือนพลาสติก PE</li>
+              <li>ปุ๋ยหมักที่มี PBAT ผ่านการทดสอบการงอกของข้าวและถั่วเขียว</li>
+              <li>โปรดทิ้งรวมกับขยะเศษอาหาร/ขยะอินทรีย์ และแยกจากถุงที่ส่งรีไซเคิล</li>
+              <li>บริษัทศึกษาผลกระทบตลอดวัฏจักรชีวิตร่วมกับหน่วยงานวิจัย (MTEC/สวทช., ม.มหิดล)</li>
+            </ul>
+          </div>
+          <div class="ev-comm dont">
+            <div class="ev-comm-h">❌ ควรหลีกเลี่ยง (ห้ามเคลมเกินจริง)</div>
+            <ul>
+              <li>“ย่อยสลายได้เองในธรรมชาติ / ในทะเล / ทิ้งที่ไหนก็หาย”</li>
+              <li>“ปลอดภัย 100% ไม่มีผลกระทบ” หรือ “ปลอดภัยต่อมนุษย์” (ยังรอผลทดสอบ)</li>
+              <li>“Carbon negative” จากค่าติดลบในงานวิจัย</li>
+              <li>“ถุงลดคาร์บอน 37%” (เป็นตัวเลขของเม็ดพลาสติก ไม่ใช่ตัวถุง)</li>
+              <li>“หมักในบ้านได้” โดยไม่มีผลทดสอบ/ใบรับรองของถุงจริง</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ev-src">
+          <strong>📌 5 สิ่งที่ควรทำก่อนเปิดตัว (อ้างอิงสไลด์ 25):</strong>
+          (1) รับรองผลิตภัณฑ์ทั้งชิ้นตาม <strong>EN 13432</strong> รวมหมึกพิมพ์ (ใช้หมึก compostable) •
+          (2) ทำ <strong>LCA / Carbon Footprint</strong> สูตรถุงจริงในไทย •
+          (3) ทดสอบความคงตัว (Shelf Life) ในสภาพร้านค้าไทยเพื่อวาง FIFO •
+          (4) ติดตามผลทดสอบเซลล์มนุษย์และภาคสนามระยะยาว •
+          (5) ออกแบบสัญลักษณ์/สีแยกจาก PE ชัดเจน + จับมือท้องถิ่นสร้างระบบปุ๋ยหมัก/AD
+        </div>
+      </section>
+      <div class="strat-grid" id="stratGrid"></div>
+    </section>
+    <div class="save-toast" id="saveToast"></div>
+    <div class="vc-backdrop" id="vcBackdrop" onclick="if(event.target===this) closeVersionLog()">
+      <div class="vc-modal" role="dialog" aria-label="ประวัติการแก้ไขและ Version Control">
+        <div class="vc-head">
+          <h3>🕒 ประวัติการแก้ไข &amp; Version Control Log</h3>
+          <button class="vc-close" onclick="closeVersionLog()">✕ ปิด</button>
+        </div>
+        <div class="vc-bar">
+          <div style="font-size:12px;color:var(--muted);">บันทึกทุกการแก้ไขในโปรแกรมอัตโนมัติ
+            พร้อมกู้คืนเวอร์ชันย้อนหลังและส่งออกเป็นเอกสาร <code>.md</code></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="eb-btn primary" onclick="exportVersionLogMd()">📄 Export Log (.md)</button>
+            <button class="eb-btn danger" onclick="clearEditLog()">🗑️ ล้าง Log ในโปรแกรม</button>
+          </div>
+        </div>
+        <div class="vc-body" id="vcBody"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: TRUE RACI MATRIX -->
+    <section class="sec-view active" id="view-raci" style="margin-top:22px;">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="font-size:17px;color:var(--green-dark);">📋 ตารางแบ่งหน้าที่ (RACI) — แบ่งบทบาทรายบุคคล (ทีม SLP
+              7 ท่าน × ทีม Shadow 6 ท่าน)</h2>
+            <div class="raci-legend">
+              <span><span class="m-pill m-R" style="width:22px;height:20px;font-size:11px;">R</span> ผู้รับผิดชอบหลัก
+                (SLP Responsible)</span>
+              <span><span class="m-pill m-C" style="width:22px;height:20px;font-size:11px;">C</span> ที่ปรึกษา (SLP
+                Consulted)</span>
+              <span><span class="m-pill m-S" style="width:22px;height:20px;font-size:11px;">S</span> ทีมสนับสนุน (Shadow
+                CPPC)</span>
+              <span style="color:#15803d;font-weight:600;">💡 คลิกชื่อบุคคลที่หัวคอลัมน์เพื่อไฮไลต์งานของคนนั้น</span>
+            </div>
+          </div>
+          <span class="pic-pill">อ้างอิง Sheet: RACI</span>
+        </div>
+        <div class="table-wrap">
+          <table class="raci-tbl" id="raciMatrixTbl">
+            <thead id="raciHead"></thead>
+            <tbody id="raciBody"></tbody>
+            <tfoot id="raciFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SHADOW TEAM -->
+    <section class="sec-view active" id="view-team" style="margin-top:22px;">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2 style="font-size:17px;color:var(--green-dark);">👥 ทำเนียบทีม Shadow (CPPC · 6 ท่าน)</h2>
+            <p style="font-size:12px;color:var(--muted);margin-top:2px;">
+              คลิกปุ่มอีเมลหรือเบอร์โทรเพื่อติดต่อประสานงานได้ทันที • อ้างอิง Sheet: ทีม Shadow</p>
+          </div>
+          <span class="pic-pill shadow">6 ท่าน • ครบทุกสายงาน</span>
+        </div>
+        <div class="team-grid" id="teamGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DATA = {"strategies": [{"num": 1, "id": "product", "icon": "🧪", "color": "#15803d", "title": "1. พัฒนาสินค้า, ลดต้นทุน & Benchmarking (Product Dev & Benchmarking)", "slp": ["K.Nu", "คุณเอ๋", "คุณจินนี่"], "shadow": ["คุณสุรศักดิ์ (เชล)", "คุณธนาวิน (แอร์)", "คุณอัฐฬส (ป๊อบ)"], "items": [{"horizon": "Long term", "title": "1.1 จัดหานวัตกรรมด้านบรรจุภัณฑ์อื่นๆ", "details": ["หาวัสดุทางเลือกอื่นๆ ที่เป็นนวัตกรรม (Material Science) เพื่อลดต้นทุนและรักษ์โลก เช่น PHA"], "nextStep": "ร่วมกับนักวิจัย (สกัดจากพืช)", "pic": "K.Nu • Shadow: คุณสุรศักดิ์", "status": "plan"}, {"horizon": "Short term", "title": "1.2 NPD in CPPC (3R, PBAT, Recycled content, PCR, etc.)", "details": ["พัฒนาผลิตภัณฑ์ใหม่ในกลุ่ม 3R, PBAT, Recycled Content และ PCR รองรับความต้องการแต่ละ BU"], "nextStep": "สรุปปริมาณการซื้อ (ยอดซื้อ & ปริมาณการใช้) ของแต่ละ BU • วิเคราะห์โอกาสและสิ่งที่ต้องการเสนอ BU เพิ่มเติม", "pic": "K.Nu • Shadow: คุณสุรศักดิ์", "status": "progress"}, {"horizon": "Short term", "title": "1.3 ลดต้นทุนตลอดห่วงโซ่ (Cost Reduction)", "details": ["ปรับสูตร: (1) PBAT+PLA 10% และ (2) PBAT+PLA สัดส่วนสูงขึ้น (ย่อยสลายได้ 5–10 ปี เพื่อลดต้นทุน)", "หา New Sourcing PBAT (แหล่งวัตถุดิบอื่นๆ) — Shadow: คุณธนาวิน", "ลดต้นทุน Logistic ตลอดซัพพลายเชน"], "nextStep": "ทดสอบสูตรต้นทุนใหม่ & เทียบราคา Sourcing วัตถุดิบ", "pic": "คุณเอ๋ / คุณจินนี่ • Shadow: คุณสุรศักดิ์, คุณธนาวิน", "status": "progress"}, {"horizon": "Global Study", "title": "1.4 Benchmarking — ศึกษาต้นน้ำวัสดุใหม่ & โมเดลต้นทุนต่ำต่างประเทศ", "details": ["1. ศึกษาต้นน้ำเรื่องวัสดุรักษ์โลกใหม่ (PHA และวัสดุชีวภาพรุ่นใหม่)", "2. ประเทศจีน → โมเดลการผลิต PBAT ต้นทุนต่ำ และกระบวนการจัดการขยะปลายทาง", "3. มองโกเลียใน (Inner Mongolia) → แหล่งวัตถุดิบ BDO ต้นทุนต่ำ"], "nextStep": "เปรียบเทียบโครงสร้างต้นทุน BDO/PBAT จีน–มองโกเลียใน เพื่อเพิ่มขีดความสามารถแข่งขัน", "pic": "K.Nu • Shadow: คุณอัฐฬส", "status": "plan"}]}, {"num": 2, "id": "sales", "icon": "🛒", "color": "#0284c7", "title": "2. ช่องทางการขาย (Sales Channels) — อัปเดต Performance ในเครือ Dec 2026", "slp": ["P'Dear", "K.Max", "P'Ta"], "shadow": ["คุณศตวรรษ (โจ้)"], "items": [{"horizon": "Makro / Lotus • PBAT", "title": "2.1 Makro / Lotus (CP Axtra) — ถุงกระตุก PBAT & ถุงหูหิ้ว Lotus", "details": ["ถุงกระตุก PBAT: ส่งตัวอย่าง 3 สเปก (30 พ.ย. 69) ทดลอง Makro รามคำแหง 24 & Lotus รามอินทรา ใช้งานปกติ", "Lotus ถุงหูหิ้ว: ส่งตัวอย่างครบแล้ว รอ feedback"], "nextStep": "ติดตามราคาซื้อ PE ที่แท้จริงของลูกค้าจากคุณแม็ก SLP (ถุงกระตุกราคาสูงกว่า 40–50%) และติดตาม feedback ถุงหูหิ้ว Lotus", "pic": "K.Max / ทีมขายในเครือ • Shadow: คุณศตวรรษ", "status": "hot"}, {"horizon": "True Coffee ⭐ • ขายจริง ม.ค. 2027", "title": "2.2 True Coffee — ถุงหูหิ้ว & ถุงกาแฟ PBAT (3 รายการ)", "details": ["ประชุมสรุป 4 พ.ย. 69: PBAT ทดสอบผ่านและราคาผ่านแล้ว", "ส่งตัวอย่างงานพิมพ์ชุดสุดท้าย 16 ธ.ค. 69 • รอเครื่องตัดเข้า Wk.1 ม.ค. 2027"], "nextStep": "ส่งมอบและเริ่มขายจริงพร้อมกันทั้ง 3 รายการ (เบเกอรี่ + ถุงกาแฟเดี่ยว/คู่) Wk.2 ม.ค. 2027", "pic": "K.Max / ทีมขายในเครือ • Shadow: คุณศตวรรษ", "status": "hot"}, {"horizon": "CPF / ไก่ย่าง 5 ดาว • PE", "title": "2.3 CPF / 5 ดาว — ถุงชิ้นส่วนไก่ PE & ถุงหูหิ้วไก่ย่าง 5 ดาว", "details": ["ถุงชิ้นส่วนไก่ PE: ทดสอบผ่านและเข้าประมูล 10 ธ.ค. 69", "ถุงหูหิ้ว PE ไก่ย่าง 5 ดาว: ส่งตัวอย่าง 14 ธ.ค. 69 เสนอราคา 60–62 บาท/กก."], "nextStep": "ติดตามและรอ CPF / 5 ดาว ประกาศผลการประมูลทั้ง 2 รายการ", "pic": "P'Dear / ทีมขายในเครือ • Shadow: คุณศตวรรษ", "status": "progress"}, {"horizon": "CP All • PE / PCR & PBAT", "title": "2.4 CP All — ถุงหูหิ้ว PE (PCR) & แผนถุงหูหิ้ว PBAT", "details": ["ถุงหูหิ้ว CP All: ราคา PBAT ไม่ผ่าน แต่ราคา Idea PE แข่งได้ ลูกค้าส่งสูตร PE ให้ผลิตตัวอย่าง"], "nextStep": "ขึ้นทะเบียนผู้ค้ากับ CP All เพื่อสั่งเม็ด PCR 50 กก. ทำตัวอย่างส่ง RD CP All ทดสอบ 3 สเปก จาก 5 สเปก", "pic": "P'Dear / ทีมขายในเครือ • Shadow: คุณศตวรรษ", "status": "progress"}, {"horizon": "โครงการ 5 ประสาน • 3,500 ตัน/ปี", "title": "2.5 โครงการ 5 ประสาน — ถุงขยะ PBAT / PE Recycle (68 สเปก)", "details": ["ปริมาณใช้รวม 3,500 ตัน/ปี (68 สเปก) ส่งเอกสารตอบรับและเสนอราคา PE แล้ว", "ช่องว่างราคาเทียบพันธวนิช (PE Recycle 60%/Virgin 40%): สีดำ <30 vs 56 บ. • ขาวขุ่น/ชา <33 vs 72 บ. • แดง/เขียว <35 vs 75 บ."], "nextStep": "วิเคราะห์ต้นทุนและปรับสูตรถุงขยะเพื่อลดช่องว่างราคากับตลาดประมูล", "pic": "ทีมขายในเครือ • Shadow: คุณศตวรรษ", "status": "progress"}]}, {"num": 3, "id": "brand", "icon": "🌿", "color": "#16a34a", "title": "3. สร้างแบรนด์และการรับรู้ของลูกค้า (Branding & POC) — อัปเดต MoM 15 Dec 2026", "slp": ["K.Quet", "K.Dear"], "shadow": ["คุณนรเศรษฐ์ (ฮาร์ท)", "คุณศตวรรษ (โจ้)"], "items": [{"horizon": "Branding & PR", "title": "3.1 สร้างแบรนด์, Corporate Video & Influencer Engagement", "details": ["ยกระดับ Brand Green packs, New Website Design & E-commerce Platform (Own Brand & Retailer Platform)", "🎬 ประสานงานทีม Unbranded หารือแนวทางจัดทำ Corporate Video และการใช้ Influencer ประชาสัมพันธ์โครงการ (MoM 15 Dec)"], "nextStep": "ออกแบบอัตลักษณ์ Green packs และประสานทีม Unbranded วางแผน Corporate Video + Influencer ก่อนวันงาน 24 Jan 2027", "pic": "K.Quet / K.Dear • Shadow: คุณนรเศรษฐ์, คุณศตวรรษ", "status": "progress", "links": [{"label": "🌟 อินฟลูเอนเซอร์ & วิทยากร", "href": "Khohong_PBAT_Influencers_Experts.html"}, {"label": "🖼️ ชุดโปสเตอร์ PBAT", "href": "Khohong_PBAT_Posters.html"}]}, {"horizon": "POC คอหงส์ ⭐ • MoM 15 Dec", "title": "3.2 เตรียมพร้อม POC คอหงส์ & ยืนยันความน่าเชื่อถือทางวิชาการ", "details": ["📅 Confirm Key Dates: เข้าพบนายกเทศมนตรี 23–25 Dec 2026 และจัดกิจกรรม POC วันที่ 24 Jan 2027", "📍 POC Location: สรุปพื้นที่ในคอหงส์เพิ่มเติม เช่น ตลาดเกษตร, Food Station ม.อ. คู่กับจุดเดิม (รพ./ตลาด/โรงแรม/ม.อ.)", "🛍️ Product Design & Quantity: สรุปรูปแบบ ตัวอย่าง และจำนวนถุง PBAT ทุกประเภทที่จะแจกวัน POC", "🔬 R&D & Certification: ประสานทีม R&D คัดเลือกนักวิชาการ/วิทยากรในพื้นที่ ยืนยันข้อมูลการย่อยสลาย และรวบรวมใบรับรอง (Certification)", "♻️ PBAT Waste Management: ตรวจความเป็นไปได้การจัดการถุงหลังใช้ในชุมชนและทำปุ๋ยหมัก (Composting) ร่วมกับเทศบาล"], "nextStep": "ก่อนพบนายกฯ 23–25 Dec: ยืนยันวัน-พื้นที่, สรุปแบบ/จำนวนถุง, ยืนยันข้อมูล R&D/Certification • ก่อน 24 Jan: สรุปแนวทาง Composting & เชิญวิทยากร", "pic": "K.Quet / K.Dear • Shadow: คุณนรเศรษฐ์, คุณศตวรรษ (+ R&D)", "status": "hot", "links": [{"label": "📅 ไทม์ไลน์คอหงส์", "href": "Khohong_PBAT_Immersive_Timeline.html"}, {"label": "📋 แผนงาน & เช็กลิสต์", "href": "Khohong_PBAT_Launch_Dashboard.html"}, {"label": "📍 แผนที่คอหงส์", "href": "Khohong_PBAT_Map.html"}]}, {"horizon": "Commercialization ⭐ • MoM 15 Dec", "title": "3.3 ประเมินผล POC (Customer Feedback) & แผนจำหน่ายจริง (Pricing/Subsidy)", "details": ["📝 Customer Feedback Campaign: ออกแบบกิจกรรมเก็บ Feedback จากผู้เข้าร่วม POC เพื่อวัดการยอมรับและปรับปรุงผลิตภัณฑ์", "💰 Pricing & Costing Strategy: เตรียมโครงสร้างต้นทุนและราคาขายจริงหลังจบ POC", "🏪 ช่องทางจัดจำหน่าย: ออกแบบช่องทางจำหน่ายให้เหมาะกับพื้นที่และความคาดหวังของนายกเทศบาล", "🏛️ Government Subsidy: ประเมินความเป็นไปได้ รูปแบบ สัดส่วน และระยะเวลาการสนับสนุนงบจากภาครัฐ (หารือนายกเทศบาล)"], "nextStep": "เตรียมข้อเสนอ Pricing, ช่องทางขาย และ Subsidy เบื้องต้นสำหรับหารือนายกเทศบาล 23–25 Dec 2026 และเตรียมแคมเปญเก็บ Feedback วันงาน 24 Jan 2027", "pic": "K.Quet / K.Dear • Shadow: คุณนรเศรษฐ์, คุณศตวรรษ", "status": "hot", "links": [{"label": "🛍️ ปริมาณและราคาถุง", "href": "Khohong_PBAT_Bag_Usage_Infographic.html"}]}, {"horizon": "Parallel Workstream • MoM 15 Dec", "title": "3.4 ศึกษาขยายพื้นที่ POC เพิ่มเติม (อุทัยธานี • กทม. • สระบุรี • ท่องเที่ยว)", "details": ["🏮 อุทัยธานี: พิจารณาพื้นที่ตลาดเมืองเก่าเป็นพื้นที่นำร่อง (MoM 15 Dec)", "🏙️ กรุงเทพฯ และสระบุรี: ทีม SLP รวบรวมข้อมูลและประเมินความเหมาะสมตามข้อเสนอจาก Shadow Team (MoM 15 Dec)", "🏝️ พื้นที่ท่องเที่ยว & Commercial: สมุย • ตราด • กระบี่ • True Coffee"], "nextStep": "ดำเนินงานคู่ขนาน (Parallel Workstream) ศึกษาความเป็นไปได้ในอุทัยธานี กรุงเทพฯ และสระบุรี เพื่อเตรียมขยายผลต่อจากคอหงส์", "pic": "ทีม SLP • Shadow: คุณนรเศรษฐ์, คุณศตวรรษ", "status": "progress", "links": [{"label": "🎯 กรอบ POC 5 ส่วน & 9 พื้นที่", "href": "Khohong_PBAT_POC_Expansion.html"}, {"label": "🗺️ แผนที่ขยะ 77 จังหวัด", "href": "Khohong_PBAT_Songkhla_Infographic.html"}]}]}, {"num": 4, "id": "circular", "icon": "♻️", "color": "#0f766e", "title": "4. เศรษฐกิจหมุนเวียน & ภาครัฐ/BOI (Circular Economy, Gov & BOI)", "slp": ["K.Dear", "K.Max", "K.Jinny"], "shadow": ["คุณศตวรรษ (โจ้)", "คุณคชภาส (บอส)", "คุณสุรศักดิ์ (เชล)"], "items": [{"horizon": "Network", "title": "4.1 เชื่อมเครือข่ายภาครัฐ–เอกชน", "details": ["สร้างความร่วมมือกับภาคีเครือข่าย แลกเปลี่ยนความรู้ เช่น สมาคมความร่วมมือภาครัฐ ภาคธุรกิจ ภาคประชาสังคม เพื่อจัดการพลาสติกและขยะระยะยาว (PPP Plastic)", "สร้างการรับรู้ผ่าน True Connect ED (เครือข่ายโรงเรียน/การศึกษา)"], "nextStep": "ประสานภาคี PPP Plastic และเชื่อมช่องทางสื่อสาร True Connect ED", "pic": "K.Dear / K.Max • Shadow: คุณศตวรรษ, คุณคชภาส", "status": "progress"}, {"horizon": "Take-Back", "title": "4.2 รณรงค์การแยกขยะ–เก็บกลับรับคืน (ผนึกกำลังเครือ CP)", "details": ["CPPC (MOU ความร่วมมือจัดการขยะปลายทาง)", "CP Axtra (จุดคัดแยก/รับคืน)", "CP All (จุดคัดแยก/รณรงค์ผ่านหน้าร้าน)"], "nextStep": "ออกแบบระบบแยกขยะและจุดรับคืนร่วมกันระหว่าง CPPC × CP Axtra × CP All", "pic": "K.Dear / K.Max • Shadow: คุณศตวรรษ, คุณคชภาส", "status": "plan"}, {"horizon": "Policy & Tax", "title": "4.3 ภาครัฐ & สิทธิประโยชน์ BOI — กฎหมาย, BOI/Tax, PPP Plastic & Carbon Credit", "details": ["1. ศึกษาข้อกำหนดกฎหมายและมาตรการภาครัฐด้านพลาสติกย่อยสลายได้", "2. สิทธิประโยชน์ทางภาษีและส่งเสริมการลงทุน เช่น BOI / Tax Incentive (ลดหย่อนภาษี 1.25 เท่า)", "3. เชื่อมโยงสมาคม PPP Plastic (ภาครัฐ–ธุรกิจ–ประชาสังคม)", "4. Carbon Footprint / Carbon Credits (ต่อยอด T-VER ร่วมกับเทศบาล)"], "nextStep": "รวบรวมเกณฑ์สิทธิประโยชน์ BOI/Tax และวางแผนจัดทำ Carbon Footprint ผลิตภัณฑ์", "pic": "K.Jinny • Shadow: คุณสุรศักดิ์", "status": "progress"}]}], "raciCols": [{"key": "ae", "label": "คุณเอ๋", "group": "SLP"}, {"key": "nu", "label": "คุณนุ", "group": "SLP"}, {"key": "jinny", "label": "คุณจินนี่", "group": "SLP"}, {"key": "dear", "label": "คุณเดียร์", "group": "SLP"}, {"key": "max", "label": "คุณแม็ก", "group": "SLP"}, {"key": "ta", "label": "คุณต๊ะ", "group": "SLP"}, {"key": "quet", "label": "คุณเก้", "group": "SLP"}, {"key": "shell", "label": "เชล", "sub": "R&D", "group": "Shadow"}, {"key": "joe", "label": "โจ้", "sub": "ขาย", "group": "Shadow"}, {"key": "air", "label": "แอร์", "sub": "ผลิต", "group": "Shadow"}, {"key": "pop", "label": "ป๊อบ", "sub": "ผลิต", "group": "Shadow"}, {"key": "boss", "label": "บอส", "sub": "ผลิต", "group": "Shadow"}, {"key": "heart", "label": "ฮาร์ท", "sub": "วางแผน", "group": "Shadow"}], "raci": [{"no": "1.1", "group": "1. พัฒนาสินค้า", "subject": "นวัตกรรมด้านบรรจุภัณฑ์ (Material Science / PHA)", "m": {"ae": "R", "nu": "R", "ta": "C", "shell": "S"}}, {"no": "1.2", "group": "1. พัฒนาสินค้า", "subject": "NPD in CPPC (3R, PBAT, PCR, etc.)", "m": {"nu": "R", "dear": "C", "shell": "S"}}, {"no": "1.3", "group": "1. พัฒนาสินค้า", "subject": "ลดต้นทุนตลอดห่วงโซ่ (สูตร / Sourcing / Logistic)", "m": {"ae": "R", "jinny": "R", "ta": "C", "shell": "S", "air": "S"}}, {"no": "2.1", "group": "2. ช่องทางการขาย", "subject": "ช่องทางการขายในเครือ / นอกเครือ", "m": {"dear": "R", "max": "R", "nu": "C", "joe": "S"}}, {"no": "2.2", "group": "2. ช่องทางการขาย", "subject": "ช่องทางการขายต่างประเทศ", "m": {"ta": "R", "jinny": "C", "joe": "S"}}, {"no": "3.1", "group": "3. Branding", "subject": "Branding (Green packs, Website + E-commerce)", "m": {"quet": "R", "dear": "C", "heart": "S", "joe": "S"}}, {"no": "3.2", "group": "3. Branding", "subject": "⭐ POC (คอหงส์ หาดใหญ่ + สถานที่ท่องเที่ยว + True Coffee)", "m": {"quet": "R", "dear": "C", "heart": "S", "joe": "S"}}, {"no": "4", "group": "4. เศรษฐกิจหมุนเวียน", "subject": "แยกขยะ / เก็บกลับรับคืน / เครือข่าย PPP & True Connect ED", "m": {"dear": "R", "max": "R", "quet": "C", "joe": "S", "boss": "S"}}, {"no": "5", "group": "5. Gov & BOI", "subject": "Government + BOI Incentives / Carbon Credit / Rules & Regs", "m": {"jinny": "R", "max": "C", "shell": "S"}}, {"no": "6", "group": "6. Benchmarking", "subject": "ศึกษาต้นน้ำ PHA / PBAT จีน / BDO มองโกเลียใน", "m": {"nu": "R", "pop": "S"}}], "shadow": [{"no": 1, "name": "คุณสุรศักดิ์ พันธโชติ", "nick": "เชล", "dept": "ฝ่ายวิจัยและพัฒนาผลิตภัณฑ์", "email": "surasakp@cppc.co.th", "phone": "083-689-0677", "roles": ["กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark/NPD/สูตร", "กลยุทธ์ 5: Gov & BOI"]}, {"no": 2, "name": "คุณศตวรรษ มหเพลินจิตต์", "nick": "โจ้", "dept": "ฝ่ายขายในเครือ", "email": "sattawatm@cppc.co.th", "phone": "094-169-6966", "roles": ["กลยุทธ์ 2: ช่องทางขายใน/นอกเครือ", "กลยุทธ์ 3: Green packs & POC", "กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"]}, {"no": 3, "name": "คุณธนาวินท์ เมียมขุนทด", "nick": "แอร์", "dept": "การผลิตโรงงาน PBAT", "email": "tanawinm@cppc.co.th", "phone": "080-005-4633", "roles": ["กลยุทธ์ 1.3: New Sourcing PBAT"]}, {"no": 4, "name": "คุณอัฐฬส จานนอก", "nick": "ป๊อบ", "dept": "การผลิตโรงงาน PBAT", "email": "oattharodc@cppc.co.th", "phone": "097-336-0849", "roles": ["กลยุทธ์ 6: Benchmarking (จีน/มองโกเลียใน)"]}, {"no": 5, "name": "คุณคชภาส จรัสพรเทวัญ", "nick": "บอส", "dept": "การผลิตโรงงาน PBAT", "email": "kochapachj@cppc.co.th", "phone": "065-629-5194", "roles": ["กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"]}, {"no": 6, "name": "คุณนรเศรษฐ์ สามารถ", "nick": "ฮาร์ท", "dept": "วางแผนและคลังสินค้า", "email": "norrasates@cppc.co.th", "phone": "062-242-6499", "roles": ["กลยุทธ์ 3.1: สร้างแบรนด์ Green packs", "กลยุทธ์ 3.2: ⭐ POC คอหงส์ หาดใหญ่"]}]};
+    let activeView = 'all';
+    let activePillar = 'all';
+    let hlColKey = null;
+
+    function toggleHlCol(k) {
+      hlColKey = (hlColKey === k) ? null : k;
+      renderAll();
+    }
+
+    const STATUS_META = {
+      hot: { cls: 'st-hot', txt: '🔥 ทำได้ก่อน / โฟกัสหลัก' },
+      progress: { cls: 'st-progress', txt: '🔄 กำลังดำเนินการ' },
+      plan: { cls: 'st-plan', txt: '📌 วางแผน / ศึกษา' },
+      wait: { cls: 'st-wait', txt: '⏳ ยังไม่เริ่มดำเนินการ' }
+    };
+
+    function switchView(v, btn) {
+      activeView = v;
+      document.querySelectorAll('#viewTabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      ['strat', 'raci', 'team'].forEach(k => {
+        const el = document.getElementById('view-' + k);
+        el.classList.toggle('active', v === 'all' || v === k);
+      });
+    }
+
+    function setPillar(id) {
+      activePillar = id;
+      renderAll();
+    }
+
+    function jumpPillar(id) {
+      if (editMode) return;
+      window.location.href = 'Khohong_PBAT_Project_Overview.html?pillar=' + encodeURIComponent(id);
+    }
+
+    const PILLAR_ST = {
+      product: {
+        strategy: 'พัฒนาสินค้าบรรจุภัณฑ์รักษ์โลกให้ครบทุกกลุ่ม (3R, PBAT, PCR, PHA) ควบคู่การลดต้นทุนตลอดห่วงโซ่และเทียบเคียงเทคโนโลยีต้นน้ำระดับโลก (Benchmarking)',
+        tactics: [
+          'จัดหาวัสดุนวัตกรรมชีวภาพระยะยาว (PHA จากพืช) ร่วมกับนักวิจัย และทำ NPD ราย BU ตามปริมาณการใช้จริง',
+          'ปรับสูตร PBAT+PLA (10% และสัดส่วนสูงขึ้น), หา New Sourcing PBAT และลดต้นทุนโลจิสติกส์',
+          'Benchmarking ต้นน้ำ: โมเดลผลิต PBAT ต้นทุนต่ำในจีน และแหล่งวัตถุดิบ BDO ต้นทุนต่ำในมองโกเลียใน'
+        ]
+      },
+      sales: {
+        strategy: 'เร่งปิดดีลสินค้าใหม่ PBAT / PE Recycle ในเครือ CP (True Coffee, Makro/Lotus, CPF, CP All) เป็นฐานรายได้หลัก',
+        tactics: [
+          'True Coffee PBAT ผ่านทดสอบ & ราคาแล้ว พร้อมขายจริง Wk.2 ม.ค. 2027 • Makro/Lotus ติดตามราคาถุงกระตุก PBAT & feedback ถุงหูหิ้ว',
+          'CPF/5 ดาว รอประกาศผลประมูลถุงชิ้นส่วน & หูหิ้ว (60–62 บ./กก.) • CP All ขึ้นทะเบียนผู้ค้าสั่ง PCR 50 กก. ทำตัวอย่างทดสอบ 3 สเปก',
+          'แก้ช่องว่างราคาถุงขยะ PBAT / PE Recycle โครงการ 5 ประสาน (3,500 ตัน/ปี · 68 สเปก)'
+        ]
+      },
+      brand: {
+        strategy: 'สร้างแบรนด์และสื่อสารความน่าเชื่อถือทางวิชาการ พร้อมปั้นพื้นที่ต้นแบบจริง (POC) สู่การจำหน่ายเชิงพาณิชย์และขยายผลทั่วประเทศ',
+        tactics: [
+          'ยกระดับ Green packs, เว็บไซต์/E-commerce และประสานทีม Unbranded ทำ Corporate Video + Influencer',
+          'POC คอหงส์ (พบนายกฯ 23–25 Dec 2026 / จัดงาน 24 Jan 2027): สรุปพื้นที่เพิ่ม (ตลาดเกษตร, Food Station ม.อ.), แบบ/จำนวนถุง, ยืนยันข้อมูล R&D/Certification และวางระบบ Composting ร่วมกับเทศบาล',
+          'ออกแบบ Customer Feedback Campaign + เตรียมข้อเสนอ Commercialization (Pricing, ช่องทางขาย, Subsidy ภาครัฐ) และศึกษาขยาย POC สู่ อุทัยธานี (ตลาดเมืองเก่า), กทม., สระบุรี'
+        ]
+      },
+      circular: {
+        strategy: 'สร้างระบบนิเวศจัดการขยะครบวงจร (แยก–เก็บคืน–จัดการปลายทาง) ควบคู่ใช้ประโยชน์จากนโยบายภาครัฐ สิทธิประโยชน์ BOI/ภาษี และคาร์บอนเครดิต',
+        tactics: [
+          'เชื่อมเครือข่ายภาครัฐ–เอกชนผ่านสมาคม PPP Plastic และสื่อสารในสถานศึกษาผ่าน True Connect ED',
+          'ผนึกกำลัง CPPC (MOU จัดการขยะปลายทาง) × CP Axtra × CP All ตั้งจุดคัดแยกและเก็บกลับรับคืนหน้าร้าน',
+          'ศึกษาข้อกำหนดกฎหมาย, ขอสิทธิประโยชน์ BOI / ลดหย่อนภาษี 1.25 เท่า และจัดทำ Carbon Footprint / Carbon Credit (T-VER) ร่วมกับเทศบาล'
+        ]
+      }
+    };
+
+    const TACTIC_STATUS = {
+      '1.1 จัดหานวัตกรรมด้านบรรจุภัณฑ์อื่นๆ': {
+        done: ['กำหนดทิศทางหาวัสดุทางเลือกชีวภาพระยะยาว (PHA สกัดจากพืช)'],
+        inProgress: [],
+        noUpdate: ['ประสานนักวิจัยต้นน้ำเพื่อพัฒนาวัสดุ PHA สกัดจากพืช']
+      },
+      '1.2 NPD in CPPC (3R, PBAT, Recycled content, PCR, etc.)': {
+        done: ['ระบุกลุ่มผลิตภัณฑ์เป้าหมายครบ 4 กลุ่ม (3R, PBAT, Recycled Content, PCR)'],
+        inProgress: ['สรุปปริมาณการซื้อและปริมาณการใช้จริงของแต่ละ BU', 'วิเคราะห์โอกาสและสินค้าที่ต้องการเสนอแต่ละ BU เพิ่มเติม'],
+        noUpdate: ['สรุปแผน NPD ราย BU ฉบับสมบูรณ์']
+      },
+      '1.3 ลดต้นทุนตลอดห่วงโซ่ (Cost Reduction)': {
+        done: ['กำหนดแนวทางปรับสูตร (PBAT+PLA 10% และสัดส่วนสูงขึ้น ย่อยสลาย 5–10 ปี)', 'กดต้นทุนถุงม้วนปรุ PBAT แข่งขันได้ที่ 80 บ./กก.'],
+        inProgress: ['ทดสอบสูตรต้นทุนใหม่และเปรียบเทียบราคา New Sourcing วัตถุดิบ PBAT (Shadow: คุณธนาวิน)'],
+        noUpdate: ['แผนลดต้นทุน Logistic ตลอดซัพพลายเชน']
+      },
+      '2.1 Makro / Lotus (CP Axtra) — ถุงกระตุก PBAT & ถุงหูหิ้ว Lotus': {
+        done: [
+          'ถุงกระตุก PBAT: เสนอราคาและส่งตัวอย่าง 30 พ.ย. 69 ครบ 3 สเปก (12×18 15µm 54 ม้วน, 20×30 32µm 30 ม้วน, 10×15 15µm 24 ม้วน) ทดลองจริง Makro รามคำแหง 24 & Lotus รามอินทรา ใช้งานได้ปกติ',
+          'Lotus ถุงหูหิ้ว: ส่งตัวอย่างครบแล้ว'
+        ],
+        inProgress: [
+          'ถุงกระตุก PBAT: จัดซื้อแจ้งราคาสูงกว่าปัจจุบัน 40–50% — ติดตามราคาซื้อ PE ที่แท้จริงของลูกค้าจากคุณแม็ก SLP',
+          'Lotus ถุงหูหิ้ว: รอ feedback จากลูกค้า'
+        ],
+        noUpdate: [
+          'ถุงขยะ 200 ใบ & ถุงหูหิ้ว 1,000 ใบ สาขาสุขาภิบาล 1 (รอจัดส่งตัวอย่างพร้อมถุงกระตุก)'
+        ]
+      },
+      '2.2 True Coffee — ถุงหูหิ้ว & ถุงกาแฟ PBAT (3 รายการ)': {
+        done: [
+          'ประชุมสรุป 4 พ.ย. 69: ถุง PBAT ทดสอบผ่านและราคาผ่านแล้ว (เบเกอรี่ + ถุงกาแฟเดี่ยว/คู่ รวม 3 รายการ)',
+          'ส่งตัวอย่างงานพิมพ์ชุดสุดท้ายเมื่อ 16 ธ.ค. 69'
+        ],
+        inProgress: [
+          'รอเครื่องตัดถุงกาแฟเดี่ยว/คู่เข้า Wk.1 ม.ค. 2027',
+          'เตรียมส่งมอบและเริ่มขายจริงพร้อมกันทั้ง 3 รายการ Wk.2 ม.ค. 2027'
+        ],
+        noUpdate: [
+          'แผนขยายรุ่นสินค้าเพิ่มเติมหลังเริ่มส่งมอบ ม.ค. 2027'
+        ]
+      },
+      '2.3 CPF / 5 ดาว — ถุงชิ้นส่วนไก่ PE & ถุงหูหิ้วไก่ย่าง 5 ดาว': {
+        done: [
+          'ถุงชิ้นส่วนไก่ PE: ทดสอบสินค้าผ่านแล้ว และเข้าประมูลเมื่อ 10 ธ.ค. 69',
+          'ถุงหูหิ้ว PE ไก่ย่าง 5 ดาว: ส่งตัวอย่างแล้ว 14 ธ.ค. 69 พร้อมเสนอราคา 60–62 บาท/กก.'
+        ],
+        inProgress: [
+          'รอ CPF / ไก่ย่าง 5 ดาว ประกาศผลการประมูลทั้ง 2 รายการ'
+        ],
+        noUpdate: [
+          'กลุ่ม PCR อาหารแช่แข็งส่งออก (CPF ต่างประเทศ, Pet Fellas, Nestle — ยังไม่เริ่มดำเนินการ)'
+        ]
+      },
+      '2.4 CP All — ถุงหูหิ้ว PE (PCR) & แผนถุงหูหิ้ว PBAT': {
+        done: [
+          'ถุงหูหิ้ว CP All: เสนอราคา Idea PE แล้วลูกค้าเห็นว่าแข่งขันได้ จึงส่งสูตร PE ให้ผลิตตัวอย่าง'
+        ],
+        inProgress: [
+          'ขึ้นทะเบียนเป็นผู้ค้ากับ CP All เพื่อสั่งเม็ด PCR 50 กก. ทำตัวอย่างถุงหูหิ้ว PE ส่ง RD CP All ทดสอบ 3 สเปก จาก 5 สเปก'
+        ],
+        noUpdate: [
+          'ถุงหูหิ้ว PBAT+PLA สูตรใหม่สำหรับ CP All (ลูกค้ากังวลเรื่องราคา, Industrial Compost, Microplastic — ขอสื่อประชาสัมพันธ์และ GURU ด้าน PBAT)'
+        ]
+      },
+      '2.5 โครงการ 5 ประสาน — ถุงขยะ PBAT / PE Recycle (68 สเปก)': {
+        done: [
+          'ส่งเอกสารตอบรับเข้าร่วมเสนอราคาและเสนอราคา PE แล้ว (ปริมาณใช้รวม 3,500 ตัน/ปี · 68 สเปก)'
+        ],
+        inProgress: [
+          'วิเคราะห์ช่องว่างราคาเทียบพันธวนิช (PE Recycle 60%/Virgin 40%): สีดำ <30 บ. vs CP 56 บ. • ขาวขุ่น/ชา <33 บ. vs CP 72 บ. • แดง/เขียว <35 บ. vs CP 75 บ.'
+        ],
+        noUpdate: [
+          'ปรับโครงสร้างต้นทุนสูตรถุงขยะเพื่อเข้าแข่งขันรอบถัดไป'
+        ]
+      },
+      '3.1 สร้างแบรนด์, Corporate Video & Influencer Engagement': {
+        done: ['คัดเลือกรายชื่ออินฟลูเอนเซอร์ & วิทยากร 16 ราย', 'จัดทำชุดโปสเตอร์ PBAT 8 แผ่น พร้อมพิมพ์ A3'],
+        inProgress: ['ยกระดับ Brand Green packs & ออกแบบเว็บไซต์ใหม่', 'ประสานทีม Unbranded หารือทำ Corporate Video และแผนใช้ Influencer (MoM 15 Dec)'],
+        noUpdate: ['เปิดช่องทาง E-commerce Platform (Own Brand & Retailer Platform CP All / CP Axtra & ต่างประเทศ)']
+      },
+      '3.2 เตรียมพร้อม POC คอหงส์ & ยืนยันความน่าเชื่อถือทางวิชาการ': {
+        done: [
+          'จัดทำเอกสารทบทวนหลักฐานทางวิทยาศาสตร์ (PE_to_PBAT_Evidence_Review) ครบ 4 ฉบับ: MTEC/สวทช. 3 ฉบับ (ดร.ศุภณัฐ ภัทรธีรา) + LCA 28 กรณีศึกษา ม.มหิดล (ดร.ณัฐพงษ์) พร้อมสรุปแนวทางสื่อสาร Do\'s & Don\'ts',
+          'นำเสนอ Dashboard โครงการ (MoM 15 Dec) + จัดทำแผนงาน 32 รายการ, ไทม์ไลน์ M0–M7, แผนที่ 14 จุดหลัก',
+          'กำหนดวันเข้าพบนายกเทศมนตรี 23–25 Dec 2026 และวันจัดกิจกรรม POC 24 Jan 2027'
+        ],
+        inProgress: [
+          'ยืนยันพื้นที่ POC เพิ่มเติมในคอหงส์ (ตลาดเกษตร, Food Station ม.อ.) & สรุป Product Design (สี/สัญลักษณ์แยกจาก PE ชัดเจน) + จำนวนถุง PBAT ทุกประเภท',
+          'ประสานทีม R&D ระบุนักวิชาการ/วิทยากรในพื้นที่ และรวบรวมใบรับรองผลิตภัณฑ์ทั้งชิ้นตาม EN 13432 (รวมหมึกพิมพ์ compostable + โลหะหนัก + การงอกของพืช)',
+          'ตรวจความเป็นไปได้การจัดการถุงหลังใช้ในชุมชนและระบบปุ๋ยหมัก (Composting / AD) ร่วมกับเทศบาล'
+        ],
+        noUpdate: [
+          'ทำ LCA / Carbon Footprint เฉพาะสูตรถุงจริงในไทยก่อนใช้ตัวเลขคาร์บอนในสื่อ',
+          'ทดสอบความคงตัว (Shelf Life 6–12 เดือนในสภาพร้อนชื้นร้านค้าไทย) เพื่อกำหนดอายุสินค้าและวางระบบ FIFO',
+          'ติดตามผลทดสอบเซลล์มนุษย์และข้อมูลภาคสนามระยะยาวต่อสิ่งมีชีวิตในดิน • สรุปผลพบนายกฯ หลัง 23–25 Dec 2026'
+        ]
+      },
+      '3.3 ประเมินผล POC (Customer Feedback) & แผนจำหน่ายจริง (Pricing/Subsidy)': {
+        done: ['จัดทำฐานข้อมูลปริมาณขยะและเทียบราคาถุง PBAT vs ถุงทั่วไปในคอหงส์'],
+        inProgress: ['ออกแบบ Customer Feedback Campaign เก็บการยอมรับผลิตภัณฑ์วันงาน POC', 'เตรียมข้อเสนอ Pricing/Costing, ช่องทางจัดจำหน่าย และรูปแบบ/สัดส่วน/ระยะเวลา Government Subsidy หารือนายกเทศบาล 23–25 Dec 2026'],
+        noUpdate: ['ผลประเมิน Customer Feedback จริงและการสรุปเงื่อนไข Subsidy หลังจบ POC (รอหลัง 24 Jan 2027)']
+      },
+      '3.4 ศึกษาขยายพื้นที่ POC เพิ่มเติม (อุทัยธานี • กทม. • สระบุรี • ท่องเที่ยว)': {
+        done: ['จัดทำแผนที่ขยะ 77 จังหวัด & กรอบขยายผล POC 9 พื้นที่เป้าหมายทั่วไทย'],
+        inProgress: ['Parallel Workstream (MoM 15 Dec): ศึกษาตลาดเมืองเก่า จ.อุทัยธานี เป็นพื้นที่นำร่อง', 'ทีม SLP รวบรวมข้อมูลและประเมินความเหมาะสมพื้นที่ กรุงเทพฯ & สระบุรี ตามข้อเสนอ Shadow Team'],
+        noUpdate: ['แผนลงพื้นที่เมืองท่องเที่ยว (สมุย, ตราด, กระบี่) และ True Coffee Commercial POC']
+      },
+      '4.1 เชื่อมเครือข่ายภาครัฐ–เอกชน': {
+        done: ['ระบุภาคีเป้าหมายหลัก (สมาคม PPP Plastic และเครือข่ายโรงเรียน True Connect ED)'],
+        inProgress: ['ประสานภาคี PPP Plastic และเชื่อมช่องทางสื่อสารสร้างการรับรู้ผ่าน True Connect ED'],
+        noUpdate: ['แผนกิจกรรมและกรอบความร่วมมืออย่างเป็นทางการกับภาคี']
+      },
+      '4.2 รณรงค์การแยกขยะ–เก็บกลับรับคืน (ผนึกกำลังเครือ CP)': {
+        done: ['กำหนดบทบาท 3 หน่วยงานในเครือ (CPPC MOU ปลายทาง, CP Axtra จุดรับคืน, CP All จุดคัดแยก/รณรงค์หน้าร้าน)'],
+        inProgress: [],
+        noUpdate: ['ออกแบบระบบแยกขยะ–จุดรับคืนร่วมกัน และลงนาม MOU ระหว่าง CPPC × CP Axtra × CP All']
+      },
+      '4.3 ภาครัฐ & สิทธิประโยชน์ BOI — กฎหมาย, BOI/Tax, PPP Plastic & Carbon Credit': {
+        done: ['ระบุกรอบสิทธิประโยชน์เป้าหมาย 4 ด้าน (กฎหมายพลาสติกย่อยสลาย, BOI/ลดหย่อนภาษี 1.25 เท่า, PPP Plastic, Carbon Credit/T-VER)'],
+        inProgress: ['รวบรวมเกณฑ์สิทธิประโยชน์ BOI/Tax Incentive และวางแผนจัดทำ Carbon Footprint ผลิตภัณฑ์'],
+        noUpdate: ['ยื่นขอสิทธิประโยชน์ BOI อย่างเป็นทางการ และขึ้นทะเบียน Carbon Credit (T-VER) ร่วมกับเทศบาล']
+      },
+      '1.4 Benchmarking — ศึกษาต้นน้ำวัสดุใหม่ & โมเดลต้นทุนต่ำต่างประเทศ': {
+        done: ['กำหนด 3 หัวข้อศึกษาต้นน้ำ (วัสดุ PHA รุ่นใหม่, โมเดลผลิต PBAT & จัดการขยะในจีน, แหล่งวัตถุดิบ BDO มองโกเลียใน)'],
+        inProgress: [],
+        noUpdate: ['รายงานเปรียบเทียบโครงสร้างต้นทุน BDO/PBAT จีน–มองโกเลียใน และข้อมูลต้นน้ำ PHA']
+      }
+    };
+
+    const STORAGE_KEY = 'cppc_pbat_overview_edits_v5';
+    const LOG_STORAGE_KEY = 'cppc_pbat_overview_edit_log_v1';
+    const BP_IDS = ['product', 'sales', 'brand', 'circular'];
+    const BASE_VERSION = 'v1.18';
+    const RELEASE_HISTORY = [
+      { ver: 'v1.18', date: '2026-12-16', detail: 'ปรับหน้าภาพรวมโครงการให้จบที่แถวภาระงานทีม Shadow (ซ่อนส่วนรายละเอียดด้านล่าง) และให้คลิกการ์ด 4 เสาหลักเปิดเข้าหน้าโฟกัสของแต่ละกลยุทธ์โดยตรง' },
+      { ver: 'v1.17', date: '2026-12-16', detail: 'อัปเดตกลยุทธ์ที่ 3 ด้วยหลักฐานทางวิทยาศาสตร์จาก PE_to_PBAT_Evidence_Review.pptx (MTEC 3 ฉบับ + ม.มหิดล 1 ฉบับ), แนวทางสื่อสาร Do/Don\'t และ 5 สิ่งที่ต้องทำก่อนเปิดตัว' },
+      { ver: 'v1.16', date: '2026-12-16', detail: 'ยุบรวมกลยุทธ์ที่ 6 (Benchmarking) เข้ากลยุทธ์ที่ 1 และยุบรวมกลยุทธ์ที่ 5 (Gov & BOI) เข้ากลยุทธ์ที่ 4 เหลือ 4 เสาหลักกลยุทธ์ครบทุกหน้า' },
+      { ver: 'v1.15', date: '2026-12-16', detail: 'ย้ายตาราง Matrix สินค้าใหม่ในเครือ CP ไปไว้ด้านบนสุดของกลยุทธ์ที่ 2' },
+      { ver: 'v1.14', date: '2026-12-16', detail: 'นำรายการนอกขอบเขตออก (ถุงคลุมเครือกล้วย, ถุงผักหายใจได้, ตลาดกระสอบในเครือ 2.6, ถุงใน CPPC)' },
+      { ver: 'v1.13', date: '2026-12-16', detail: 'เพิ่มตาราง Matrix โครงการสินค้าใหม่ในเครือ CP ไว้บนหน้าแรก' },
+      { ver: 'v1.12', date: '2026-12-16', detail: 'อัปเดตกลยุทธ์ที่ 2 (ช่องทางการขาย) จากไฟล์ performance ในเครือ dec26.pptx' },
+      { ver: 'v1.11', date: '2026-12-16', detail: 'เพิ่ม Strategy Focus Mode (?pillar=...) ซ่อนส่วนภาพรวมเมื่อเข้าโฟกัสเฉพาะกลยุทธ์' },
+      { ver: 'v1.7', date: '2026-12-16', detail: 'ย้ายปุ่มโหมดแก้ไขเป็นไอคอนดินสอ (✏️) ข้างโลโก้บน Sidebar และเปลี่ยนชื่อโครงการเป็น "บรรจุภัณฑ์ย่อยสลายรักโลก (CPPC × SLP4)" ทุกหน้า' },
+      { ver: 'v1.6', date: '2026-12-16', detail: 'แยก Section กลยุทธ์ 1 แถวเต็ม + ยุทธวิธี 3 คอลัมน์ (Done / In Progress / No Update) + ระบบ Edit/Save ทุกช่อง + In-App Version Log' },
+      { ver: 'v1.5', date: '2026-12-16', detail: 'อัปเดตกลยุทธ์ที่ 3 จาก MoM 15 Dec 2026 (พบนายกฯ 23–25 Dec, จัดงาน 24 Jan 2027, R&D/Cert/Composting, Feedback/Subsidy, ขยาย POC อุทัยธานี/กทม./สระบุรี)' },
+      { ver: 'v1.4', date: '2026-12-15', detail: 'ปรับ Sidebar ทั้ง 10 หน้าให้แยกกลุ่มพับ/กางตาม 6 กลยุทธ์หลัก และจัดหน้าคอหงส์ไว้ในกลยุทธ์ที่ 3' },
+      { ver: 'v1.3', date: '2026-12-15', detail: 'จัดทำสไลด์นำเสนอร่าง 12 หน้าตาม Template FLP/PLP/LDP Rev.23' },
+      { ver: 'v1.2', date: '2026-12-15', detail: 'แตก 6 เสาหลักเป็น กลยุทธ์ & ยุทธวิธี และปรับกราฟเติบโตยอดขายแยกเป็นรายปี 2027–2031' },
+      { ver: 'v1.1', date: '2026-12-15', detail: 'เอาหน้าวาระการประชุมและ Sales Pipeline ออก พร้อมปรับช่วงปีเฟส 1 (2027), เฟส 2 (2028–2029), เฟส 3 (2030–2031)' }
+    ];
+    let editMode = false;
+    let editLog = [];
+
+    function loadEditLog() {
+      try {
+        const raw = localStorage.getItem(LOG_STORAGE_KEY);
+        editLog = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(editLog)) editLog = [];
+      } catch (e) { editLog = []; }
+      syncLogBtnCount();
+    }
+
+    function syncLogBtnCount() {
+      const btn = document.getElementById('btnOpenLog');
+      if (btn) btn.textContent = `🕒 ประวัติการแก้ไข (${editLog.length})`;
+    }
+
+    function recordEditLog(action, detail) {
+      try {
+        const now = new Date();
+        const ts = now.toLocaleString('th-TH', { hour12: false });
+        const nextNum = editLog.length ? (parseInt((editLog[0].ver || 'v1.6.0').split('.').pop(), 10) || 0) + 1 : 1;
+        const ver = `${BASE_VERSION}.${nextNum}`;
+        const snap = JSON.parse(JSON.stringify({
+          strategies: DATA.strategies,
+          pillarSt: PILLAR_ST,
+          tacticStatus: TACTIC_STATUS,
+          blueprintTiles: collectBlueprintTiles()
+        }));
+        editLog.unshift({ ver, ts, action, detail, snapshot: snap });
+        if (editLog.length > 60) editLog = editLog.slice(0, 60);
+        localStorage.setItem(LOG_STORAGE_KEY, JSON.stringify(editLog));
+        syncLogBtnCount();
+      } catch (e) { console.warn('Failed to record log:', e); }
+    }
+
+    function openVersionLog() {
+      renderVersionLog();
+      document.getElementById('vcBackdrop').classList.add('open');
+    }
+
+    function closeVersionLog() {
+      document.getElementById('vcBackdrop').classList.remove('open');
+    }
+
+    function renderVersionLog() {
+      const body = document.getElementById('vcBody');
+      if (!body) return;
+      const appEntries = editLog.length ? editLog.map((e, i) => `
+        <div class="vc-entry">
+          <div class="vc-entry-main">
+            <div class="vc-entry-top">
+              <span class="vc-ver">${escHtml(e.ver)}</span>
+              <span class="vc-act">${escHtml(e.action)}</span>
+              <span class="vc-ts">🕒 ${escHtml(e.ts)}</span>
+            </div>
+            <div class="vc-det">${escHtml(e.detail)}</div>
+          </div>
+          ${e.snapshot ? `<button class="eb-btn" style="padding:4px 9px;font-size:11px;flex-shrink:0;" onclick="restoreLogVersion(${i})">↩️ กู้คืนเวอร์ชันนี้</button>` : ''}
+        </div>
+      `).join('') : `<div style="font-size:12.2px;color:var(--muted);padding:8px 4px;">ยังไม่มีประวัติการแก้ไขในโปรแกรม (เปิดโหมดแก้ไขแล้วพิมพ์หรือย้ายสถานะ ระบบจะบันทึก Log อัตโนมัติทันที)</div>`;
+
+      const relEntries = RELEASE_HISTORY.map(r => `
+        <div class="vc-entry" style="background:#f9fcfb;">
+          <div class="vc-entry-main">
+            <div class="vc-entry-top">
+              <span class="vc-ver" style="background:#e0f2fe;color:#0369a1;border-color:#7dd3fc;">${escHtml(r.ver)}</span>
+              <span class="vc-ts">📅 ${escHtml(r.date)}</span>
+            </div>
+            <div class="vc-det">${escHtml(r.detail)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="vc-sec-lbl">📝 บันทึกการแก้ไขในโปรแกรม (In-App Edit Log — ${editLog.length} รายการ)</div>
+        ${appEntries}
+        <div class="vc-sec-lbl">🏷️ ประวัติเวอร์ชันเอกสาร (Release History)</div>
+        ${relEntries}
+      `;
+    }
+
+    function restoreLogVersion(idx) {
+      const entry = editLog[idx];
+      if (!entry || !entry.snapshot) return;
+      if (!confirm(`ยืนยันกู้คืนข้อมูลกลับไปที่เวอร์ชัน ${entry.ver} (${entry.ts})?`)) return;
+      const snap = JSON.parse(JSON.stringify(entry.snapshot));
+      DATA.strategies = snap.strategies;
+      Object.assign(PILLAR_ST, snap.pillarSt);
+      Object.keys(TACTIC_STATUS).forEach(k => delete TACTIC_STATUS[k]);
+      Object.assign(TACTIC_STATUS, snap.tacticStatus);
+      if (snap.blueprintTiles) applyBlueprintTiles(snap.blueprintTiles);
+      saveEdits(false, 'กู้คืนเวอร์ชัน', `กู้คืนข้อมูลกลับไปที่ ${entry.ver} (${entry.ts})`);
+      renderAll();
+      renderVersionLog();
+      showToast(`↩️ กู้คืนเวอร์ชัน ${entry.ver} เรียบร้อยแล้ว`);
+    }
+
+    function clearEditLog() {
+      if (!confirm('ล้างประวัติ Log ในโปรแกรมทั้งหมดใช่หรือไม่? (ข้อมูลปัจจุบันที่แก้ไขไว้จะไม่ถูกลบ)')) return;
+      editLog = [];
+      localStorage.removeItem(LOG_STORAGE_KEY);
+      syncLogBtnCount();
+      renderVersionLog();
+      showToast('🗑️ ล้างประวัติ Log ในโปรแกรมเรียบร้อย');
+    }
+
+    function exportVersionLogMd() {
+      const lines = [
+        '# Version Control & In-App Edit Log — CPPC PBAT Project Overview',
+        `ส่งออกเมื่อ: ${new Date().toLocaleString('th-TH', { hour12: false })}`,
+        '',
+        '## 1. บันทึกการแก้ไขในโปรแกรม (In-App Edit Log)',
+        '| Version | วัน-เวลา | ประเภทการแก้ไข | รายละเอียด |',
+        '| :--- | :--- | :--- | :--- |',
+        ...(editLog.length ? editLog.map(e => `| ${e.ver} | ${e.ts} | ${e.action} | ${String(e.detail).replace(/\|/g, '/').replace(/\n/g, ' ')} |`) : ['| — | — | — | ยังไม่มีรายการแก้ไขในโปรแกรม |']),
+        '',
+        '## 2. ประวัติเวอร์ชันเอกสาร (Release History)',
+        '| Version | วันที่ | รายละเอียด |',
+        '| :--- | :--- | :--- |',
+        ...RELEASE_HISTORY.map(r => `| ${r.ver} | ${r.date} | ${r.detail} |`)
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CPPC_PBAT_Version_Control_Log.md';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📄 ส่งออกไฟล์ Version Control Log (.md) เรียบร้อย');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('saveToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function loadSavedEdits() {
+      loadEditLog();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (saved.strategies && Array.isArray(saved.strategies)) DATA.strategies = saved.strategies;
+        if (saved.pillarSt) Object.assign(PILLAR_ST, saved.pillarSt);
+        if (saved.tacticStatus) {
+          Object.keys(TACTIC_STATUS).forEach(k => delete TACTIC_STATUS[k]);
+          Object.assign(TACTIC_STATUS, saved.tacticStatus);
+        }
+        if (saved.blueprintTiles) applyBlueprintTiles(saved.blueprintTiles);
+        if (saved.npdMatrix) applyNpdMatrix(saved.npdMatrix);
+        if (saved.savedAt) {
+          const st = document.getElementById('saveStatusTxt');
+          if (st) st.textContent = `💾 โหลดข้อมูลที่บันทึกไว้ล่าสุด (${saved.savedAt})`;
+        }
+      } catch (e) { console.warn('Failed to load saved edits:', e); }
+    }
+
+    function saveEdits(notify = false, logAction = null, logDetail = null) {
+      try {
+        const now = new Date();
+        const ts = now.toLocaleString('th-TH', { hour12: false });
+        const payload = {
+          savedAt: ts,
+          strategies: DATA.strategies,
+          pillarSt: PILLAR_ST,
+          tacticStatus: TACTIC_STATUS,
+          blueprintTiles: collectBlueprintTiles(),
+          npdMatrix: collectNpdMatrix()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        if (logAction) {
+          recordEditLog(logAction, logDetail || '');
+        } else if (notify) {
+          recordEditLog('บันทึกเวอร์ชัน', 'กดปุ่มบันทึก (Save) สถานะล่าสุดทั้งหมด');
+        }
+        const st = document.getElementById('saveStatusTxt');
+        if (st) st.textContent = `✅ บันทึกล่าสุดเมื่อ ${ts}`;
+        if (notify) showToast(`✅ บันทึกการแก้ไขเรียบร้อยแล้ว (${ts})`);
+      } catch (e) {
+        showToast('⚠️ ไม่สามารถบันทึกใน localStorage ได้');
+      }
+    }
+
+    function toggleEditMode() {
+      editMode = !editMode;
+      document.body.classList.toggle('gs-editing', editMode);
+      const bar = document.getElementById('editBar');
+      const btn = document.getElementById('btnToggleEdit');
+      const st = document.getElementById('saveStatusTxt');
+      if (bar) bar.classList.toggle('editing', editMode);
+      if (btn) {
+        btn.classList.toggle('active', editMode);
+        btn.title = editMode ? 'ปิดโหมดแก้ไข (บันทึกอัตโนมัติ)' : 'เปิดโหมดแก้ไข';
+      }
+      if (st) {
+        st.textContent = editMode
+          ? '✏️ โหมดแก้ไข — แก้ได้ทุกช่องรวมถึงชื่อและลำดับเมนูบน Sidebar (บันทึกอัตโนมัติพร้อม Log)'
+          : '✅ ปิดโหมดแก้ไขแล้ว';
+      }
+      syncSidebarEditMode();
+      syncBlueprintEditMode();
+      syncNpdMatrixEditMode();
+      if (!editMode) {
+        saveSidebarCustom(false);
+        saveEdits(true);
+      }
+      renderAll();
+    }
+
+    function exportEditsJson() {
+      saveEdits(false);
+      const dataStr = localStorage.getItem(STORAGE_KEY) || JSON.stringify({ strategies: DATA.strategies, pillarSt: PILLAR_ST, tacticStatus: TACTIC_STATUS }, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CPPC_PBAT_Strategies_Backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('📤 ส่งออกไฟล์สำรองข้อมูลเรียบร้อย');
+    }
+
+    function importEditsJson(evt) {
+      const f = evt.target.files && evt.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.strategies || !parsed.tacticStatus) throw new Error('Invalid format');
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          loadSavedEdits();
+          recordEditLog('นำเข้าข้อมูล', `นำเข้าข้อมูลจากไฟล์ ${f.name}`);
+          renderAll();
+          showToast('📥 นำเข้าข้อมูลและบันทึก Log เรียบร้อย');
+        } catch (err) {
+          alert('ไฟล์ JSON ไม่ถูกต้อง กรุณาใช้ไฟล์ที่ส่งออกจากหน้านี้');
+        }
+      };
+      reader.readAsText(f);
+      evt.target.value = '';
+    }
+
+    function resetEdits() {
+      if (!confirm('ยืนยันล้างการแก้ไขทั้งหมด (รวมถึงชื่อและลำดับ Sidebar) และคืนค่าเริ่มต้น?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(GS_CUSTOM_KEY);
+      location.reload();
+    }
+
+    function getStrategyById(sid) { return DATA.strategies.find(s => s.id === sid); }
+
+    const COL_LABEL = { done: 'Done', inProgress: 'In Progress', noUpdate: 'No Update' };
+
+    function updateStratText(sid, val) {
+      const clean = val.trim();
+      if (!PILLAR_ST[sid]) PILLAR_ST[sid] = { strategy: '', tactics: [] };
+      if (PILLAR_ST[sid].strategy === clean) return;
+      PILLAR_ST[sid].strategy = clean;
+      const s = getStrategyById(sid);
+      saveEdits(false, 'แก้ไขกลยุทธ์', `กลยุทธ์ ${s ? s.num : sid}: "${clean.slice(0, 90)}"`);
+    }
+
+    function updateStratTitle(sid, val) {
+      const s = getStrategyById(sid);
+      const clean = val.trim();
+      if (!s || s.title === clean) return;
+      const old = s.title;
+      s.title = clean;
+      saveEdits(false, 'แก้ไขชื่อกลยุทธ์', `"${old}" → "${clean}"`);
+    }
+
+    function updateTacticField(sid, idx, field, val) {
+      const s = getStrategyById(sid);
+      if (!s || !s.items[idx]) return;
+      const it = s.items[idx];
+      const clean = val.trim();
+      if (it[field] === clean) return;
+      const oldVal = it[field];
+      if (field === 'title' && clean !== it.title) {
+        const oldKey = it.title;
+        const tsObj = TACTIC_STATUS[oldKey] || { done: [], inProgress: [], noUpdate: [] };
+        delete TACTIC_STATUS[oldKey];
+        it.title = clean || oldKey;
+        TACTIC_STATUS[it.title] = tsObj;
+      } else {
+        it[field] = clean;
+      }
+      saveEdits(false, 'แก้ไขยุทธวิธี', `กลยุทธ์ ${s.num} › ${it.title} (${field}): "${String(oldVal).slice(0, 40)}" → "${clean.slice(0, 60)}"`);
+      if (field === 'status') renderAll();
+    }
+
+    function ensureTs(sid, idx) {
+      const s = getStrategyById(sid);
+      const key = s.items[idx].title;
+      if (!TACTIC_STATUS[key]) TACTIC_STATUS[key] = { done: [], inProgress: [], noUpdate: [] };
+      return TACTIC_STATUS[key];
+    }
+
+    function updateActionItem(sid, idx, col, itemIdx, val) {
+      const ts = ensureTs(sid, idx);
+      const clean = val.trim();
+      if (ts[col][itemIdx] === clean) return;
+      const s = getStrategyById(sid);
+      ts[col][itemIdx] = clean;
+      saveEdits(false, 'แก้ไขรายการ Action', `กลยุทธ์ ${s.num} › ${s.items[idx].title} [${COL_LABEL[col]}]: "${clean.slice(0, 80)}"`);
+    }
+
+    function addActionItem(sid, idx, col) {
+      const ts = ensureTs(sid, idx);
+      const s = getStrategyById(sid);
+      ts[col].push('รายการใหม่ (คลิกเพื่อแก้ไข)');
+      saveEdits(false, 'เพิ่มรายการ Action', `กลยุทธ์ ${s.num} › ${s.items[idx].title} [${COL_LABEL[col]}]`);
+      renderAll();
+    }
+
+    function deleteActionItem(sid, idx, col, itemIdx) {
+      const ts = ensureTs(sid, idx);
+      const s = getStrategyById(sid);
+      const removed = ts[col][itemIdx] || '';
+      ts[col].splice(itemIdx, 1);
+      saveEdits(false, 'ลบรายการ Action', `กลยุทธ์ ${s.num} › ${s.items[idx].title} [${COL_LABEL[col]}]: "${removed.slice(0, 70)}"`);
+      renderAll();
+    }
+
+    function moveActionItem(sid, idx, fromCol, itemIdx, toCol) {
+      const ts = ensureTs(sid, idx);
+      const s = getStrategyById(sid);
+      const [moved] = ts[fromCol].splice(itemIdx, 1);
+      if (moved !== undefined) ts[toCol].push(moved);
+      saveEdits(false, 'ย้ายสถานะ Action', `กลยุทธ์ ${s.num} › ${s.items[idx].title} (${COL_LABEL[fromCol]} → ${COL_LABEL[toCol]}): "${String(moved).slice(0, 70)}"`);
+      renderAll();
+      showToast('✅ ย้ายสถานะรายการและบันทึก Log แล้ว');
+    }
+
+    function addNewTactic(sid) {
+      const s = getStrategyById(sid);
+      if (!s) return;
+      const newTitle = `${s.num}.${s.items.length + 1} ยุทธวิธีใหม่ (คลิกเพื่อแก้ไข)`;
+      s.items.push({
+        horizon: 'ใหม่',
+        title: newTitle,
+        details: [],
+        nextStep: 'ระบุ Next Step',
+        pic: 'ระบุผู้รับผิดชอบ',
+        status: 'progress'
+      });
+      TACTIC_STATUS[newTitle] = { done: [], inProgress: ['ระบุ Action ที่กำลังดำเนินการ'], noUpdate: [] };
+      saveEdits(false, 'เพิ่มยุทธวิธี', `กลยุทธ์ ${s.num} › ${newTitle}`);
+      renderAll();
+      showToast('✅ เพิ่มยุทธวิธีใหม่และบันทึก Log แล้ว');
+    }
+
+    function deleteTactic(sid, idx) {
+      const s = getStrategyById(sid);
+      if (!s || !s.items[idx]) return;
+      if (!confirm(`ลบยุทธวิธี "${s.items[idx].title}" ใช่หรือไม่?`)) return;
+      const key = s.items[idx].title;
+      s.items.splice(idx, 1);
+      delete TACTIC_STATUS[key];
+      saveEdits(false, 'ลบยุทธวิธี', `กลยุทธ์ ${s.num} › ลบ "${key}"`);
+      renderAll();
+      showToast('🗑️ ลบยุทธวิธีและบันทึก Log แล้ว');
+    }
+
+    function escHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderColList(sid, tIdx, col, arr, emptyTxt) {
+      const prevCol = col === 'inProgress' ? 'done' : (col === 'noUpdate' ? 'inProgress' : null);
+      const nextCol = col === 'done' ? 'inProgress' : (col === 'inProgress' ? 'noUpdate' : null);
+      const addBtn = editMode ? `<button class="tc-add-btn" onclick="addActionItem('${sid}',${tIdx},'${col}')">+ เพิ่มรายการ</button>` : '';
+      if (!arr || !arr.length) {
+        return `<div class="tc-empty">${emptyTxt}</div>${addBtn}`;
+      }
+      if (!editMode) {
+        return `<ul class="tc-ul">${arr.map(x => `<li>${escHtml(x)}</li>`).join('')}</ul>`;
+      }
+      return `<div>${arr.map((x, i) => `
+        <div class="tc-item-row">
+          <div class="tc-item-txt" contenteditable="true" onblur="updateActionItem('${sid}',${tIdx},'${col}',${i},this.innerText)">${escHtml(x)}</div>
+          <span class="tc-mini-acts">
+            ${prevCol ? `<button class="tc-act-btn" title="ย้ายไปทางซ้าย" onclick="moveActionItem('${sid}',${tIdx},'${col}',${i},'${prevCol}')">←</button>` : ''}
+            ${nextCol ? `<button class="tc-act-btn" title="ย้ายไปทางขวา" onclick="moveActionItem('${sid}',${tIdx},'${col}',${i},'${nextCol}')">→</button>` : ''}
+            <button class="tc-act-btn del" title="ลบรายการ" onclick="deleteActionItem('${sid}',${tIdx},'${col}',${i})">×</button>
+          </span>
+        </div>
+      `).join('')}</div>${addBtn}`;
+    }
+
+    loadSavedEdits();
+
+    function renderAll() {
+      const q = document.getElementById('searchInp').value.trim().toLowerCase();
+      const _mat = document.getElementById('npdMatrixCard');
+      if (_mat) _mat.style.display = (activePillar === 'sales') ? 'block' : 'none';
+      const _ev = document.getElementById('pbatEvidenceCard');
+      if (_ev) _ev.style.display = (activePillar === 'brand') ? 'block' : 'none';
+
+      // Pillar chips
+      document.getElementById('pillarChips').innerHTML =
+        `<button class="p-chip ${activePillar === 'all' ? 'active' : ''}" onclick="setPillar('all')">ทั้งหมด (4 เสาหลัก)</button>` +
+        DATA.strategies.map(s =>
+          `<button class="p-chip ${activePillar === s.id ? 'active' : ''}" onclick="setPillar('${s.id}')">${s.icon} ${s.num}. ${s.title.split('(')[0].replace(/^\d+\.\s*/, '').trim()}</button>`
+        ).join('');
+
+      // Strategies
+      const strats = DATA.strategies.filter(s => {
+        if (activePillar !== 'all' && s.id !== activePillar) return false;
+        if (!q) return true;
+        const st = PILLAR_ST[s.id] || {};
+        const tsts = s.items.map(it => TACTIC_STATUS[it.title] || {});
+        return JSON.stringify({ s, st, tsts }).toLowerCase().includes(q);
+      });
+
+      document.getElementById('stratGrid').innerHTML = strats.length ? strats.map(s => {
+        const st = PILLAR_ST[s.id] || { strategy: '' };
+        const ce = editMode ? 'contenteditable="true"' : '';
+        const stratRowHtml = `
+          <div class="strat-banner">
+            <span class="strat-banner-badge">🎯 กลยุทธ์ (Strategy)</span>
+            <div class="strat-banner-txt" ${ce} ${editMode ? `onblur="updateStratText('${s.id}',this.innerText)"` : ''}>${escHtml(st.strategy)}</div>
+          </div>
+        `;
+        return `
+        <article class="s-card" style="border-left-color:${s.color};">
+          <div class="s-head">
+            <div class="s-title">
+              <span>${s.icon}</span>
+              <span ${ce} ${editMode ? `onblur="updateStratTitle('${s.id}',this.innerText)"` : ''}>${escHtml(s.title)}</span>
+            </div>
+            <div class="s-pics">
+              ${s.slp.map(x => `<span class="pic-pill">SLP: ${escHtml(x)}</span>`).join('')}
+              ${s.shadow.map(x => `<span class="pic-pill shadow">Shadow: ${escHtml(x)}</span>`).join('')}
+            </div>
+          </div>
+          ${stratRowHtml}
+          <div class="tactic-sec-head">
+            <div class="tactic-sec-title">⚡ ยุทธวิธี (Tactics) &amp; สถานะการดำเนินงาน (${s.items.length} ยุทธวิธี)</div>
+            <div class="tactic-legend">
+              <span class="tl-pill done">✅ ดำเนินการแล้ว (Done)</span>
+              <span class="tl-pill prog">🔄 กำลังดำเนินการ (In Progress)</span>
+              <span class="tl-pill none">⏳ ยังไม่มีอัปเดต (No Update)</span>
+              ${editMode ? `<button class="eb-btn" style="padding:3px 9px;font-size:11px;" onclick="addNewTactic('${s.id}')">+ เพิ่มยุทธวิธี</button>` : ''}
+            </div>
+          </div>
+          <div class="tactic-stack">
+            ${s.items.map((it, tIdx) => {
+          const sm = STATUS_META[it.status] || STATUS_META.plan;
+          const ts = TACTIC_STATUS[it.title] || { done: [], inProgress: it.details || [], noUpdate: [] };
+          const linksHtml = it.links ? `<div class="act-links">${it.links.map(l => `<a class="mini-lnk" href="${l.href}">${l.label} ↗</a>`).join('')}</div>` : '';
+          const statusCtrl = editMode
+            ? `<select class="st-select" onchange="updateTacticField('${s.id}',${tIdx},'status',this.value)">
+                    <option value="hot" ${it.status === 'hot' ? 'selected' : ''}>🔥 ทำได้ก่อน / โฟกัสหลัก</option>
+                    <option value="progress" ${it.status === 'progress' ? 'selected' : ''}>🔄 กำลังดำเนินการ</option>
+                    <option value="plan" ${it.status === 'plan' ? 'selected' : ''}>📌 วางแผน / ศึกษา</option>
+                    <option value="wait" ${it.status === 'wait' ? 'selected' : ''}>⏳ ยังไม่เริ่มดำเนินการ</option>
+                  </select>`
+            : `<span class="st-badge ${sm.cls}">${sm.txt}</span>`;
+          return `
+                <div class="tactic-card ${it.status === 'hot' ? 'hot' : ''}">
+                  <div class="tactic-head">
+                    <div class="tactic-title-wrap">
+                      <div class="tactic-meta-row">
+                        <span class="h-tag" ${ce} ${editMode ? `onblur="updateTacticField('${s.id}',${tIdx},'horizon',this.innerText)"` : ''}>${escHtml(it.horizon)}</span>
+                        ${statusCtrl}
+                        ${editMode ? `<button class="tc-act-btn del" title="ลบยุทธวิธีนี้" onclick="deleteTactic('${s.id}',${tIdx})">🗑️ ลบ</button>` : ''}
+                      </div>
+                      <div class="tactic-name" ${ce} ${editMode ? `onblur="updateTacticField('${s.id}',${tIdx},'title',this.innerText)"` : ''}>${escHtml(it.title)}</div>
+                    </div>
+                    ${linksHtml}
+                  </div>
+                  <div class="tactic-cols">
+                    <div class="tc-box done">
+                      <div class="tc-lbl">✅ ดำเนินการแล้ว (Done)</div>
+                      ${renderColList(s.id, tIdx, 'done', ts.done, '— ยังไม่มีรายการที่เสร็จสิ้น')}
+                    </div>
+                    <div class="tc-box prog">
+                      <div class="tc-lbl">🔄 กำลังดำเนินการ (In Progress)</div>
+                      ${renderColList(s.id, tIdx, 'inProgress', ts.inProgress, '— ยังไม่มีงานที่กำลังดำเนินการ')}
+                    </div>
+                    <div class="tc-box none">
+                      <div class="tc-lbl">⏳ ยังไม่มีอัปเดต (No Update)</div>
+                      ${renderColList(s.id, tIdx, 'noUpdate', ts.noUpdate, '— ไม่มีรายการค้างอัปเดต')}
+                    </div>
+                  </div>
+                  <div class="tactic-foot">
+                    <span>👤 <span ${ce} ${editMode ? `onblur="updateTacticField('${s.id}',${tIdx},'pic',this.innerText)"` : ''}>${escHtml(it.pic)}</span></span>
+                    <span><strong>👉 Next Step:</strong> <span ${ce} ${editMode ? `onblur="updateTacticField('${s.id}',${tIdx},'nextStep',this.innerText)"` : ''}>${escHtml(it.nextStep)}</span></span>
+                  </div>
+                </div>
+              `;
+        }).join('')}
+          </div>
+        </article>
+      `;
+      }).join('') : `<div class="panel-card" style="text-align:center;color:var(--muted);">ไม่พบข้อมูลตามคำค้นหา</div>`;
+
+      // True ตารางแบ่งหน้าที่ (RACI)
+      const cols = DATA.raciCols;
+      const slpCols = cols.filter(c => c.group === 'SLP');
+      const shdCols = cols.filter(c => c.group === 'Shadow');
+      const firstShdKey = shdCols[0].key;
+
+      document.getElementById('raciHead').innerHTML = `
+        <tr class="grp-row">
+          <th rowspan="2" style="width:48px;background:#f1f7f3;">ข้อ</th>
+          <th rowspan="2" class="subj-col" style="min-width:255px;background:#f1f7f3;">หัวข้อภารกิจ (Subject)</th>
+          <th colspan="${slpCols.length}" class="grp-slp">🟢 ทีม SLP (R = ผู้รับผิดชอบ • C = ที่ปรึกษา)</th>
+          <th colspan="${shdCols.length}" class="grp-shd sep-left">🔵 ทีม Shadow CPPC (S = สนับสนุน)</th>
+          <th rowspan="2" class="sep-left" style="min-width:96px;background:#f1f7f3;color:#14532d;">รวม<div style="font-size:9.5px;font-weight:500;color:#5a6f63;">(คน / บทบาท)</div></th>
+        </tr>
+        <tr>
+          ${cols.map(c => `
+            <th class="person-th ${c.group === 'Shadow' ? 'shd-th' : ''} ${c.key === firstShdKey ? 'sep-left' : ''} ${hlColKey === c.key ? 'col-hl' : ''}"
+                onclick="toggleHlCol('${c.key}')" title="คลิกเพื่อไฮไลต์งานของ ${c.label}">
+              ${c.label}${c.sub ? `<div style="font-size:9.5px;font-weight:500;color:#5a6f63;">${c.sub}</div>` : ''}
+            </th>
+          `).join('')}
+        </tr>
+      `;
+
+      const racis = DATA.raci.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+      let grandR = 0, grandC = 0, grandS = 0;
+      document.getElementById('raciBody').innerHTML = racis.map(r => {
+        let rR = 0, rC = 0, rS = 0;
+        cols.forEach(c => {
+          const v = r.m[c.key];
+          if (v === 'R') { rR++; grandR++; }
+          else if (v === 'C') { rC++; grandC++; }
+          else if (v === 'S') { rS++; grandS++; }
+        });
+        const rowTot = rR + rC + rS;
+        const rParts = [];
+        if (rR) rParts.push(`<span style="color:#15803d;">${rR}R</span>`);
+        if (rC) rParts.push(`<span style="color:#b45309;">${rC}C</span>`);
+        if (rS) rParts.push(`<span style="color:#0284c7;">${rS}S</span>`);
+        return `
+          <tr ${r.no === '3.2' ? 'style="background:#f0fdf4;"' : ''}>
+            <td><strong>${r.no}</strong></td>
+            <td class="subj-col">
+              <div style="font-weight:700;color:var(--ink);line-height:1.3;">${r.subject}</div>
+              <div style="font-size:10.5px;color:var(--muted);">${r.group}</div>
+            </td>
+            ${cols.map(c => {
+          const v = r.m[c.key] || '';
+          const cellHtml = v ? `<span class="m-pill m-${v}">${v}</span>` : `<span class="m-dot">·</span>`;
+          return `<td class="${c.key === firstShdKey ? 'sep-left' : ''} ${hlColKey === c.key ? 'col-hl' : ''}">${cellHtml}</td>`;
+        }).join('')}
+            <td class="sep-left" style="background:#f8faf9;white-space:nowrap;">
+              <div style="font-weight:700;color:var(--ink);font-size:12px;">${rowTot} คน</div>
+              <div style="font-size:10.2px;font-weight:700;">${rParts.join('·')}</div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('raciFoot').innerHTML = `
+        <tr>
+          <td colspan="2" class="subj-col">รวมจำนวนงานที่รับผิดชอบ / มีส่วนร่วม</td>
+          ${cols.map(c => {
+        let cntR = 0, cntC = 0, cntS = 0;
+        racis.forEach(r => {
+          const v = r.m[c.key];
+          if (v === 'R') cntR++;
+          else if (v === 'C') cntC++;
+          else if (v === 'S') cntS++;
+        });
+        const parts = [];
+        if (cntR) parts.push(`<span style="color:#15803d;">${cntR}R</span>`);
+        if (cntC) parts.push(`<span style="color:#b45309;">${cntC}C</span>`);
+        if (cntS) parts.push(`<span style="color:#0284c7;">${cntS}S</span>`);
+        return `<td class="${c.key === firstShdKey ? 'sep-left' : ''} ${hlColKey === c.key ? 'col-hl' : ''}">${parts.length ? parts.join('·') : '—'}</td>`;
+      }).join('')}
+          <td class="sep-left" style="background:#dcfce7;color:#14532d;white-space:nowrap;">
+            <div style="font-size:12px;font-weight:700;">${grandR + grandC + grandS} บทบาท</div>
+            <div style="font-size:10px;"><span style="color:#15803d;">${grandR}R</span>·<span style="color:#b45309;">${grandC}C</span>·<span style="color:#0284c7;">${grandS}S</span></div>
+          </td>
+        </tr>
+      `;
+
+      // Shadow Team
+      const team = DATA.shadow.filter(t => !q || JSON.stringify(t).toLowerCase().includes(q));
+      document.getElementById('teamGrid').innerHTML = team.map(t => `
+        <div class="t-card">
+          <div class="t-top">
+            <div class="t-av">${t.nick}</div>
+            <div>
+              <div class="t-name">${t.name} (${t.nick})</div>
+              <div class="t-dept">${t.dept}</div>
+            </div>
+          </div>
+          <div class="t-roles">${t.roles.map(r => `<span class="t-role">${r}</span>`).join('')}</div>
+          <div class="t-actions">
+            <a class="t-btn" href="mailto:${t.email}">✉️ ${t.email}</a>
+            <a class="t-btn" href="tel:${t.phone.replace(/-/g, '')}">📞 ${t.phone}</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // === Sidebar Rename & Reorder (Synced across all 10 pages via localStorage) ===
+    const GS_CUSTOM_KEY = 'cppc_gs_custom_v1';
+
+    function collectSidebarState() {
+      const nav = document.getElementById('gsNavList');
+      const bt = document.querySelector('.gs-brand-title');
+      const bs = document.querySelector('.gs-brand-sub');
+      const stratOrder = [];
+      const stratTitles = {};
+      const itemOrders = {};
+      const itemLabels = {};
+      if (nav) {
+        nav.querySelectorAll(':scope > details.gs-acc').forEach(d => {
+          const sid = d.getAttribute('data-strat');
+          if (!sid) return;
+          stratOrder.push(sid);
+          const tEl = d.querySelector(':scope > summary .gs-acc-title');
+          if (tEl) stratTitles[sid] = tEl.textContent.trim();
+          const body = d.querySelector(':scope > .gs-acc-body');
+          itemOrders[sid] = [];
+          if (body) {
+            body.querySelectorAll(':scope > a.gs-item').forEach(a => {
+              const k = a.getAttribute('data-gs-key');
+              if (k) itemOrders[sid].push(k);
+            });
+          }
+        });
+        nav.querySelectorAll('a.gs-item[data-gs-key]').forEach(a => {
+          const k = a.getAttribute('data-gs-key');
+          const nm = a.querySelector('.gs-name');
+          const ds = a.querySelector('.gs-desc');
+          itemLabels[k] = {
+            name: nm ? nm.textContent.trim() : '',
+            desc: ds ? ds.textContent.trim() : ''
+          };
+        });
+      }
+      return {
+        brandTitle: bt ? bt.textContent.trim() : '',
+        brandSub: bs ? bs.textContent.trim() : '',
+        stratOrder,
+        stratTitles,
+        itemOrders,
+        itemLabels
+      };
+    }
+
+    function saveSidebarCustom(logMsg) {
+      try {
+        const state = collectSidebarState();
+        localStorage.setItem(GS_CUSTOM_KEY, JSON.stringify(state));
+        if (logMsg) recordEditLog('แก้ไข Sidebar', logMsg);
+      } catch (e) { console.warn('Sidebar save failed:', e); }
+    }
+
+    function applySidebarCustom() {
+      try {
+        const raw = localStorage.getItem(GS_CUSTOM_KEY);
+        if (!raw) return;
+        const st = JSON.parse(raw);
+        const bt = document.querySelector('.gs-brand-title');
+        const bs = document.querySelector('.gs-brand-sub');
+        if (bt && st.brandTitle) bt.textContent = st.brandTitle;
+        if (bs && st.brandSub) bs.textContent = st.brandSub;
+        const nav = document.getElementById('gsNavList');
+        if (!nav) return;
+        if (st.stratOrder && st.stratOrder.length) {
+          const accMap = {};
+          const accs = Array.from(nav.querySelectorAll(':scope > details.gs-acc'));
+          accs.forEach(d => { accMap[d.getAttribute('data-strat')] = d; });
+          const refAnchor = accs.length ? accs[accs.length - 1].nextSibling : null;
+          st.stratOrder.forEach(sid => {
+            if (accMap[sid]) nav.insertBefore(accMap[sid], refAnchor);
+          });
+        }
+        if (st.stratTitles) {
+          Object.entries(st.stratTitles).forEach(([sid, title]) => {
+            const tEl = nav.querySelector(`details.gs-acc[data-strat="${sid}"] > summary .gs-acc-title`);
+            if (tEl && title) tEl.textContent = title;
+          });
+        }
+        if (st.itemOrders) {
+          const allItemsMap = {};
+          nav.querySelectorAll('a.gs-item[data-gs-key]').forEach(a => { allItemsMap[a.getAttribute('data-gs-key')] = a; });
+          Object.entries(st.itemOrders).forEach(([sid, keys]) => {
+            const body = nav.querySelector(`details.gs-acc[data-strat="${sid}"] > .gs-acc-body`);
+            if (!body) return;
+            keys.forEach(k => { if (allItemsMap[k]) body.appendChild(allItemsMap[k]); });
+          });
+        }
+        if (st.itemLabels) {
+          Object.entries(st.itemLabels).forEach(([k, lbl]) => {
+            const a = nav.querySelector(`a.gs-item[data-gs-key="${k}"]`);
+            if (!a) return;
+            const nm = a.querySelector('.gs-name');
+            const ds = a.querySelector('.gs-desc');
+            if (nm && lbl.name) { nm.textContent = lbl.name; a.title = lbl.name; }
+            if (ds && lbl.desc !== undefined) ds.textContent = lbl.desc;
+          });
+        }
+      } catch (e) { console.warn('Sidebar load failed:', e); }
+    }
+
+    function moveSidebarStrategy(btn, dir) {
+      const det = btn.closest('details.gs-acc');
+      if (!det || !det.parentNode) return;
+      if (dir < 0 && det.previousElementSibling && det.previousElementSibling.matches('details.gs-acc')) {
+        det.parentNode.insertBefore(det, det.previousElementSibling);
+      } else if (dir > 0 && det.nextElementSibling && det.nextElementSibling.matches('details.gs-acc')) {
+        det.parentNode.insertBefore(det.nextElementSibling, det);
+      } else { return; }
+      const t = det.querySelector('.gs-acc-title');
+      saveSidebarCustom(`ย้ายลำดับกลุ่ม "${t ? t.textContent.trim() : ''}"`);
+      showToast('✅ ปรับลำดับ Sidebar และบันทึกแล้ว');
+    }
+
+    function moveSidebarItem(btn, dir) {
+      const item = btn.closest('a.gs-item');
+      if (!item || !item.parentNode) return;
+      if (dir < 0 && item.previousElementSibling && item.previousElementSibling.matches('a.gs-item')) {
+        item.parentNode.insertBefore(item, item.previousElementSibling);
+      } else if (dir > 0 && item.nextElementSibling && item.nextElementSibling.matches('a.gs-item')) {
+        item.parentNode.insertBefore(item.nextElementSibling, item);
+      } else { return; }
+      const nm = item.querySelector('.gs-name');
+      saveSidebarCustom(`ย้ายลำดับเมนู "${nm ? nm.textContent.trim() : ''}"`);
+      showToast('✅ ปรับลำดับเมนู Sidebar และบันทึกแล้ว');
+    }
+
+    function initSidebarResizer() {
+      const W_KEY = 'cppc_gs_width_v1';
+      try {
+        const savedW = parseInt(localStorage.getItem(W_KEY), 10);
+        if (savedW >= 200 && savedW <= 440) {
+          document.documentElement.style.setProperty('--gs-w', savedW + 'px');
+        }
+      } catch (e) { }
+      if (document.getElementById('gsResizer')) return;
+      const resizer = document.createElement('div');
+      resizer.id = 'gsResizer';
+      resizer.className = 'gs-resizer';
+      resizer.title = 'ลากเพื่อขยาย/ย่อความกว้าง Sidebar (ดับเบิลคลิกเพื่อคืนค่าเริ่มต้น)';
+      document.body.appendChild(resizer);
+
+      let dragging = false;
+      resizer.addEventListener('mousedown', e => {
+        if (document.body.classList.contains('gs-collapsed')) return;
+        dragging = true;
+        resizer.classList.add('resizing');
+        document.body.classList.add('gs-resizing');
+        e.preventDefault();
+      });
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        const w = Math.max(200, Math.min(440, e.clientX));
+        document.documentElement.style.setProperty('--gs-w', w + 'px');
+      });
+      window.addEventListener('mouseup', () => {
+        if (!dragging) return;
+        dragging = false;
+        resizer.classList.remove('resizing');
+        document.body.classList.remove('gs-resizing');
+        const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gs-w'), 10);
+        if (cur >= 200 && cur <= 440) {
+          try { localStorage.setItem(W_KEY, String(cur)); } catch (e) { }
+        }
+        window.dispatchEvent(new Event('resize'));
+        if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+      });
+      resizer.addEventListener('dblclick', () => {
+        document.documentElement.style.setProperty('--gs-w', '236px');
+        try { localStorage.removeItem(W_KEY); } catch (e) { }
+        window.dispatchEvent(new Event('resize'));
+      });
+    }
+
+    let dragKind = null;
+    let dragEl = null;
+
+    function clearDragMarkers() {
+      document.querySelectorAll('.gs-dragging, .gs-drop-over, .gs-drop-into').forEach(el => {
+        el.classList.remove('gs-dragging', 'gs-drop-over', 'gs-drop-into');
+      });
+    }
+
+    function initSidebarEditControls() {
+      const nav = document.getElementById('gsNavList');
+      if (!nav) return;
+      document.querySelectorAll('#globalSidebar a').forEach(a => {
+        a.addEventListener('click', e => {
+          if (editMode) e.preventDefault();
+        });
+      });
+
+      // Strategy accordions: Drag & Drop + ▲/▼
+      nav.querySelectorAll(':scope > details.gs-acc').forEach(det => {
+        const sum = det.querySelector(':scope > summary');
+        if (sum && !sum.querySelector('.gs-drag-hdl')) {
+          const hdl = document.createElement('span');
+          hdl.className = 'gs-drag-hdl';
+          hdl.textContent = '⋮⋮';
+          hdl.title = 'ลากเพื่อจัดลำดับกลยุทธ์';
+          sum.insertBefore(hdl, sum.firstChild);
+        }
+        if (sum && !sum.querySelector('.gs-mv-grp')) {
+          const grp = document.createElement('span');
+          grp.className = 'gs-mv-grp';
+          grp.innerHTML = '<button type="button" class="gs-mv-btn" title="เลื่อนขึ้น">▲</button><button type="button" class="gs-mv-btn" title="เลื่อนลง">▼</button>';
+          grp.children[0].addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveSidebarStrategy(e.currentTarget, -1); });
+          grp.children[1].addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveSidebarStrategy(e.currentTarget, 1); });
+          sum.appendChild(grp);
+        }
+        det.addEventListener('dragstart', e => {
+          if (!editMode || e.target !== det) return;
+          dragKind = 'strat';
+          dragEl = det;
+          det.classList.add('gs-dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', det.getAttribute('data-strat') || '');
+        });
+        det.addEventListener('dragover', e => {
+          if (!editMode || !dragEl) return;
+          if (dragKind === 'strat' && dragEl !== det) {
+            e.preventDefault();
+            det.classList.add('gs-drop-over');
+          } else if (dragKind === 'item') {
+            e.preventDefault();
+            det.classList.add('gs-drop-into');
+          }
+        });
+        det.addEventListener('dragleave', () => {
+          det.classList.remove('gs-drop-over', 'gs-drop-into');
+        });
+        det.addEventListener('drop', e => {
+          if (!editMode || !dragEl) return;
+          e.preventDefault();
+          e.stopPropagation();
+          if (dragKind === 'strat' && dragEl !== det) {
+            const rect = det.getBoundingClientRect();
+            if (e.clientY < rect.top + rect.height / 2) {
+              det.parentNode.insertBefore(dragEl, det);
+            } else {
+              det.parentNode.insertBefore(dragEl, det.nextSibling);
+            }
+            const t = dragEl.querySelector('.gs-acc-title');
+            saveSidebarCustom(`ลากจัดลำดับกลุ่ม "${t ? t.textContent.trim() : ''}"`);
+            showToast('✅ ย้ายลำดับกลยุทธ์และบันทึกแล้ว');
+          } else if (dragKind === 'item') {
+            const body = det.querySelector(':scope > .gs-acc-body');
+            if (body) {
+              det.open = true;
+              body.appendChild(dragEl);
+              const nm = dragEl.querySelector('.gs-name');
+              const st = det.querySelector('.gs-acc-title');
+              saveSidebarCustom(`ย้ายเมนู "${nm ? nm.textContent.trim() : ''}" ไปยัง "${st ? st.textContent.trim() : ''}"`);
+              showToast('✅ ย้ายเมนูข้ามกลยุทธ์และบันทึกแล้ว');
+            }
+          }
+          clearDragMarkers();
+          dragKind = null; dragEl = null;
+        });
+        det.addEventListener('dragend', () => { clearDragMarkers(); dragKind = null; dragEl = null; });
+      });
+
+      // Sub-items inside accordions: Drag & Drop + ▲/▼
+      nav.querySelectorAll('.gs-acc-body > a.gs-item').forEach(a => {
+        if (!a.querySelector('.gs-drag-hdl')) {
+          const hdl = document.createElement('span');
+          hdl.className = 'gs-drag-hdl';
+          hdl.textContent = '⋮⋮';
+          hdl.title = 'ลากเพื่อจัดลำดับหรือย้ายข้ามกลยุทธ์';
+          a.insertBefore(hdl, a.firstChild);
+        }
+        if (!a.querySelector('.gs-mv-grp')) {
+          const grp = document.createElement('span');
+          grp.className = 'gs-mv-grp';
+          grp.innerHTML = '<button type="button" class="gs-mv-btn" title="เลื่อนขึ้น">▲</button><button type="button" class="gs-mv-btn" title="เลื่อนลง">▼</button>';
+          grp.children[0].addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveSidebarItem(e.currentTarget, -1); });
+          grp.children[1].addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); moveSidebarItem(e.currentTarget, 1); });
+          a.appendChild(grp);
+        }
+        a.addEventListener('dragstart', e => {
+          if (!editMode) return;
+          e.stopPropagation();
+          dragKind = 'item';
+          dragEl = a;
+          a.classList.add('gs-dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', a.getAttribute('data-gs-key') || '');
+        });
+        a.addEventListener('dragover', e => {
+          if (!editMode || dragKind !== 'item' || dragEl === a) return;
+          e.preventDefault();
+          e.stopPropagation();
+          a.classList.add('gs-drop-over');
+        });
+        a.addEventListener('dragleave', () => { a.classList.remove('gs-drop-over'); });
+        a.addEventListener('drop', e => {
+          if (!editMode || dragKind !== 'item' || dragEl === a) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const rect = a.getBoundingClientRect();
+          if (e.clientY < rect.top + rect.height / 2) {
+            a.parentNode.insertBefore(dragEl, a);
+          } else {
+            a.parentNode.insertBefore(dragEl, a.nextSibling);
+          }
+          const nm = dragEl.querySelector('.gs-name');
+          saveSidebarCustom(`ลากจัดลำดับเมนู "${nm ? nm.textContent.trim() : ''}"`);
+          showToast('✅ ย้ายลำดับเมนูและบันทึกแล้ว');
+          clearDragMarkers();
+          dragKind = null; dragEl = null;
+        });
+        a.addEventListener('dragend', () => { clearDragMarkers(); dragKind = null; dragEl = null; });
+      });
+
+      document.querySelectorAll('#globalSidebar .gs-brand-title, #globalSidebar .gs-brand-sub, #gsNavList .gs-acc-title, #gsNavList .gs-name, #gsNavList .gs-desc').forEach(el => {
+        el.addEventListener('click', e => { if (editMode) { e.preventDefault(); e.stopPropagation(); } });
+        el.addEventListener('blur', () => {
+          if (!editMode) return;
+          saveSidebarCustom(`แก้ไขชื่อบน Sidebar เป็น "${el.textContent.trim().slice(0, 60)}"`);
+        });
+      });
+    }
+
+    function syncSidebarEditMode() {
+      document.querySelectorAll('#globalSidebar .gs-brand-title, #globalSidebar .gs-brand-sub, #gsNavList .gs-acc-title, #gsNavList .gs-name, #gsNavList .gs-desc').forEach(el => {
+        el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+      });
+      document.querySelectorAll('#gsNavList > details.gs-acc, #gsNavList .gs-acc-body > a.gs-item').forEach(el => {
+        el.setAttribute('draggable', editMode ? 'true' : 'false');
+      });
+    }
+
+    // === 6-Pillar Blueprint Grid Inline Edit & Save ===
+    function getBpTiles() {
+      return Array.from(document.querySelectorAll('.blueprint-grid > .bp-tile'));
+    }
+
+    function collectBlueprintTiles() {
+      const out = {};
+      getBpTiles().forEach((tile, i) => {
+        const sid = BP_IDS[i] || ('p' + i);
+        const num = tile.querySelector('.bp-num');
+        const name = tile.querySelector('.bp-name');
+        const strat = tile.querySelector('.bp-strat > div');
+        const pic = tile.querySelector('.bp-pic > span:first-child');
+        const bullets = Array.from(tile.querySelectorAll('.bp-tactic li')).map(li => {
+          const clone = li.cloneNode(true);
+          clone.querySelectorAll('.bp-del-li').forEach(b => b.remove());
+          return clone.textContent.trim();
+        }).filter(Boolean);
+        out[sid] = {
+          num: num ? num.textContent.trim() : '',
+          name: name ? name.textContent.trim() : '',
+          strat: strat ? strat.textContent.trim() : '',
+          bullets,
+          pic: pic ? pic.textContent.trim() : ''
+        };
+      });
+      return out;
+    }
+
+    function applyBlueprintTiles(map) {
+      if (!map) return;
+      getBpTiles().forEach((tile, i) => {
+        const sid = BP_IDS[i] || ('p' + i);
+        const d = map[sid];
+        if (!d) return;
+        const num = tile.querySelector('.bp-num');
+        const name = tile.querySelector('.bp-name');
+        const strat = tile.querySelector('.bp-strat > div');
+        const pic = tile.querySelector('.bp-pic > span:first-child');
+        const ul = tile.querySelector('.bp-tactic ul');
+        if (num && d.num) num.textContent = d.num;
+        if (name && d.name) name.textContent = d.name;
+        if (strat && d.strat) strat.textContent = d.strat;
+        if (pic && d.pic) pic.textContent = d.pic;
+        if (ul && Array.isArray(d.bullets)) {
+          ul.innerHTML = d.bullets.map(b => `<li>${escHtml(b)}</li>`).join('');
+        }
+      });
+      function collectNpdMatrix() {
+        const tbl = document.getElementById('npdMatrixTbl');
+        if (!tbl) return null;
+        return Array.from(tbl.querySelectorAll('tbody tr')).map(tr =>
+          Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())
+        );
+      }
+
+      function applyNpdMatrix(rows) {
+        const tbl = document.getElementById('npdMatrixTbl');
+        if (!tbl || !Array.isArray(rows)) return;
+        const trs = tbl.querySelectorAll('tbody tr');
+        rows.forEach((r, ri) => {
+          if (!trs[ri]) return;
+          const tds = trs[ri].querySelectorAll('td');
+          r.forEach((txt, ci) => { if (tds[ci]) tds[ci].textContent = txt; });
+        });
+      }
+
+      function initNpdMatrixEdit() {
+        const tbl = document.getElementById('npdMatrixTbl');
+        if (!tbl) return;
+        tbl.querySelectorAll('tbody td').forEach(td => {
+          td.addEventListener('blur', () => {
+            if (!editMode) return;
+            const rowName = td.parentElement.querySelector('td.prod-col');
+            saveEdits(false, 'แก้ไขตารางสินค้าใหม่', `${rowName ? rowName.textContent.trim() : ''}: "${td.textContent.trim().slice(0, 60)}"`);
+          });
+        });
+      }
+
+      function syncNpdMatrixEditMode() {
+        const tbl = document.getElementById('npdMatrixTbl');
+        if (!tbl) return;
+        tbl.querySelectorAll('tbody td').forEach(td => {
+          td.setAttribute('contenteditable', editMode ? 'true' : 'false');
+        });
+      }
+
+      initNpdMatrixEdit();
+      bindBlueprintListeners();
+      syncBlueprintEditMode();
+    }
+
+    function bindBlueprintListeners() {
+      getBpTiles().forEach((tile, i) => {
+        const sid = BP_IDS[i] || ('p' + i);
+        const editableEls = tile.querySelectorAll('.bp-num, .bp-name, .bp-strat > div, .bp-tactic li, .bp-pic > span:first-child');
+        editableEls.forEach(el => {
+          if (el.dataset.bpBound) return;
+          el.dataset.bpBound = '1';
+          el.addEventListener('blur', () => {
+            if (!editMode) return;
+            if (el.matches('.bp-strat > div') && PILLAR_ST[sid]) {
+              PILLAR_ST[sid].strategy = el.textContent.trim();
+              renderAll();
+            }
+            const nameEl = tile.querySelector('.bp-name');
+            saveEdits(false, 'แก้ไขแผนผังเสาหลัก', `${nameEl ? nameEl.textContent.trim() : sid}: "${el.textContent.trim().slice(0, 70)}"`);
+          });
+        });
+        const tacticBox = tile.querySelector('.bp-tactic');
+        if (tacticBox && !tacticBox.querySelector('.bp-add-li')) {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'tc-add-btn bp-add-li';
+          addBtn.textContent = '+ เพิ่มยุทธวิธี';
+          addBtn.style.display = 'none';
+          addBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            const ul = tacticBox.querySelector('ul');
+            if (!ul) return;
+            const li = document.createElement('li');
+            li.textContent = 'รายการยุทธวิธีใหม่ (คลิกเพื่อแก้ไข)';
+            ul.appendChild(li);
+            function collectNpdMatrix() {
+              const tbl = document.getElementById('npdMatrixTbl');
+              if (!tbl) return null;
+              return Array.from(tbl.querySelectorAll('tbody tr')).map(tr =>
+                Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())
+              );
+            }
+
+            function applyNpdMatrix(rows) {
+              const tbl = document.getElementById('npdMatrixTbl');
+              if (!tbl || !Array.isArray(rows)) return;
+              const trs = tbl.querySelectorAll('tbody tr');
+              rows.forEach((r, ri) => {
+                if (!trs[ri]) return;
+                const tds = trs[ri].querySelectorAll('td');
+                r.forEach((txt, ci) => { if (tds[ci]) tds[ci].textContent = txt; });
+              });
+            }
+
+            function initNpdMatrixEdit() {
+              const tbl = document.getElementById('npdMatrixTbl');
+              if (!tbl) return;
+              tbl.querySelectorAll('tbody td').forEach(td => {
+                td.addEventListener('blur', () => {
+                  if (!editMode) return;
+                  const rowName = td.parentElement.querySelector('td.prod-col');
+                  saveEdits(false, 'แก้ไขตารางสินค้าใหม่', `${rowName ? rowName.textContent.trim() : ''}: "${td.textContent.trim().slice(0, 60)}"`);
+                });
+              });
+            }
+
+            function syncNpdMatrixEditMode() {
+              const tbl = document.getElementById('npdMatrixTbl');
+              if (!tbl) return;
+              tbl.querySelectorAll('tbody td').forEach(td => {
+                td.setAttribute('contenteditable', editMode ? 'true' : 'false');
+              });
+            }
+
+            initNpdMatrixEdit();
+            bindBlueprintListeners();
+            syncBlueprintEditMode();
+            const nameEl = tile.querySelector('.bp-name');
+            saveEdits(false, 'เพิ่มยุทธวิธีในแผนผัง', `${nameEl ? nameEl.textContent.trim() : sid}`);
+          });
+          tacticBox.appendChild(addBtn);
+        }
+        tile.querySelectorAll('.bp-tactic li').forEach(li => {
+          if (li.querySelector('.bp-del-li')) return;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'tc-act-btn del bp-del-li';
+          del.textContent = '×';
+          del.title = 'ลบข้อนี้';
+          del.contentEditable = 'false';
+          del.style.marginLeft = '6px';
+          del.style.display = 'none';
+          del.addEventListener('click', e => {
+            e.stopPropagation();
+            const txt = li.textContent.replace('×', '').trim();
+            li.remove();
+            const nameEl = tile.querySelector('.bp-name');
+            saveEdits(false, 'ลบยุทธวิธีในแผนผัง', `${nameEl ? nameEl.textContent.trim() : sid}: "${txt.slice(0, 60)}"`);
+          });
+          li.appendChild(del);
+        });
+      });
+    }
+
+    function syncBlueprintEditMode() {
+      getBpTiles().forEach(tile => {
+        tile.style.cursor = editMode ? 'default' : 'pointer';
+        tile.querySelectorAll('.bp-num, .bp-name, .bp-strat > div, .bp-tactic li, .bp-pic > span:first-child').forEach(el => {
+          el.setAttribute('contenteditable', editMode ? 'true' : 'false');
+        });
+        tile.querySelectorAll('.bp-add-li').forEach(b => { b.style.display = editMode ? 'inline-block' : 'none'; });
+        tile.querySelectorAll('.bp-del-li').forEach(b => { b.style.display = editMode ? 'inline-block' : 'none'; });
+      });
+    }
+
+    function collectNpdMatrix() {
+      const tbl = document.getElementById('npdMatrixTbl');
+      if (!tbl) return null;
+      return Array.from(tbl.querySelectorAll('tbody tr')).map(tr =>
+        Array.from(tr.querySelectorAll('td')).map(td => td.textContent.trim())
+      );
+    }
+
+    function applyNpdMatrix(rows) {
+      const tbl = document.getElementById('npdMatrixTbl');
+      if (!tbl || !Array.isArray(rows)) return;
+      const trs = tbl.querySelectorAll('tbody tr');
+      rows.forEach((r, ri) => {
+        if (!trs[ri]) return;
+        const tds = trs[ri].querySelectorAll('td');
+        r.forEach((txt, ci) => { if (tds[ci]) tds[ci].textContent = txt; });
+      });
+    }
+
+    function initNpdMatrixEdit() {
+      const tbl = document.getElementById('npdMatrixTbl');
+      if (!tbl) return;
+      tbl.querySelectorAll('tbody td').forEach(td => {
+        td.addEventListener('blur', () => {
+          if (!editMode) return;
+          const rowName = td.parentElement.querySelector('td.prod-col');
+          saveEdits(false, 'แก้ไขตารางสินค้าใหม่', `${rowName ? rowName.textContent.trim() : ''}: "${td.textContent.trim().slice(0, 60)}"`);
+        });
+      });
+    }
+
+    function syncNpdMatrixEditMode() {
+      const tbl = document.getElementById('npdMatrixTbl');
+      if (!tbl) return;
+      tbl.querySelectorAll('tbody td').forEach(td => {
+        td.setAttribute('contenteditable', editMode ? 'true' : 'false');
+      });
+    }
+
+    initNpdMatrixEdit();
+    bindBlueprintListeners();
+    initSidebarResizer();
+    applySidebarCustom();
+    initSidebarEditControls();
+    renderAll();
+
+    // Support deep-linking from Sidebar strategy items (?pillar=product|sales|brand|circular|gov|bench)
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let p = params.get('pillar');
+      if (p === 'bench') p = 'product';
+      if (p === 'gov') p = 'circular';
+      const valid = ['product', 'sales', 'brand', 'circular'];
+      if (p && valid.includes(p)) {
+        document.body.classList.add('strat-focus-mode');
+        activePillar = p;
+        switchView('strat', document.querySelectorAll('#viewTabs .tab-btn')[1]);
+        renderAll();
+        const stratObj = DATA.strategies.find(x => x.id === p);
+        if (stratObj) {
+          const hk = document.getElementById('heroKicker');
+          const ht = document.getElementById('heroTitle');
+          const hs = document.getElementById('heroSub');
+          if (hk) hk.textContent = `🧭 บรรจุภัณฑ์ย่อยสลายรักโลก • CPPC × SLP4 — โหมดโฟกัสกลยุทธ์ที่ ${stratObj.num}`;
+          if (ht) ht.textContent = `${stratObj.icon} ${stratObj.title}`;
+          if (hs) hs.textContent = (PILLAR_ST[p] && PILLAR_ST[p].strategy) ? PILLAR_ST[p].strategy : 'รายละเอียดกลยุทธ์ ยุทธวิธี และสถานะการดำเนินงาน';
+        }
+        document.querySelectorAll('#gsNavList .gs-item').forEach(a => a.classList.remove('active'));
+        const targetItem = document.querySelector(`#gsNavList .gs-item[data-gs-key="strat_${p}"]`);
+        if (targetItem) targetItem.classList.add('active');
+        document.querySelectorAll('#gsNavList details.gs-acc').forEach(d => {
+          d.open = (d.getAttribute('data-strat') === p);
+        });
+        window.scrollTo(0, 0);
+      }
+      if (params.get('edit') === '1' && !editMode) {
+        toggleEditMode();
+      }
+    })();
+  </script>
+</body>
+
+</html>

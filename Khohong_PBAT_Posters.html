@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ชุดโปสเตอร์ PBAT คอหงส์ (8 แผ่น A3 พร้อมพิมพ์) | CPPC × ทม.คอหงส์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --panel: #ffffff;
+      --surface: #f8faf9;
+      --border: #dfe7e2;
+      --ink: #18271f;
+      --muted: #5a6f63;
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 58%, #16a34a 100%);
+      color: #ffffff;
+      padding: 24px 28px 28px;
+      border-bottom: 1px solid #14532d;
+    }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #fef08a;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h1 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; line-height: 1.25; }
+    .hero-sub { font-size: 13.5px; color: #dcfce7; margin-top: 6px; max-width: 740px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-btn {
+      font-family: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 7px 13px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.14); color: #ffffff; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.25); }
+
+    /* Main */
+    main { padding: 20px 28px 54px; }
+    .toolbar {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      box-shadow: 0 1px 4px rgba(15,35,22,0.04);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.14s;
+    }
+    .chip:hover { border-color: #86efac; color: var(--green-dark); background: #f0fdf4; }
+    .chip.active { background: var(--green); color: #ffffff; border-color: var(--green); }
+
+    /* Poster Grid (2-col default, toggleable to 1-col large) */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .poster-grid.single-col {
+      grid-template-columns: 1fr;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .p-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 2px 10px rgba(15,35,22,0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .p-card:hover {
+      border-color: #86efac;
+      box-shadow: 0 8px 24px rgba(21,128,61,0.10);
+      transform: translateY(-2px);
+    }
+    .p-img-wrap {
+      position: relative;
+      background: #eef4f0;
+      border-bottom: 1px solid var(--border);
+      padding: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+    }
+    .p-img-wrap img {
+      width: 100%; height: auto; max-height: 520px; object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(15, 35, 22, 0.14);
+      display: block;
+    }
+    .poster-grid.single-col .p-img-wrap img { max-height: 760px; }
+    .p-num-badge {
+      position: absolute; top: 18px; left: 18px;
+      background: rgba(20, 83, 45, 0.92); color: #ffffff;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .p-ready-badge {
+      position: absolute; top: 18px; right: 18px;
+      background: #dcfce7; color: #14532d; border: 1px solid #86efac;
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    }
+    .p-body {
+      padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 9px; flex: 1;
+    }
+    .p-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green-dark);
+    }
+    .tag.sky { background: var(--sky-soft); color: #0369a1; }
+    .p-title { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .p-desc { font-size: 12.6px; color: #364e41; line-height: 1.55; }
+    .p-info-box {
+      background: var(--surface); border: 1px solid #e6eee9; border-radius: 9px;
+      padding: 8px 11px; font-size: 11.6px; color: var(--muted);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .p-info-box strong { color: var(--ink); }
+    .p-actions {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid #edf2ef;
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #ffffff; color: var(--green-dark); text-decoration: none;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn:hover { background: #f0fdf4; border-color: #86efac; }
+    .btn.primary { background: var(--green); color: #ffffff; border-color: var(--green); }
+    .btn.primary:hover { background: #166534; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 10050;
+      background: rgba(12, 24, 18, 0.90);
+      display: none; align-items: center; justify-content: center; flex-direction: column;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      position: relative; max-width: 92vw; max-height: 86vh;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .lb-inner img {
+      max-width: 90vw; max-height: 78vh; object-fit: contain;
+      border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+      background: #ffffff;
+    }
+    .lb-cap {
+      color: #ffffff; font-size: 14px; font-weight: 600; text-align: center;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .lb-btn {
+      font-family: inherit; background: rgba(255,255,255,0.16); color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.35); border-radius: 9px;
+      padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      text-decoration: none;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.28); }
+    .lb-close {
+      position: fixed; top: 18px; right: 22px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.35);
+      font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.32); }
+
+    @media (max-width: 900px) {
+      .poster-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .hero, .toolbar, .p-actions, .lightbox { display: none !important; }
+      body { background: #ffffff !important; padding-left: 0 !important; }
+      .poster-grid { display: block !important; }
+      .p-card { break-after: page; border: 0 !important; box-shadow: none !important; margin-bottom: 0 !important; }
+      .p-img-wrap { background: #ffffff !important; border: 0 !important; padding: 0 !important; }
+      .p-img-wrap img { max-height: 92vh !important; box-shadow: none !important; }
+      .p-body { display: none !important; }
+    }
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    /* === Unified Global Left Sidebar (Pinned Open Default + Collapsible) === */
+    :root { --gs-w: 236px; }
+    body.gs-collapsed { --gs-w: 64px; }
+    body { padding-left: var(--gs-w) !important; transition: padding-left 0.2s ease; }
+    nav.global-sidebar, .global-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--gs-w);
+      background: #ffffff;
+      border-right: 1px solid #dfe7e2;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      padding: 10px 8px;
+      gap: 4px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.2s ease;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+    }
+    .gs-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 9px 14px;
+      border-bottom: 1px solid #e6eee9;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .gs-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #14532d, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .gs-brand-text { transition: opacity 0.15s ease; }
+    body.gs-collapsed .gs-brand-text { opacity: 0; pointer-events: none; }
+    .gs-brand-title { font-size: 13.5px; font-weight: 700; color: #14532d; line-height: 1.2; }
+    .gs-brand-sub { font-size: 10.5px; color: #5a6f63; }
+
+    .gs-brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 4px 12px; border-bottom: 1px solid #e6eee9; margin-bottom: 4px;
+    }
+    .gs-brand-row .gs-brand {
+      flex: 1; min-width: 0; padding: 2px 2px; border-bottom: 0; margin-bottom: 0; gap: 8px;
+      white-space: normal; overflow: hidden;
+    }
+    .gs-brand-row .gs-brand-text { min-width: 0; flex: 1; overflow: hidden; }
+    .gs-brand-row .gs-brand-title { font-size: 11.6px; line-height: 1.25; white-space: normal; word-break: keep-all; }
+    .gs-brand-row .gs-brand-sub { font-size: 10px; margin-top: 1px; }
+    .gs-edit-ico {
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid #dfe7e2;
+      background: #f8faf9; color: #465d50; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0; text-decoration: none; transition: all 0.14s ease;
+    }
+    .gs-edit-ico:hover { background: #fef3c7; border-color: #f59e0b; transform: scale(1.05); }
+    body.gs-collapsed .gs-edit-ico { display: none; }
+
+    .gs-resizer {
+      position: fixed; top: 0; bottom: 0; left: calc(var(--gs-w) - 3px); width: 6px;
+      z-index: 10000; cursor: col-resize; background: transparent; transition: background 0.15s ease;
+    }
+    .gs-resizer:hover, .gs-resizer.resizing { background: rgba(21, 128, 61, 0.35); }
+    body.gs-collapsed .gs-resizer { display: none; }
+    body.gs-resizing { user-select: none; cursor: col-resize; }
+    body.gs-resizing, body.gs-resizing .global-sidebar { transition: none !important; }
+
+    .gs-nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .gs-group-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      padding: 8px 10px 3px;
+      margin-top: 4px;
+      border-top: 1px solid #edf2ef;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+    .gs-group-lbl:first-child { margin-top: 0; border-top: 0; padding-top: 2px; }
+    body.gs-collapsed .gs-group-lbl { opacity: 0; height: 6px; padding: 0; overflow: hidden; margin-top: 6px; }
+
+    /* Strategy Accordion Groups in Sidebar */
+    .gs-acc { margin-top: 2px; border-top: 1px solid #edf2ef; padding-top: 2px; }
+    .gs-acc-sum {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #14532d;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .gs-acc-sum::-webkit-details-marker { display: none; }
+    .gs-acc-sum:hover { background: #f0fdf4; }
+    .gs-acc-ico { width: 22px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .gs-acc-title { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+    .gs-acc-chev { font-size: 10px; color: #5a6f63; transition: transform 0.15s ease; flex-shrink: 0; }
+    .gs-acc[open] > .gs-acc-sum .gs-acc-chev { transform: rotate(90deg); }
+    .gs-acc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 2px 0 4px 10px;
+      padding-left: 6px;
+      border-left: 2px solid #dcfce7;
+    }
+    .gs-acc-body .gs-item { padding: 6px 8px; gap: 8px; }
+    .gs-acc-body .gs-icon { width: 22px; font-size: 15px; }
+    .gs-acc-body .gs-name { font-size: 12px; }
+    .gs-acc-body .gs-desc { font-size: 9.8px; }
+    body.gs-collapsed .gs-acc-title, body.gs-collapsed .gs-acc-chev { display: none; }
+    body.gs-collapsed .gs-acc-body { margin-left: 0; padding-left: 0; border-left: 0; }
+    .gs-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #465d50 !important;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+    .gs-item.dragging { opacity: 0.4; border: 1.5px dashed #15803d; }
+    .gs-item.drag-over { border-top: 2.5px solid #15803d; background: #f0fdf4; }
+    .gs-drag {
+      font-size: 12px;
+      color: #9ab2a4;
+      cursor: grab;
+      padding: 0 2px;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.14s;
+    }
+    .gs-item:hover .gs-drag { opacity: 1; }
+    .gs-item.active .gs-drag { color: #bbf7d0; }
+    body.gs-collapsed .gs-drag { display: none; }
+    .gs-item:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #bbf7d0;
+    }
+    .gs-item.active {
+      background: #15803d;
+      color: #ffffff !important;
+      border-color: #15803d;
+    }
+    .gs-icon { width: 28px; text-align: center; font-size: 18px; flex-shrink: 0; }
+    .gs-label { transition: opacity 0.15s ease; min-width: 0; }
+    body.gs-collapsed .gs-label { opacity: 0; pointer-events: none; }
+    .gs-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .gs-desc { font-size: 10.5px; color: #647b6e; }
+    .gs-item.active .gs-desc { color: #dcfce7; }
+
+    .gs-spacer { flex: 1; }
+    .gs-footer { border-top: 1px solid #e6eee9; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .gs-date-pill {
+      display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 9px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11px; white-space: nowrap;
+    }
+    .gs-pin-btn {
+      font-family: inherit; display: flex; align-items: center; gap: 11px; padding: 8px 10px;
+      border-radius: 9px; background: #f8faf9; border: 1px solid #dfe7e2; color: #3d5246;
+      font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .gs-pin-btn:hover { background: #eef3f0; color: #18271f; }
+    @media print { .global-sidebar { display: none !important; } body { padding-left: 0 !important; } }
+
+
+  </style>
+</head>
+<body>
+  <!-- Unified Global Navigation Sidebar -->
+  <nav class="global-sidebar" id="globalSidebar">
+    <div class="gs-brand-row">
+      <a class="gs-brand" href="Khohong_PBAT_Project_Overview.html">
+        <div class="gs-logo">🌿</div>
+        <div class="gs-brand-text">
+          <div class="gs-brand-title">บรรจุภัณฑ์ย่อยสลายรักโลก</div>
+          <div class="gs-brand-sub">CPPC × SLP4</div>
+        </div>
+      </a>
+      <a class="gs-edit-ico" href="Khohong_PBAT_Project_Overview.html?edit=1" title="เปิดโหมดแก้ไข">✏️</a>
+    </div>
+    <div class="gs-nav-list" id="gsNavList">
+      <div class="gs-group-lbl">ภาพรวมโครงการ</div>
+      <a class="gs-item" href="Khohong_PBAT_Project_Overview.html" data-gs-key="overview" title="ภาพรวมโครงการ CPPC">
+        <span class="gs-icon">🏢</span>
+        <div class="gs-label">
+          <div class="gs-name">ภาพรวมโครงการ CPPC</div>
+          <div class="gs-desc">แผน 4 ด้าน • RACI • ทีมงาน</div>
+        </div>
+      </a>
+      <div class="gs-group-lbl">4 กลยุทธ์หลัก</div>
+      <details class="gs-acc" data-strat="product">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark"><span class="gs-acc-ico">🧪</span><span class="gs-acc-title">กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=product" data-gs-key="strat_product" title="แผนพัฒนาสินค้า & ลดต้นทุน">
+            <span class="gs-icon">🧪</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนพัฒนาสินค้า & ลดต้นทุน</div>
+              <div class="gs-desc">PHA • NPD • ปรับสูตร • Benchmark</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Bag_Usage_Infographic.html" data-gs-key="bag_usage" title="ปริมาณและราคาถุง">
+            <span class="gs-icon">🛍️</span>
+            <div class="gs-label">
+              <div class="gs-name">ปริมาณและราคาถุง</div>
+              <div class="gs-desc">ขยะคอหงส์ & เทียบราคา CP</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="sales">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 2: ช่องทางการขาย"><span class="gs-acc-ico">🛒</span><span class="gs-acc-title">กลยุทธ์ 2: ช่องทางการขาย</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=sales" data-gs-key="strat_sales" title="แผนช่องทางการขาย">
+            <span class="gs-icon">🛒</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนช่องทางการขาย</div>
+              <div class="gs-desc">CP Axtra • True Coffee • CPF</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="brand" open>
+        <summary class="gs-acc-sum" title="กลยุทธ์ 3: แบรนด์ & POC ⭐"><span class="gs-acc-ico">🌿</span><span class="gs-acc-title">กลยุทธ์ 3: แบรนด์ & POC ⭐</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=brand" data-gs-key="strat_brand" title="แผนแบรนด์ & POC นำร่อง">
+            <span class="gs-icon">🌿</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนแบรนด์ & POC นำร่อง</div>
+              <div class="gs-desc">Green packs • Web • POC</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Songkhla_Infographic.html" data-gs-key="infographic" title="แผนที่ขยะ 77 จังหวัด">
+            <span class="gs-icon">🗺️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนที่ขยะ 77 จังหวัด</div>
+              <div class="gs-desc">คัดเลือกพื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_POC_Expansion.html" data-gs-key="poc_other" title="POC พื้นที่อื่นๆ">
+            <span class="gs-icon">🎯</span>
+            <div class="gs-label">
+              <div class="gs-name">POC พื้นที่อื่นๆ</div>
+              <div class="gs-desc">9 พื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Immersive_Timeline.html" data-gs-key="timeline" title="คอหงส์: ไทม์ไลน์เปิดตัวงาน">
+            <span class="gs-icon">📅</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: ไทม์ไลน์เปิดตัวงาน</div>
+              <div class="gs-desc">ลำดับงาน M0 → M7</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Launch_Dashboard.html" data-gs-key="dashboard" title="คอหงส์: แผนงาน & เช็กลิสต์">
+            <span class="gs-icon">📋</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนงาน & เช็กลิสต์</div>
+              <div class="gs-desc">แผนผังงาน 32 รายการ</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Map.html" data-gs-key="map" title="คอหงส์: แผนที่ & ทริป">
+            <span class="gs-icon">📍</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนที่ & ทริป</div>
+              <div class="gs-desc">14 จุดหลัก • 23–25 ธ.ค.</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Trip_Itinerary_24_27Dec.html" data-gs-key="trip_itinerary"
+            title="ตาราง: แผนการเดินทาง 24–27 ธ.ค.">
+            <span class="gs-icon">🚐</span>
+            <div class="gs-label">
+              <div class="gs-name">ตาราง: แผนการเดินทาง 24–27 ธ.ค.</div>
+              <div class="gs-desc">คิวราชการ/เอกชน • รถตู้</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Mayor_Projects.html" data-gs-key="mayor_projects"
+            title="คอหงส์: โครงการต่อเนื่องนายกฯ">
+            <span class="gs-icon">🏛️</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: โครงการต่อเนื่องนายกฯ</div>
+              <div class="gs-desc">6 โครงการจริง ทม.คอหงส์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Influencers_Experts.html" data-gs-key="influencers" title="อินฟลูเอนเซอร์ & วิทยากร">
+            <span class="gs-icon">🌟</span>
+            <div class="gs-label">
+              <div class="gs-name">อินฟลูเอนเซอร์ & วิทยากร</div>
+              <div class="gs-desc">16 ราย • สื่อสารแบรนด์</div>
+            </div>
+          </a>
+          <a class="gs-item active" href="Khohong_PBAT_Posters.html" data-gs-key="posters" title="ชุดโปสเตอร์ PBAT">
+            <span class="gs-icon">🖼️</span>
+            <div class="gs-label">
+              <div class="gs-name">ชุดโปสเตอร์ PBAT</div>
+              <div class="gs-desc">8 แผ่น พร้อมพิมพ์ A3</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="circular">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"><span class="gs-acc-ico">♻️</span><span class="gs-acc-title">กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=circular" data-gs-key="strat_circular" title="แผนเศรษฐกิจหมุนเวียน">
+            <span class="gs-icon">♻️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนเศรษฐกิจหมุนเวียน</div>
+              <div class="gs-desc">PPP Plastic • แยกคืน • BOI/Carbon</div>
+            </div>
+          </a>
+        </div>
+      </details>
+<div class="gs-group-lbl">ข้อมูลอ้างอิง</div>
+      <a class="gs-item" href="Khohong_PBAT_Data_Methodology.html" data-gs-key="methodology" title="ที่มาและวิธีเก็บข้อมูล">
+        <span class="gs-icon">📚</span>
+        <div class="gs-label">
+          <div class="gs-name">ที่มาและวิธีเก็บข้อมูล</div>
+          <div class="gs-desc">ชั่งรถ • Open Data • สูตร</div>
+        </div>
+      </a>
+    </div>
+    <div class="gs-spacer"></div>
+    <div class="gs-footer">
+      <div class="gs-date-pill" title="วันเปิดตัว อาทิตย์ 24 ม.ค. 70">
+        <span class="gs-icon" style="font-size:15px;">🎉</span>
+        <div class="gs-label">
+          <div style="font-weight:600;">เปิดตัว 24 ม.ค. 70</div>
+          <div style="font-size:9.5px;opacity:0.85;">พบนายกฯ 23–25 ธ.ค. 69</div>
+        </div>
+      </div>
+      <button class="gs-pin-btn" onclick="toggleGlobalSidebar()" title="หุบ / กางแถบเมนูด้านซ้าย">
+        <span class="gs-icon" id="gsToggleIcon" style="font-size:14px;">◀</span>
+        <span class="gs-label" id="gsToggleText">หุบแถบเมนู</span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      function syncBtn() {
+        const c = document.body.classList.contains('gs-collapsed');
+        const ic = document.getElementById('gsToggleIcon');
+        const tx = document.getElementById('gsToggleText');
+        if (ic) ic.textContent = c ? '▶' : '◀';
+        if (tx) tx.textContent = c ? 'กางแถบเมนู' : 'หุบแถบเมนู';
+      }
+      if (localStorage.getItem('cppc_gs_collapsed') === '1') {
+        document.body.classList.add('gs-collapsed');
+      }
+      syncBtn();
+      window.toggleGlobalSidebar = function() {
+        document.body.classList.toggle('gs-collapsed');
+        localStorage.setItem('cppc_gs_collapsed', document.body.classList.contains('gs-collapsed') ? '1' : '0');
+        syncBtn();
+        setTimeout(() => {
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        }, 220);
+      };
+
+      // Grouped sidebar uses clean fixed 3-section structure (clear legacy flat order key if present)
+      try { localStorage.removeItem('cppc_gs_order_v1'); } catch (e) {}
+
+
+      // Sidebar Right-Edge Resizer (shared width across all pages)
+      (function() {
+        const W_KEY = 'cppc_gs_width_v1';
+        try {
+          const savedW = parseInt(localStorage.getItem(W_KEY), 10);
+          if (savedW >= 200 && savedW <= 440) document.documentElement.style.setProperty('--gs-w', savedW + 'px');
+        } catch (e) {}
+        if (document.getElementById('gsResizer')) return;
+        const r = document.createElement('div');
+        r.id = 'gsResizer';
+        r.className = 'gs-resizer';
+        r.title = 'ลากเพื่อขยาย/ย่อความกว้าง Sidebar (ดับเบิลคลิกเพื่อคืนค่าเริ่มต้น)';
+        document.body.appendChild(r);
+        let drag = false;
+        r.addEventListener('mousedown', e => {
+          if (document.body.classList.contains('gs-collapsed')) return;
+          drag = true; r.classList.add('resizing'); document.body.classList.add('gs-resizing'); e.preventDefault();
+        });
+        window.addEventListener('mousemove', e => {
+          if (!drag) return;
+          const w = Math.max(200, Math.min(440, e.clientX));
+          document.documentElement.style.setProperty('--gs-w', w + 'px');
+        });
+        window.addEventListener('mouseup', () => {
+          if (!drag) return;
+          drag = false; r.classList.remove('resizing'); document.body.classList.remove('gs-resizing');
+          const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gs-w'), 10);
+          if (cur >= 200 && cur <= 440) { try { localStorage.setItem(W_KEY, String(cur)); } catch (e) {} }
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        });
+        r.addEventListener('dblclick', () => {
+          document.documentElement.style.setProperty('--gs-w', '236px');
+          try { localStorage.removeItem(W_KEY); } catch (e) {}
+          window.dispatchEvent(new Event('resize'));
+        });
+      })();
+
+      // Apply saved Sidebar custom titles & ordering from Edit Mode
+      try {
+        const raw = localStorage.getItem('cppc_gs_custom_v1');
+        if (raw) {
+          const st = JSON.parse(raw);
+          const bt = document.querySelector('.gs-brand-title');
+          const bs = document.querySelector('.gs-brand-sub');
+          if (bt && st.brandTitle) bt.textContent = st.brandTitle;
+          if (bs && st.brandSub) bs.textContent = st.brandSub;
+          const nav = document.getElementById('gsNavList');
+          if (nav) {
+            if (st.stratOrder && st.stratOrder.length) {
+              const accMap = {};
+              const accs = Array.from(nav.querySelectorAll(':scope > details.gs-acc'));
+              accs.forEach(d => { accMap[d.getAttribute('data-strat')] = d; });
+              const refAnchor = accs.length ? accs[accs.length - 1].nextSibling : null;
+              st.stratOrder.forEach(sid => { if (accMap[sid]) nav.insertBefore(accMap[sid], refAnchor); });
+            }
+            if (st.stratTitles) {
+              Object.entries(st.stratTitles).forEach(([sid, title]) => {
+                const tEl = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > summary .gs-acc-title');
+                if (tEl && title) tEl.textContent = title;
+              });
+            }
+            if (st.itemOrders) {
+              const allItemsMap = {};
+              nav.querySelectorAll('a.gs-item[data-gs-key]').forEach(a => { allItemsMap[a.getAttribute('data-gs-key')] = a; });
+              Object.entries(st.itemOrders).forEach(([sid, keys]) => {
+                const body = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > .gs-acc-body');
+                if (!body) return;
+                keys.forEach(k => { if (allItemsMap[k]) body.appendChild(allItemsMap[k]); });
+              });
+            }
+            if (st.itemLabels) {
+              Object.entries(st.itemLabels).forEach(([k, lbl]) => {
+                const a = nav.querySelector('a.gs-item[data-gs-key="' + k + '"]');
+                if (!a) return;
+                const nm = a.querySelector('.gs-name');
+                const ds = a.querySelector('.gs-desc');
+                if (nm && lbl.name) { nm.textContent = lbl.name; a.title = lbl.name; }
+                if (ds && lbl.desc !== undefined) ds.textContent = lbl.desc;
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">🖼️ CPPC × เทศบาลเมืองคอหงส์ • ชุดสื่อสิ่งพิมพ์ v3 (Evidence-Based · MTEC/สวทช. &amp; ม.มหิดล)</div>
+          <h1>ชุดโปสเตอร์รณรงค์ถุง PBAT v3 (ครบ 8 แผ่น A3 พร้อมพิมพ์)</h1>
+          <p class="hero-sub">ไฟล์ PNG ความละเอียดสูง (12–21 MB/แผ่น) จากโฟลเดอร์ <code>imagegen-v3</code> อัปเดตครบตามงานวิจัย MTEC/สวทช. &amp; ม.มหิดล (รวมแผ่น 02 Rev1 + แผ่นใหม่ 07 คู่มือจัดเก็บ FIFO &amp; 08 วิทยาศาสตร์ PE vs PBAT)</p>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-btn" onclick="window.print()">🖨️ พิมพ์ทุกแผ่น (1 แผ่น/หน้า)</button>
+          <a class="hero-btn" href="03_Poster_ArtBrief_v3_EvidenceBased.md" target="_blank">🔬 Art Brief v3 (MTEC/มหิดล) ↗</a>
+          <a class="hero-btn" href="assets/posters/imagegen-v3/ImageGen_Prompts.md" target="_blank">✨ ImageGen Prompts v3 ↗</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="catChips">
+        <button class="chip active" onclick="setCat('all', this)">ทั้งหมด (8 แผ่น)</button>
+        <button class="chip" onclick="setCat('booth', this)">🎪 บูธ &amp; วิชาการ (4)</button>
+        <button class="chip" onclick="setCat('market', this)">🛒 แม่ค้า &amp; ร้านค้า (3)</button>
+        <button class="chip" onclick="setCat('bin', this)">🗑️ จุดทิ้งถังเขียว (1)</button>
+      </div>
+      <div class="chips">
+        <button class="chip active" id="viewGridBtn" onclick="setView('grid')">🔲 2 คอลัมน์</button>
+        <button class="chip" id="viewSingleBtn" onclick="setView('single')">📄 ขยายใหญ่ทีละแผ่น</button>
+      </div>
+    </div>
+
+    <div class="poster-grid" id="posterGrid"></div>
+  </main>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLb()">
+    <button class="lb-close" onclick="closeLb()" title="ปิด (Esc)">✕</button>
+    <div class="lb-inner">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-cap">
+        <button class="lb-btn" onclick="stepLb(-1)">← แผ่นก่อนหน้า</button>
+        <span id="lbTitle"></span>
+        <a class="lb-btn" id="lbOpenRaw" href="#" target="_blank">📥 เปิดไฟล์ PNG ต้นฉบับ ↗</a>
+        <button class="lb-btn" onclick="stepLb(1)">แผ่นถัดไป →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POSTERS = [{"id": "p1", "num": "01", "file": "assets/posters/imagegen-v3/poster_01_pbat_info.png", "title": "รู้จักถุง PBAT — ถุงย่อยสลายได้เมื่อเข้าสู่ระบบปุ๋ยหมัก", "cat": "booth", "catLabel": "🎪 บูธ & วิชาการ", "placement": "ตั้งหน้าบูธหลัก / โต๊ะลงทะเบียน (A3 เคลือบแข็ง)", "audience": "ชาวบ้าน ผู้เดินตลาด และผู้บริหารเทศบาล", "desc": "อัปเดตตามหลักฐาน MTEC/สวทช.: ย่อยสลายทางชีวภาพในระบบปุ๋ยหมักอุตสาหกรรม (50–60°C ย่อย 87.8% ใน 9–15 วัน) ไม่ตกค้างถาวรเหมือน PE และปุ๋ยหมักผ่านการทดสอบการงอกของข้าว-ถั่วเขียว"}, {"id": "p2", "num": "02", "file": "assets/posters/imagegen-v3/poster_02_how_to_use_rev1.png", "title": "วิธีใช้ & ทิ้งให้ถูกวิธี 3 ขั้นตอน (ฉบับ Rev1 แก้ไขคำเตือนแล้ว)", "cat": "market", "catLabel": "🛒 แม่ค้า & ร้านค้า", "placement": "แขวน/วางหน้าร้านค้าตลาดหลาดสายเตราะ (A3/A4 เคลือบแข็ง)", "audience": "แม่ค้าและลูกค้าที่มาซื้อของกินในตลาด", "desc": "ใช้ใส่ของ/เศษอาหาร → มัดปากถุงไม่ต้องแกะ → ทิ้งลงถังเขียว พร้อมคำเตือนห้ามทิ้งลงถังเหลืองรีไซเคิล PE และหลีกเลี่ยงการทิ้งลงแหล่งน้ำ/ทะเล (สอดคล้องโครงการถังขยะเปียกลดโลกร้อน ทม.คอหงส์)"}, {"id": "p3", "num": "03", "file": "assets/posters/imagegen-v3/poster_03_bin_sign.png", "title": "ป้ายจุดทิ้งถังเขียว — ทิ้งถุง PBAT พร้อมเศษอาหารได้ที่นี่", "cat": "bin", "catLabel": "🗑️ จุดทิ้งถังเขียว", "placement": "ติดหน้าถังขยะสีเขียวและจุดคัดแยกภายในตลาด (A3 กันน้ำ)", "audience": "ผู้เดินตลาดและเจ้าหน้าที่เก็บขยะเทศบาล", "desc": "ป้ายสัญลักษณ์ชัดเจนสำหรับส่งต่อเข้าบ่อปุ๋ยหมักเติมอากาศ ทม.คอหงส์ พร้อมย้ำแยกออกจากถุงพลาสติก PE เพื่อไม่ให้ปนเปื้อนสายรีไซเคิล"}, {"id": "p4", "num": "04", "file": "assets/posters/imagegen-v3/poster_04_qa_vendors.png", "title": "Q&A ตอบ 5 ข้อสงสัยยอดฮิตของแม่ค้าตลาดสด", "cat": "market", "catLabel": "🛒 แม่ค้า & ร้านค้า", "placement": "จุดสาธิตความเหนียว / แจกคู่ถุงตัวอย่างให้แม่ค้า (A3 เคลือบ)", "audience": "แม่ค้าอาหารสด แกงถุง และของทอด", "desc": "เคลียร์ทุกคำถามจริงหน้างาน: รับน้ำหนักได้กี่กิโล? ใส่น้ำแกงร้อนได้ไหม? เก็บในร้านค้าไทยได้นาน 6–12 เดือน (ห้องแห้งเย็น 12–18 เดือน)? แพงกว่าเดิมแค่ไหน? ซื้อซ้ำได้ที่ไหน?"}, {"id": "p5", "num": "05", "file": "assets/posters/imagegen-v3/poster_05_compare_bags.png", "title": "ตารางเทียบชัด 3 ถุง: พลาสติก PE vs ถุง OXO vs ถุง PBAT", "cat": "booth", "catLabel": "🎪 บูธ & วิชาการ", "placement": "โซนนิทรรศการวิชาการ (ใช้ประกอบการบรรยาย รศ.ดร.แก้วตา)", "audience": "นักวิชาการ เทศบาล ผู้ประกอบการ B2B และประชาชนทั่วไป", "desc": "เทียบพันธะเคมีและอายุสลายจริงจากงานวิจัย: PE พันธะ C–C (100–500+ ปี) • OXO แตกเป็นไมโครพลาสติกถาวร • PBAT พันธะเอสเทอร์ ครึ่งชีวิตในดิน 1.5–2.5 ปี / ปุ๋ยหมัก 87.8% ใน 9–15 วัน"}, {"id": "p6", "num": "06", "file": "assets/posters/imagegen-v3/poster_06_khohong_impact.png", "title": "คอหงส์ต้นแบบลดขยะ 51.6 ตัน/วัน — เปลี่ยนวัสดุ + เปลี่ยนทั้งระบบ", "cat": "booth", "catLabel": "🎪 บูธ & วิชาการ", "placement": "จุดถ่ายภาพ Check-in / บูธพิธีเปิดร่วมกับนายกเทศมนตรี (A3/Standee)", "audience": "นายกเทศมนตรี หน่วยงานรัฐ ชุมชนคอหงส์ และสื่อท้องถิ่น", "desc": "เชื่อมตัวเลขขยะจริง 51.6 ตัน/วัน ของ ทม.คอหงส์ เข้ากับระบบ ต้นทาง (ฉลากชัด) → การเก็บ (ถังเขียว) → ปลายทาง (บ่อปุ๋ยหมักเติมอากาศ) และโครงการถังขยะเปียกลดโลกร้อน"}, {"id": "p7", "num": "07", "file": "assets/posters/imagegen-v3/poster_07_storage_fifo.png", "title": "🆕 คู่มือเก็บรักษาถุง PBAT สำหรับแม่ค้า & ยี่ปั๊ว (ระบบ FIFO)", "cat": "market", "catLabel": "🛒 แม่ค้า & ร้านค้า", "placement": "แจกแม่ค้าตลาดสด & ยี่ปั๊วบรรจุภัณฑ์ (ศรีตรังฯ / สหชัยฯ)", "audience": "แม่ค้าตลาดสด, ร้านอาหาร, ยี่ปั๊วบรรจุภัณฑ์", "desc": "สรุป 3 ศัตรูตัวจริง (ความชื้น / ความร้อน >30°C / แสงแดด UV), ตารางอายุเก็บ (ร้านค้าไทยร้อนชื้น 6–12 เดือน vs ห้องแห้งเย็น 12–18 เดือน) และ 5 กฎเหล็กจัดเก็บแบบ FIFO (อ้างอิง MTEC)"}, {"id": "p8", "num": "08", "file": "assets/posters/imagegen-v3/poster_08_science_evidence.png", "title": "🆕 ข้อเท็จจริงทางวิทยาศาสตร์: PE vs PBAT (MTEC/สวทช. & ม.มหิดล)", "cat": "booth", "catLabel": "🎪 บูธ & วิชาการ", "placement": "โซนนิทรรศการวิชาการ (รศ.ดร.แก้วตา) & ใช้ Pitch ผู้บริหาร/รพ.มอ./โรงแรม", "audience": "ผู้บริหารเทศบาล, นักวิชาการ, ลูกค้า B2B และสายสิ่งแวดล้อม", "desc": "สรุปโปร่งใสไม่เคลมเกินจริงจาก Literature Review 4 ฉบับ (MTEC 3 ฉบับ + ม.มหิดล LCA 28 กรณีศึกษา) เทียบพันธะเคมี จุดจบ 4 เส้นทาง และผลการทดสอบการงอกของข้าว-ถั่วเขียว"}];
+    let activeCat = 'all';
+    let lbIndex = 0;
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('#catChips .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      render();
+    }
+
+    function setView(mode) {
+      const grid = document.getElementById('posterGrid');
+      const bG = document.getElementById('viewGridBtn');
+      const bS = document.getElementById('viewSingleBtn');
+      if (mode === 'single') {
+        grid.classList.add('single-col');
+        bS.classList.add('active'); bG.classList.remove('active');
+      } else {
+        grid.classList.remove('single-col');
+        bG.classList.add('active'); bS.classList.remove('active');
+      }
+    }
+
+    function openLb(idx) {
+      lbIndex = idx;
+      const p = POSTERS[lbIndex];
+      document.getElementById('lbImg').src = p.file;
+      document.getElementById('lbTitle').textContent = `แผ่นที่ ${p.num}: ${p.title}`;
+      document.getElementById('lbOpenRaw').href = p.file;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLb() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    function stepLb(dir) {
+      lbIndex = (lbIndex + dir + POSTERS.length) % POSTERS.length;
+      openLb(lbIndex);
+    }
+    document.addEventListener('keydown', e => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') stepLb(1);
+      if (e.key === 'ArrowLeft') stepLb(-1);
+    });
+
+    function render() {
+      const items = POSTERS.map((p, i) => ({...p, idx: i}))
+        .filter(p => activeCat === 'all' || p.cat === activeCat);
+      document.getElementById('posterGrid').innerHTML = items.map(p => `
+        <article class="p-card">
+          <div class="p-img-wrap" onclick="openLb(${p.idx})" title="คลิกเพื่อขยายเต็มจอ">
+            <span class="p-num-badge">แผ่นที่ ${p.num}</span>
+            <span class="p-ready-badge">✅ PNG พร้อมพิมพ์</span>
+            <img src="${p.file}" alt="${p.title}" loading="lazy" />
+          </div>
+          <div class="p-body">
+            <div class="p-meta">
+              <span class="tag">${p.catLabel}</span>
+              <span class="tag sky">A3 เคลือบแข็ง</span>
+            </div>
+            <div class="p-title">${p.title}</div>
+            <div class="p-desc">${p.desc}</div>
+            <div class="p-info-box">
+              <div><strong>📍 จุดติดตั้ง:</strong> ${p.placement}</div>
+              <div><strong>👥 กลุ่มเป้าหมาย:</strong> ${p.audience}</div>
+            </div>
+            <div class="p-actions">
+              <button class="btn primary" onclick="openLb(${p.idx})">🔍 ขยายเต็มจอ</button>
+              <a class="btn" href="${p.file}" target="_blank">🖼️ เปิดไฟล์ PNG ↗</a>
+              <a class="btn" href="${p.file}" download>⬇️ ดาวน์โหลด</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2597 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infographic ปริมาณการใช้ถุง &amp; ข้อมูลภาครัฐ | โครงการ PBAT คอหงส์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --panel: #ffffff;
+      --surface: #f8faf9;
+      --border: #dfe7e2;
+      --ink: #18271f;
+      --muted: #5a6f63;
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 58%, #16a34a 100%);
+      color: #ffffff;
+      padding: 28px 28px 32px;
+      border-bottom: 1px solid #14532d;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .hero-top {
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #fef08a;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(22px, 3vw, 31px); font-weight: 700; line-height: 1.25; }
+    .hero-sub { font-size: 13.5px; color: #dcfce7; margin-top: 6px; max-width: 720px; }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-btn {
+      font-family: inherit; font-size: 12.5px; font-weight: 600;
+      padding: 7px 14px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.32);
+      background: rgba(255,255,255,0.14); color: #ffffff; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.25); text-decoration: none; }
+
+    /* Hero KPI Strip */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+      margin-top: 20px;
+    }
+    .kpi-card {
+      background: rgba(255,255,255,0.97); color: var(--ink);
+      border-radius: 12px; padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(10, 38, 20, 0.14);
+      border-top: 4px solid #22c55e;
+    }
+    .kpi-card.amber { border-top-color: #f59e0b; }
+    .kpi-card.sky { border-top-color: #0ea5e9; }
+    .kpi-card.purple { border-top-color: #8b5cf6; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .kpi-val { font-size: clamp(21px, 2.2vw, 27px); font-weight: 700; color: var(--green-dark); line-height: 1.2; margin: 4px 0 3px; }
+    .kpi-card.amber .kpi-val { color: #b45309; }
+    .kpi-card.sky .kpi-val { color: #0369a1; }
+    .kpi-card.purple .kpi-val { color: #6d28d9; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    /* Main Content */
+    main { padding: 22px 28px 48px; }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 8px;
+      margin: 24px 0 12px;
+    }
+    .sec-head:first-child { margin-top: 0; }
+    .sec-title { font-size: 17px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .sec-note { font-size: 12px; color: var(--muted); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(15, 35, 22, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding-bottom: 10px; border-bottom: 1px solid #edf2ef;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .card-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .tag {
+      font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green-dark); white-space: nowrap;
+    }
+    .tag.amber { background: var(--amber-soft); color: #92400e; }
+    .tag.sky { background: var(--sky-soft); color: #0369a1; }
+
+    /* Visual Bar Charts */
+    .hbar-list { display: flex; flex-direction: column; gap: 10px; }
+    .hbar-item { display: flex; flex-direction: column; gap: 4px; }
+    .hbar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; }
+    .hbar-name { font-weight: 600; color: var(--ink); }
+    .hbar-val { font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+    .hbar-track { height: 10px; background: #e8f0eb; border-radius: 999px; overflow: hidden; }
+    .hbar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #15803d, #22c55e); }
+    .hbar-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .hbar-fill.sky { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .hbar-fill.red { background: linear-gradient(90deg, #dc2626, #f87171); }
+    .hbar-fill.purple { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+    .hbar-desc { font-size: 11px; color: var(--muted); }
+
+    /* Stacked Status Bar */
+    .stack-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; gap: 2px; }
+    .stack-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+    /* Callout Pill Box */
+    .callout {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+      padding: 10px 13px; font-size: 12px; color: #14532d; line-height: 1.5;
+    }
+    .callout.amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+
+    /* Size Chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .size-chip {
+      font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 8px;
+      background: #eef6f0; border: 1px solid #cce3d2; color: #14532d;
+    }
+
+    /* Mini Stat Pair */
+    .mini-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .mini-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .mini-val { font-size: 19px; font-weight: 700; color: var(--green-dark); line-height: 1.2; }
+    .mini-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Market Spot Grid */
+    .spot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .spot-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .spot-card strong { font-size: 13px; color: var(--ink); }
+    .spot-metric { font-size: 16px; font-weight: 700; color: var(--green); }
+    .spot-desc { font-size: 11.2px; color: var(--muted); line-height: 1.45; }
+
+    /* Survey Table */
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .f-btn {
+      font-family: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: #ffffff; color: var(--muted); cursor: pointer; transition: all 0.14s;
+    }
+    .f-btn:hover { border-color: #86efac; color: var(--green-dark); background: #f0fdf4; }
+    .f-btn[aria-pressed="true"] { background: var(--green); color: #ffffff; border-color: var(--green); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12.8px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid #edf2ef; text-align: left; vertical-align: middle; }
+    thead th { background: #f1f7f3; color: var(--ink); font-weight: 700; font-size: 12px; }
+    tbody tr:hover { background: #fafdfb; }
+    tbody tr:last-child td, tbody tr:last-child th { border-bottom: 0; }
+    td.num, th.num { text-align: center; white-space: nowrap; }
+    table.price-tbl { table-layout: fixed; width: 100%; min-width: 820px; }
+    table.price-tbl th, table.price-tbl td { padding: 8px 7px; font-size: 12px; }
+    table.price-tbl td.num, table.price-tbl th.num { white-space: normal; word-break: break-word; }
+    table.price-tbl .row-sub { white-space: normal; line-height: 1.35; margin-top: 2px; }
+    .unit-toggle {
+      display: inline-flex; background: #eef4f0; border: 1px solid #cde0d4;
+      border-radius: 999px; padding: 3px; gap: 3px; flex-shrink: 0;
+    }
+    .ut-btn {
+      font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; border: 0;
+      background: transparent; color: #466052; cursor: pointer; transition: all 0.14s;
+    }
+    .ut-btn.active { background: #15803d; color: #ffffff; box-shadow: 0 2px 6px rgba(21,128,61,0.25); }
+    #priceCard .u-kg { display: none; }
+    #priceCard.unit-kg .u-pc { display: none; }
+    #priceCard.unit-kg .u-kg { display: inline; }
+    .st-wait {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 9px; border-radius: 999px;
+      background: #fef3c7; color: #92400e; border: 1px solid #fde68a; white-space: nowrap;
+    }
+    .st-est {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      padding: 2px 9px; border-radius: 999px;
+      background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; white-space: nowrap;
+    }
+    .est-val { font-weight: 700; color: #0369a1; }
+    .est-formula { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+    .est-summary-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 4px;
+    }
+    .est-sum-box {
+      background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 10px 13px;
+    }
+    .est-sum-val { font-size: 17px; font-weight: 700; color: #0369a1; line-height: 1.25; }
+    .est-sum-lbl { font-size: 11px; color: #3d5a6c; margin-top: 2px; }
+    .row-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    .src-link { font-size: 11.5px; font-weight: 600; color: var(--green); display: inline-flex; align-items: center; gap: 4px; margin-top: auto; }
+    .ref-ico {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #eef6f0; border: 1px solid #c5dfd0; color: #15803d !important;
+      font-size: 9.5px; line-height: 1; text-decoration: none !important;
+      vertical-align: middle; margin-left: 4px; flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .ref-ico:hover { background: #15803d; color: #ffffff !important; border-color: #15803d; transform: scale(1.1); }
+    .ref-ico.map { background: #e0f2fe; border-color: #bae6fd; color: #0369a1 !important; }
+    .ref-ico.map:hover { background: #0284c7; color: #ffffff !important; border-color: #0284c7; }
+
+    footer {
+      border-top: 1px solid var(--border); background: #ffffff;
+      padding: 16px 28px; font-size: 12px; color: var(--muted);
+    }
+
+    /* Khohong Spotlight Zone */
+    .kh-banner {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #fefce8 100%);
+      border: 1.5px solid #86efac;
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(21, 128, 61, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .kh-stats {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+    }
+    .kh-stat {
+      background: #ffffff; border: 1px solid #d5e8dc; border-radius: 11px; padding: 10px 12px;
+    }
+    .kh-stat-v { font-size: 18px; font-weight: 700; color: var(--green-dark); line-height: 1.2; }
+    .kh-stat-l { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .kh-map-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .kh-minimap-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #c9dcd0;
+      background: #e9f0ec;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+    }
+    #khMiniMap {
+      flex: 1;
+      width: 100%;
+      min-height: 360px;
+      z-index: 1;
+    }
+    #khMiniMap .leaflet-tile-pane { filter: saturate(0.72) brightness(1.03); }
+    .kh-map-badge {
+      position: absolute; top: 10px; left: 52px; z-index: 500;
+      background: rgba(255,255,255,0.95); border: 1px solid #cde0d4;
+      border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #14532d;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08); pointer-events: none;
+    }
+    .kh-map-reset {
+      position: absolute; top: 8px; right: 8px; z-index: 500;
+      font-family: inherit; background: #ffffff; border: 1px solid #cde0d4;
+      border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 600; color: #14532d;
+      cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .kh-map-reset:hover { background: #f0fdf4; }
+    .kh-pin {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #15803d; color: #ffffff; font-size: 11px; font-weight: 700;
+      border: 2px solid #ffffff; box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+    }
+    .kh-pin.pilot { background: #d97706; width: 30px; height: 30px; font-size: 12px; }
+    .kh-pin-lbl {
+      background: rgba(255,255,255,0.94) !important;
+      border: 1px solid #b7d7c3 !important;
+      color: #14532d !important;
+      font-family: 'IBM Plex Sans Thai', sans-serif !important;
+      font-size: 10.5px !important;
+      font-weight: 600 !important;
+      padding: 1px 6px !important;
+      border-radius: 6px !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12) !important;
+    }
+    .kh-pin-lbl.pilot { background: #fef3c7 !important; border-color: #f59e0b !important; color: #92400e !important; }
+    .kh-pin-lbl::before { display: none !important; }
+
+    .village-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .v-card {
+      background: #ffffff; border: 1px solid #dfe7e2; border-radius: 10px; padding: 9px 11px; font-size: 11.5px;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .v-card:hover { border-color: #86efac; background: #f8fdf9; transform: translateY(-1px); }
+    .v-card.active { border: 1.5px solid #15803d; background: #ecfdf5; box-shadow: 0 2px 8px rgba(21,128,61,0.12); }
+    .v-card.pilot { border: 1.5px solid #d97706; background: #fffbeb; }
+    .v-card.pilot.active { background: #fef3c7; }
+    .v-card strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 2px; }
+    .v-card span { color: var(--muted); font-size: 11px; line-height: 1.4; display: block; }
+
+    /* Trash-Bag Donut Chart Layout */
+    .waste-donut-layout {
+      display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: center;
+      margin-top: 10px;
+    }
+    .donut-wrap {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .donut-svg { width: 236px; height: 236px; overflow: visible; }
+    .donut-seg {
+      fill: none; stroke-width: 28; transition: stroke-width 0.18s ease, opacity 0.18s ease;
+      cursor: pointer;
+    }
+    .donut-seg:hover { stroke-width: 33; }
+    .donut-legend-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .dl-item {
+      display: flex; align-items: center; gap: 10px;
+      background: #f8faf9; border: 1px solid #e4ede7; border-radius: 10px;
+      padding: 9px 11px; transition: all 0.15s ease;
+    }
+    .dl-item.pbat-hl {
+      background: #f0fdf4; border: 1.5px solid #86efac;
+    }
+    .dl-ico {
+      width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 17px;
+      color: #ffffff;
+    }
+    .dl-info { min-width: 0; flex: 1; }
+    .dl-name { font-size: 12.2px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .dl-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .dl-pct { font-size: 14px; font-weight: 700; white-space: nowrap; }
+
+    /* Deep 4-Bin Waste Classification Matrix */
+    .bin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .bin-tab {
+      font-family: inherit; font-size: 11.8px; font-weight: 600;
+      padding: 5px 11px; border-radius: 999px; border: 1px solid #d5e2da;
+      background: #ffffff; color: var(--muted); cursor: pointer; transition: all 0.14s;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .bin-tab:hover { border-color: #15803d; color: #14532d; }
+    .bin-tab.active { background: #15803d; color: #ffffff; border-color: #15803d; }
+    .bin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .bin-card {
+      background: #ffffff; border: 1px solid #dfe7e2; border-top: 4px solid #16a34a;
+      border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .bin-card.blue { border-top-color: #0284c7; }
+    .bin-card.yellow { border-top-color: #eab308; }
+    .bin-card.red { border-top-color: #dc2626; }
+    .bin-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .bin-head-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .bin-svg-box {
+      width: 48px; height: 56px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: #f4f9f6; border-radius: 10px; border: 1px solid #e1ece5; padding: 4px;
+    }
+    .bin-card.blue .bin-svg-box { background: #f0f9ff; border-color: #bae6fd; }
+    .bin-card.yellow .bin-svg-box { background: #fefce8; border-color: #fde68a; }
+    .bin-card.red .bin-svg-box { background: #fef2f2; border-color: #fecaca; }
+    .bin-title { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .bin-tons { font-size: 13px; font-weight: 700; color: #15803d; white-space: nowrap; }
+    .bin-card.blue .bin-tons { color: #0369a1; }
+    .bin-card.yellow .bin-tons { color: #a16207; }
+    .bin-card.red .bin-tons { color: #b91c1c; }
+    .bin-sublist { display: flex; flex-direction: column; gap: 6px; }
+    .bin-sub {
+      background: #f8faf9; border: 1px solid #e6eee9; border-radius: 8px;
+      padding: 8px 10px; font-size: 11.8px; line-height: 1.48;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .bin-sub-ico {
+      font-size: 16px; line-height: 1.2; flex-shrink: 0; margin-top: 1px;
+    }
+    .bin-sub strong { color: var(--ink); }
+    .bin-sub .pbat-fit {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac; margin-left: 4px;
+    }
+    .bin-dest {
+      margin-top: auto; padding-top: 7px; border-top: 1px dashed #d8e5dd;
+      font-size: 11.2px; color: #365042; font-weight: 500;
+    }
+
+    @media (max-width: 980px) {
+      .kpi-strip, .spot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kh-map-layout, .bin-grid, .waste-donut-layout { grid-template-columns: 1fr; }
+      .kh-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-strip, .spot-grid, .village-grid, .kh-stats, .donut-legend-grid { grid-template-columns: 1fr; }
+      .hero, main { padding-left: 16px; padding-right: 16px; }
+    }
+    @media print {
+      .hero { background: #14532d !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .hero-actions, .filters { display: none !important; }
+      .card { break-inside: avoid; }
+    }
+  
+    
+    
+    
+    
+    
+    /* === Unified Global Left Sidebar (Pinned Open Default + Collapsible) === */
+    :root { --gs-w: 236px; }
+    body.gs-collapsed { --gs-w: 64px; }
+    body { padding-left: var(--gs-w) !important; transition: padding-left 0.2s ease; }
+    nav.global-sidebar, .global-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--gs-w);
+      background: #ffffff;
+      border-right: 1px solid #dfe7e2;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      padding: 10px 8px;
+      gap: 4px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.2s ease;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+    }
+    .gs-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 9px 14px;
+      border-bottom: 1px solid #e6eee9;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .gs-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #14532d, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .gs-brand-text { transition: opacity 0.15s ease; }
+    body.gs-collapsed .gs-brand-text { opacity: 0; pointer-events: none; }
+    .gs-brand-title { font-size: 13.5px; font-weight: 700; color: #14532d; line-height: 1.2; }
+    .gs-brand-sub { font-size: 10.5px; color: #5a6f63; }
+
+    .gs-brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 4px 12px; border-bottom: 1px solid #e6eee9; margin-bottom: 4px;
+    }
+    .gs-brand-row .gs-brand {
+      flex: 1; min-width: 0; padding: 2px 2px; border-bottom: 0; margin-bottom: 0; gap: 8px;
+      white-space: normal; overflow: hidden;
+    }
+    .gs-brand-row .gs-brand-text { min-width: 0; flex: 1; overflow: hidden; }
+    .gs-brand-row .gs-brand-title { font-size: 11.6px; line-height: 1.25; white-space: normal; word-break: keep-all; }
+    .gs-brand-row .gs-brand-sub { font-size: 10px; margin-top: 1px; }
+    .gs-edit-ico {
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid #dfe7e2;
+      background: #f8faf9; color: #465d50; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0; text-decoration: none; transition: all 0.14s ease;
+    }
+    .gs-edit-ico:hover { background: #fef3c7; border-color: #f59e0b; transform: scale(1.05); }
+    body.gs-collapsed .gs-edit-ico { display: none; }
+
+    .gs-resizer {
+      position: fixed; top: 0; bottom: 0; left: calc(var(--gs-w) - 3px); width: 6px;
+      z-index: 10000; cursor: col-resize; background: transparent; transition: background 0.15s ease;
+    }
+    .gs-resizer:hover, .gs-resizer.resizing { background: rgba(21, 128, 61, 0.35); }
+    body.gs-collapsed .gs-resizer { display: none; }
+    body.gs-resizing { user-select: none; cursor: col-resize; }
+    body.gs-resizing, body.gs-resizing .global-sidebar { transition: none !important; }
+
+    .gs-nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .gs-group-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      padding: 8px 10px 3px;
+      margin-top: 4px;
+      border-top: 1px solid #edf2ef;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+    .gs-group-lbl:first-child { margin-top: 0; border-top: 0; padding-top: 2px; }
+    body.gs-collapsed .gs-group-lbl { opacity: 0; height: 6px; padding: 0; overflow: hidden; margin-top: 6px; }
+
+    /* Strategy Accordion Groups in Sidebar */
+    .gs-acc { margin-top: 2px; border-top: 1px solid #edf2ef; padding-top: 2px; }
+    .gs-acc-sum {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #14532d;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .gs-acc-sum::-webkit-details-marker { display: none; }
+    .gs-acc-sum:hover { background: #f0fdf4; }
+    .gs-acc-ico { width: 22px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .gs-acc-title { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+    .gs-acc-chev { font-size: 10px; color: #5a6f63; transition: transform 0.15s ease; flex-shrink: 0; }
+    .gs-acc[open] > .gs-acc-sum .gs-acc-chev { transform: rotate(90deg); }
+    .gs-acc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 2px 0 4px 10px;
+      padding-left: 6px;
+      border-left: 2px solid #dcfce7;
+    }
+    .gs-acc-body .gs-item { padding: 6px 8px; gap: 8px; }
+    .gs-acc-body .gs-icon { width: 22px; font-size: 15px; }
+    .gs-acc-body .gs-name { font-size: 12px; }
+    .gs-acc-body .gs-desc { font-size: 9.8px; }
+    body.gs-collapsed .gs-acc-title, body.gs-collapsed .gs-acc-chev { display: none; }
+    body.gs-collapsed .gs-acc-body { margin-left: 0; padding-left: 0; border-left: 0; }
+    .gs-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #465d50 !important;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+    .gs-item.dragging { opacity: 0.4; border: 1.5px dashed #15803d; }
+    .gs-item.drag-over { border-top: 2.5px solid #15803d; background: #f0fdf4; }
+    .gs-drag {
+      font-size: 12px;
+      color: #9ab2a4;
+      cursor: grab;
+      padding: 0 2px;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.14s;
+    }
+    .gs-item:hover .gs-drag { opacity: 1; }
+    .gs-item.active .gs-drag { color: #bbf7d0; }
+    body.gs-collapsed .gs-drag { display: none; }
+    .gs-item:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #bbf7d0;
+    }
+    .gs-item.active {
+      background: #15803d;
+      color: #ffffff !important;
+      border-color: #15803d;
+    }
+    .gs-icon { width: 28px; text-align: center; font-size: 18px; flex-shrink: 0; }
+    .gs-label { transition: opacity 0.15s ease; min-width: 0; }
+    body.gs-collapsed .gs-label { opacity: 0; pointer-events: none; }
+    .gs-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .gs-desc { font-size: 10.5px; color: #647b6e; }
+    .gs-item.active .gs-desc { color: #dcfce7; }
+
+    .gs-spacer { flex: 1; }
+    .gs-footer { border-top: 1px solid #e6eee9; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .gs-date-pill {
+      display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 9px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11px; white-space: nowrap;
+    }
+    .gs-pin-btn {
+      font-family: inherit; display: flex; align-items: center; gap: 11px; padding: 8px 10px;
+      border-radius: 9px; background: #f8faf9; border: 1px solid #dfe7e2; color: #3d5246;
+      font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .gs-pin-btn:hover { background: #eef3f0; color: #18271f; }
+    @media print { .global-sidebar { display: none !important; } body { padding-left: 0 !important; } }
+
+
+  </style>
+</head>
+<body>
+  <!-- Unified Global Navigation Sidebar -->
+  <nav class="global-sidebar" id="globalSidebar">
+    <div class="gs-brand-row">
+      <a class="gs-brand" href="Khohong_PBAT_Project_Overview.html">
+        <div class="gs-logo">🌿</div>
+        <div class="gs-brand-text">
+          <div class="gs-brand-title">บรรจุภัณฑ์ย่อยสลายรักโลก</div>
+          <div class="gs-brand-sub">CPPC × SLP4</div>
+        </div>
+      </a>
+      <a class="gs-edit-ico" href="Khohong_PBAT_Project_Overview.html?edit=1" title="เปิดโหมดแก้ไข">✏️</a>
+    </div>
+    <div class="gs-nav-list" id="gsNavList">
+      <div class="gs-group-lbl">ภาพรวมโครงการ</div>
+      <a class="gs-item" href="Khohong_PBAT_Project_Overview.html" data-gs-key="overview" title="ภาพรวมโครงการ CPPC">
+        <span class="gs-icon">🏢</span>
+        <div class="gs-label">
+          <div class="gs-name">ภาพรวมโครงการ CPPC</div>
+          <div class="gs-desc">แผน 4 ด้าน • RACI • ทีมงาน</div>
+        </div>
+      </a>
+      <div class="gs-group-lbl">4 กลยุทธ์หลัก</div>
+      <details class="gs-acc" data-strat="product" open>
+        <summary class="gs-acc-sum" title="กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark"><span class="gs-acc-ico">🧪</span><span class="gs-acc-title">กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=product" data-gs-key="strat_product" title="แผนพัฒนาสินค้า & ลดต้นทุน">
+            <span class="gs-icon">🧪</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนพัฒนาสินค้า & ลดต้นทุน</div>
+              <div class="gs-desc">PHA • NPD • ปรับสูตร • Benchmark</div>
+            </div>
+          </a>
+          <a class="gs-item active" href="Khohong_PBAT_Bag_Usage_Infographic.html" data-gs-key="bag_usage" title="ปริมาณและราคาถุง">
+            <span class="gs-icon">🛍️</span>
+            <div class="gs-label">
+              <div class="gs-name">ปริมาณและราคาถุง</div>
+              <div class="gs-desc">ขยะคอหงส์ & เทียบราคา CP</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="sales">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 2: ช่องทางการขาย"><span class="gs-acc-ico">🛒</span><span class="gs-acc-title">กลยุทธ์ 2: ช่องทางการขาย</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=sales" data-gs-key="strat_sales" title="แผนช่องทางการขาย">
+            <span class="gs-icon">🛒</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนช่องทางการขาย</div>
+              <div class="gs-desc">CP Axtra • True Coffee • CPF</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="brand">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 3: แบรนด์ & POC ⭐"><span class="gs-acc-ico">🌿</span><span class="gs-acc-title">กลยุทธ์ 3: แบรนด์ & POC ⭐</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=brand" data-gs-key="strat_brand" title="แผนแบรนด์ & POC นำร่อง">
+            <span class="gs-icon">🌿</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนแบรนด์ & POC นำร่อง</div>
+              <div class="gs-desc">Green packs • Web • POC</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Songkhla_Infographic.html" data-gs-key="infographic" title="แผนที่ขยะ 77 จังหวัด">
+            <span class="gs-icon">🗺️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนที่ขยะ 77 จังหวัด</div>
+              <div class="gs-desc">คัดเลือกพื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_POC_Expansion.html" data-gs-key="poc_other" title="POC พื้นที่อื่นๆ">
+            <span class="gs-icon">🎯</span>
+            <div class="gs-label">
+              <div class="gs-name">POC พื้นที่อื่นๆ</div>
+              <div class="gs-desc">9 พื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Immersive_Timeline.html" data-gs-key="timeline" title="คอหงส์: ไทม์ไลน์เปิดตัวงาน">
+            <span class="gs-icon">📅</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: ไทม์ไลน์เปิดตัวงาน</div>
+              <div class="gs-desc">ลำดับงาน M0 → M7</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Launch_Dashboard.html" data-gs-key="dashboard" title="คอหงส์: แผนงาน & เช็กลิสต์">
+            <span class="gs-icon">📋</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนงาน & เช็กลิสต์</div>
+              <div class="gs-desc">แผนผังงาน 32 รายการ</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Map.html" data-gs-key="map" title="คอหงส์: แผนที่ & ทริป">
+            <span class="gs-icon">📍</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนที่ & ทริป</div>
+              <div class="gs-desc">14 จุดหลัก • 23–25 ธ.ค.</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Trip_Itinerary_24_27Dec.html" data-gs-key="trip_itinerary"
+            title="ตาราง: แผนการเดินทาง 24–27 ธ.ค.">
+            <span class="gs-icon">🚐</span>
+            <div class="gs-label">
+              <div class="gs-name">ตาราง: แผนการเดินทาง 24–27 ธ.ค.</div>
+              <div class="gs-desc">คิวราชการ/เอกชน • รถตู้</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Mayor_Projects.html" data-gs-key="mayor_projects"
+            title="คอหงส์: โครงการต่อเนื่องนายกฯ">
+            <span class="gs-icon">🏛️</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: โครงการต่อเนื่องนายกฯ</div>
+              <div class="gs-desc">6 โครงการจริง ทม.คอหงส์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Influencers_Experts.html" data-gs-key="influencers" title="อินฟลูเอนเซอร์ & วิทยากร">
+            <span class="gs-icon">🌟</span>
+            <div class="gs-label">
+              <div class="gs-name">อินฟลูเอนเซอร์ & วิทยากร</div>
+              <div class="gs-desc">16 ราย • สื่อสารแบรนด์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Posters.html" data-gs-key="posters" title="ชุดโปสเตอร์ PBAT">
+            <span class="gs-icon">🖼️</span>
+            <div class="gs-label">
+              <div class="gs-name">ชุดโปสเตอร์ PBAT</div>
+              <div class="gs-desc">8 แผ่น พร้อมพิมพ์ A3</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="circular">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"><span class="gs-acc-ico">♻️</span><span class="gs-acc-title">กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=circular" data-gs-key="strat_circular" title="แผนเศรษฐกิจหมุนเวียน">
+            <span class="gs-icon">♻️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนเศรษฐกิจหมุนเวียน</div>
+              <div class="gs-desc">PPP Plastic • แยกคืน • BOI/Carbon</div>
+            </div>
+          </a>
+        </div>
+      </details>
+<div class="gs-group-lbl">ข้อมูลอ้างอิง</div>
+      <a class="gs-item" href="Khohong_PBAT_Data_Methodology.html" data-gs-key="methodology" title="ที่มาและวิธีเก็บข้อมูล">
+        <span class="gs-icon">📚</span>
+        <div class="gs-label">
+          <div class="gs-name">ที่มาและวิธีเก็บข้อมูล</div>
+          <div class="gs-desc">ชั่งรถ • Open Data • สูตร</div>
+        </div>
+      </a>
+    </div>
+    <div class="gs-spacer"></div>
+    <div class="gs-footer">
+      <div class="gs-date-pill" title="วันเปิดตัว อาทิตย์ 24 ม.ค. 70">
+        <span class="gs-icon" style="font-size:15px;">🎉</span>
+        <div class="gs-label">
+          <div style="font-weight:600;">เปิดตัว 24 ม.ค. 70</div>
+          <div style="font-size:9.5px;opacity:0.85;">พบนายกฯ 23–25 ธ.ค. 69</div>
+        </div>
+      </div>
+      <button class="gs-pin-btn" onclick="toggleGlobalSidebar()" title="หุบ / กางแถบเมนูด้านซ้าย">
+        <span class="gs-icon" id="gsToggleIcon" style="font-size:14px;">◀</span>
+        <span class="gs-label" id="gsToggleText">หุบแถบเมนู</span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      function syncBtn() {
+        const c = document.body.classList.contains('gs-collapsed');
+        const ic = document.getElementById('gsToggleIcon');
+        const tx = document.getElementById('gsToggleText');
+        if (ic) ic.textContent = c ? '▶' : '◀';
+        if (tx) tx.textContent = c ? 'กางแถบเมนู' : 'หุบแถบเมนู';
+      }
+      if (localStorage.getItem('cppc_gs_collapsed') === '1') {
+        document.body.classList.add('gs-collapsed');
+      }
+      syncBtn();
+      window.toggleGlobalSidebar = function() {
+        document.body.classList.toggle('gs-collapsed');
+        localStorage.setItem('cppc_gs_collapsed', document.body.classList.contains('gs-collapsed') ? '1' : '0');
+        syncBtn();
+        setTimeout(() => {
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        }, 220);
+      };
+
+      // Grouped sidebar uses clean fixed 3-section structure (clear legacy flat order key if present)
+      try { localStorage.removeItem('cppc_gs_order_v1'); } catch (e) {}
+
+
+      // Sidebar Right-Edge Resizer (shared width across all pages)
+      (function() {
+        const W_KEY = 'cppc_gs_width_v1';
+        try {
+          const savedW = parseInt(localStorage.getItem(W_KEY), 10);
+          if (savedW >= 200 && savedW <= 440) document.documentElement.style.setProperty('--gs-w', savedW + 'px');
+        } catch (e) {}
+        if (document.getElementById('gsResizer')) return;
+        const r = document.createElement('div');
+        r.id = 'gsResizer';
+        r.className = 'gs-resizer';
+        r.title = 'ลากเพื่อขยาย/ย่อความกว้าง Sidebar (ดับเบิลคลิกเพื่อคืนค่าเริ่มต้น)';
+        document.body.appendChild(r);
+        let drag = false;
+        r.addEventListener('mousedown', e => {
+          if (document.body.classList.contains('gs-collapsed')) return;
+          drag = true; r.classList.add('resizing'); document.body.classList.add('gs-resizing'); e.preventDefault();
+        });
+        window.addEventListener('mousemove', e => {
+          if (!drag) return;
+          const w = Math.max(200, Math.min(440, e.clientX));
+          document.documentElement.style.setProperty('--gs-w', w + 'px');
+        });
+        window.addEventListener('mouseup', () => {
+          if (!drag) return;
+          drag = false; r.classList.remove('resizing'); document.body.classList.remove('gs-resizing');
+          const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gs-w'), 10);
+          if (cur >= 200 && cur <= 440) { try { localStorage.setItem(W_KEY, String(cur)); } catch (e) {} }
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        });
+        r.addEventListener('dblclick', () => {
+          document.documentElement.style.setProperty('--gs-w', '236px');
+          try { localStorage.removeItem(W_KEY); } catch (e) {}
+          window.dispatchEvent(new Event('resize'));
+        });
+      })();
+
+      // Apply saved Sidebar custom titles & ordering from Edit Mode
+      try {
+        const raw = localStorage.getItem('cppc_gs_custom_v1');
+        if (raw) {
+          const st = JSON.parse(raw);
+          const bt = document.querySelector('.gs-brand-title');
+          const bs = document.querySelector('.gs-brand-sub');
+          if (bt && st.brandTitle) bt.textContent = st.brandTitle;
+          if (bs && st.brandSub) bs.textContent = st.brandSub;
+          const nav = document.getElementById('gsNavList');
+          if (nav) {
+            if (st.stratOrder && st.stratOrder.length) {
+              const accMap = {};
+              const accs = Array.from(nav.querySelectorAll(':scope > details.gs-acc'));
+              accs.forEach(d => { accMap[d.getAttribute('data-strat')] = d; });
+              const refAnchor = accs.length ? accs[accs.length - 1].nextSibling : null;
+              st.stratOrder.forEach(sid => { if (accMap[sid]) nav.insertBefore(accMap[sid], refAnchor); });
+            }
+            if (st.stratTitles) {
+              Object.entries(st.stratTitles).forEach(([sid, title]) => {
+                const tEl = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > summary .gs-acc-title');
+                if (tEl && title) tEl.textContent = title;
+              });
+            }
+            if (st.itemOrders) {
+              const allItemsMap = {};
+              nav.querySelectorAll('a.gs-item[data-gs-key]').forEach(a => { allItemsMap[a.getAttribute('data-gs-key')] = a; });
+              Object.entries(st.itemOrders).forEach(([sid, keys]) => {
+                const body = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > .gs-acc-body');
+                if (!body) return;
+                keys.forEach(k => { if (allItemsMap[k]) body.appendChild(allItemsMap[k]); });
+              });
+            }
+            if (st.itemLabels) {
+              Object.entries(st.itemLabels).forEach(([k, lbl]) => {
+                const a = nav.querySelector('a.gs-item[data-gs-key="' + k + '"]');
+                if (!a) return;
+                const nm = a.querySelector('.gs-name');
+                const ds = a.querySelector('.gs-desc');
+                if (nm && lbl.name) { nm.textContent = lbl.name; a.title = lbl.name; }
+                if (ds && lbl.desc !== undefined) ds.textContent = lbl.desc;
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- HERO BANNER -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <div class="hero-kicker">🌿 CPPC × เทศบาลเมืองคอหงส์ × ทีมเถ้าแก่ใหญ่ SLP4 • ข้อมูลภาครัฐ + แผนสำรวจจริง</div>
+          <h1>ปริมาณขยะและการใช้ถุง คอหงส์–สงขลา</h1>
+          <p class="hero-sub">สรุปตัวเลขจริงจากบัญชีข้อมูลเปิดภาครัฐ (Open Data สงขลา · คพ. · กรมการค้าภายใน · e-GP · ม.อ.) ควบคู่แผนลงพื้นที่เก็บยอดใช้ถุงจริง 12 จุด (25–27 ธ.ค. 2569)</p>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-btn" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+          <a class="hero-btn" href="#surveySection">📋 ดูตาราง 12 จุดสำรวจ ↓</a>
+        </div>
+      </div>
+
+      <!-- 4 HERO KPI CARDS -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-lbl">ขยะมูลฝอย จ.สงขลา (ปี 2568 ล่าสุด) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_378" target="_blank" rel="noopener" title="ที่มา: สำนักงานจังหวัดสงขลา / คพ. (status.waste-.csv)">↗</a></div>
+          <div class="kpi-val">1,591 <span style="font-size:13px;font-weight:500;">ตัน/วัน</span></div>
+          <div class="kpi-sub">Open Data สงขลา / คพ. • ตกค้าง 169,816 ตัน</div>
+        </div>
+        <div class="kpi-card sky">
+          <div class="kpi-lbl">ขยะเทศบาลเมืองคอหงส์ (พื้นที่นำร่อง) <a class="ref-ico" href="https://www.khohongcity.go.th/" target="_blank" rel="noopener" title="ที่มา: ฐานข้อมูล คพ./ม.อ. และเทศบาลเมืองคอหงส์">↗</a></div>
+          <div class="kpi-val">51.6 <span style="font-size:13px;font-weight:500;">ตัน/วัน</span></div>
+          <div class="kpi-sub">ประชากร 44,845 คน • 1.15 กก./คน/วัน</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-lbl">งบเก็บขนขยะ ทม.คอหงส์ (e-bidding) <a class="ref-ico" href="https://www.gprocurement.go.th/" target="_blank" rel="noopener" title="ที่มา: ระบบจัดซื้อจัดจ้างภาครัฐ e-GP กรมบัญชีกลาง">↗</a></div>
+          <div class="kpi-val">92.51 <span style="font-size:13px;font-weight:500;">ล้านบาท</span></div>
+          <div class="kpi-sub">ต้นทุนจัดการขยะภาครัฐในพื้นที่จริง (e-GP)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- SECTION 1 (MACRO): NATIONAL ROADMAP 2570 + SONGKHLA 6-YEAR TREND + DISPOSAL HUBS -->
+    <div class="sec-head">
+      <div class="sec-title">📊 1. ภาพใหญ่ระดับประเทศ &amp; จังหวัด — นโยบายพลาสติกไทย (Roadmap 2570) → ขยะ จ.สงขลา (1,591 ตัน/วัน)</div>
+      <div class="sec-note">แหล่งข้อมูล: กรมควบคุมมลพิษ (คพ.), สถาบันพลาสติก &amp; สำนักงานจังหวัดสงขลา (songkhla.gdcatalog.go.th)</div>
+    </div>
+
+    <!-- Macro National Plastic Policy Banner (Moved here to keep Macro -> Micro flow!) -->
+    <article class="card" style="margin-bottom:14px;border:1.5px solid #fde68a;background:linear-gradient(135deg,#fffdf5 0%,#ffffff 65%,#f0fdf4 100%);">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🇹🇭 ภาพใหญ่ระดับประเทศ: ขยะพลาสติกไทย &amp; Roadmap การจัดการขยะพลาสติก 2570</div>
+          <div class="card-sub">กรมควบคุมมลพิษ (คพ.) &amp; สถาบันพลาสติก — กรอบนโยบายระดับชาติที่หนุนโครงการนำร่อง PBAT คอหงส์</div>
+        </div>
+        <span class="tag amber">นโยบายรัฐ · ระดับประเทศ</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+        <div class="mini-box" style="background:#ffffff;">
+          <div class="mini-val">2.88 <span style="font-size:12px;">ล้านตัน/ปี</span></div>
+          <div class="mini-lbl">ขยะพลาสติกไทยปี 67 (ลดจาก 3.03 ล้านตัน ปี 66)</div>
+        </div>
+        <div class="mini-box" style="background:#ffffff;">
+          <div class="mini-val">~3,000 <span style="font-size:12px;">ใบ/คน/ปี</span></div>
+          <div class="mini-lbl">อัตราใช้ถุงพลาสติกเฉลี่ย (ฐาน 45,000 ล้านใบ/ปี)</div>
+        </div>
+        <div class="mini-box" style="background:#ffffff;">
+          <div class="mini-val" style="color:#b45309;">40%</div>
+          <div class="mini-lbl">สัดส่วนใช้ในตลาดสด &amp; แผงลอย (รวมร้านชำ = 70%)</div>
+        </div>
+        <div class="mini-box" style="background:#ffffff;">
+          <div class="mini-val" style="color:#0284c7;">100%</div>
+          <div class="mini-lbl">เป้านำพลาสติกเป้าหมายกลับมาใช้ประโยชน์ปี 2570</div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:4px;">
+        <div class="callout amber" style="flex:1;min-width:280px;margin:0;">
+          <strong>📌 เชื่อมสู่งานคอหงส์:</strong> ขยะพลาสติกคิดเป็น 11–12% ของขยะชุมชนทั้งประเทศ โดย <strong>ถุงหูหิ้วใช้ครั้งเดียวในตลาดสด</strong> คือจุดที่รีไซเคิลยากที่สุด — จึงตรงเป้าการใช้ถุง PBAT หมักคู่เศษอาหาร
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="src-link" href="https://www.pcd.go.th/" target="_blank" rel="noopener">🔗 กรมควบคุมมลพิษ ↗</a>
+          <a class="src-link" href="https://epo13.pcd.go.th/th/news/detail/20820" target="_blank" rel="noopener">🔗 สคพ.13 (ฐาน 45,000 ล้านใบ/ปี) ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <!-- SVG Bar Chart: 6 Years Songkhla Waste -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📈 แนวโน้มปริมาณขยะ จ.สงขลา 6 ปี (พ.ศ. 2563–2568)</div>
+            <div class="card-sub">หน่วย: ตัน/วัน • เพิ่มขึ้นตั้งแต่ปี 2566 และคงที่ราว 1,600 ตัน/วัน</div>
+          </div>
+          <span class="tag">CSV จริง · 2568</span>
+        </div>
+
+        <svg viewBox="0 0 520 185" style="width:100%;height:auto;overflow:visible;" role="img" aria-label="กราฟแท่งปริมาณขยะจังหวัดสงขลาปี 2563 ถึง 2568">
+          <line x1="36" y1="22" x2="505" y2="22" stroke="#e8f0eb" stroke-dasharray="3,3" />
+          <line x1="36" y1="62" x2="505" y2="62" stroke="#e8f0eb" stroke-dasharray="3,3" />
+          <line x1="36" y1="102" x2="505" y2="102" stroke="#e8f0eb" stroke-dasharray="3,3" />
+          <line x1="36" y1="142" x2="505" y2="142" stroke="#cbd8d0" />
+          <text x="30" y="25" text-anchor="end" font-size="10" fill="#5a6f63">1,600</text>
+          <text x="30" y="65" text-anchor="end" font-size="10" fill="#5a6f63">1,100</text>
+          <text x="30" y="105" text-anchor="end" font-size="10" fill="#5a6f63">600</text>
+          <text x="30" y="145" text-anchor="end" font-size="10" fill="#5a6f63">0</text>
+
+          <rect x="54" y="56.5" width="48" height="85.5" rx="6" fill="#94d2ab" />
+          <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#18271f">1,140</text>
+          <text x="78" y="160" text-anchor="middle" font-size="11" fill="#5a6f63">2563</text>
+
+          <rect x="130" y="49.3" width="48" height="92.7" rx="6" fill="#74c69d" />
+          <text x="154" y="43" text-anchor="middle" font-size="11" font-weight="700" fill="#18271f">1,236</text>
+          <text x="154" y="160" text-anchor="middle" font-size="11" fill="#5a6f63">2564</text>
+
+          <rect x="206" y="51.5" width="48" height="90.5" rx="6" fill="#74c69d" />
+          <text x="230" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#18271f">1,207</text>
+          <text x="230" y="160" text-anchor="middle" font-size="11" fill="#5a6f63">2565</text>
+
+          <rect x="282" y="22.1" width="48" height="119.9" rx="6" fill="#22c55e" />
+          <text x="306" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">1,599</text>
+          <text x="306" y="160" text-anchor="middle" font-size="11" fill="#5a6f63">2566</text>
+
+          <rect x="358" y="22.3" width="48" height="119.7" rx="6" fill="#16a34a" />
+          <text x="382" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">1,596</text>
+          <text x="382" y="160" text-anchor="middle" font-size="11" fill="#5a6f63">2567</text>
+
+          <rect x="434" y="22.7" width="48" height="119.3" rx="6" fill="#15803d" />
+          <text x="458" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">1,591 ★</text>
+          <text x="458" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">2568</text>
+        </svg>
+
+        <div>
+          <div style="font-size:12px;font-weight:600;margin-bottom:5px;color:var(--ink);">♻️ สัดส่วนการจัดการขยะ จ.สงขลา ปี 2568 (รวม 1,591 ตัน/วัน)</div>
+          <div class="stack-bar">
+            <div style="width:43.6%;background:#16a34a;" title="นำกลับมาใช้ประโยชน์ 694 ตัน/วัน (43.6%)"></div>
+            <div style="width:28.7%;background:#0ea5e9;" title="กำจัดถูกต้อง 457 ตัน/วัน (28.7%)"></div>
+            <div style="width:27.7%;background:#f59e0b;" title="กำจัดไม่ถูกต้อง 440 ตัน/วัน (27.7%)"></div>
+          </div>
+          <div class="stack-legend">
+            <span><i class="dot" style="background:#16a34a"></i>ใช้ประโยชน์ <strong>694t</strong> (43.6%)</span>
+            <span><i class="dot" style="background:#0ea5e9"></i>กำจัดถูกต้อง <strong>457t</strong> (28.7%)</span>
+            <span><i class="dot" style="background:#f59e0b"></i>กำจัดไม่ถูกต้อง <strong>440t</strong> (27.7%)</span>
+          </div>
+          <!-- Simple Plain-Thai Definitions -->
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:9px;">
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:7px 9px;font-size:10.8px;line-height:1.45;color:#14532d;">
+              <strong>🟢 ใช้ประโยชน์ (694t)</strong><br>คัดแยกขายรีไซเคิล (ขวด/กระดาษ/แก้ว) + หมักปุ๋ยอินทรีย์/ทำเชื้อเพลิง ไม่ต้องทิ้งลงบ่อ
+            </div>
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:7px 9px;font-size:10.8px;line-height:1.45;color:#0c4a6e;">
+              <strong>🔵 กำจัดถูกต้อง (457t)</strong><br>เผาผลิตไฟฟ้า (WTE) หรือฝังกลบถูกหลักสุขาภิบาล มีระบบบำบัดน้ำชะขยะและกลิ่น
+            </div>
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 9px;font-size:10.8px;line-height:1.45;color:#78350f;">
+              <strong>🟠 กำจัดไม่ถูกต้อง (440t)</strong><br>เทกองกลางแจ้งหรือเผาเปิด เสี่ยงเกิดน้ำเสีย-กลิ่น-ไมโครพลาสติกรั่วไหลลงธรรมชาติ
+            </div>
+          </div>
+        </div>
+        <a class="src-link" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_378" target="_blank" rel="noopener">🔗 เปิดชุดข้อมูลต้นทาง (status.waste-.csv) ↗</a>
+      </article>
+
+      <!-- Disposal Hubs + Khohong Cluster -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🏭 สถานที่กำจัดขยะปลายทางหลัก จ.สงขลา (ปี 2568)</div>
+            <div class="card-sub">เปรียบเทียบปริมาณขยะเข้าบ่อกำจัดหลัก • แยกสีตามมาตรฐานระบบกำจัดขยะ</div>
+          </div>
+          <span class="tag sky">place.waste.csv</span>
+        </div>
+
+        <!-- Explicit Color Legend for Disposal Standard -->
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:11px;background:#f8faf9;border:1px solid #e4ede7;border-radius:8px;padding:6px 10px;color:#2d4236;">
+          <span><i class="dot" style="background:#16a34a"></i><strong>สีเขียว:</strong> กำจัดถูกต้อง (โรงไฟฟ้า WTE / ฝังกลบถูกหลัก)</span>
+          <span><i class="dot" style="background:#f59e0b"></i><strong>สีส้ม:</strong> ระบบผสมผสาน / เอกชนรับช่วง</span>
+          <span><i class="dot" style="background:#dc2626"></i><strong>สีแดง:</strong> เทกองกลางแจ้ง (ควรลดขยะเข้าบ่อ)</span>
+        </div>
+
+        <div class="hbar-list">
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">⚡ บ.ทีพีไอ โพลีน เพาเวอร์ (อบจ.สงขลา · เกาะแต้ว · WTE) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/disaster_151" target="_blank" rel="noopener" title="ที่มา: place.waste.csv ปี 2568 + บันทึกตาชั่ง อบจ. 21,050 เที่ยว">↗</a></span>
+              <span class="hbar-val">500 ตัน/วัน</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div>
+            <div class="hbar-desc">🟢 กำจัดถูกต้องแบบโรงไฟฟ้าขยะ (WTE) — ตาชั่ง อบจ. บันทึกจริง 21,050 เที่ยว (ถึง มิ.ย. 69)</div>
+          </div>
+
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">🏭 ทน.สงขลา (เกาะแต้ว 200 ไร่ · เทกอง) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener" title="ที่มา: place.waste.csv ปี 2568">↗</a></span>
+              <span class="hbar-val" style="color:#dc2626;">250 ตัน/วัน</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill red" style="width:50%"></div></div>
+          </div>
+
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">🏭 บ.เซาท์เทิร์น วี เพียวริตี้ (อบต.คลองหอยโข่ง · เอกชน) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener" title="ที่มา: place.waste.csv ปี 2568">↗</a></span>
+              <span class="hbar-val" style="color:#b45309;">250 ตัน/วัน</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill amber" style="width:50%"></div></div>
+          </div>
+
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">⭐ ทม.บ้านพรุ (ปลายทาง Cluster คอหงส์ · 107 ไร่ · ผสมผสาน) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener" title="ที่มา: place.waste.csv ปี 2568 (สนง.จังหวัดสงขลา / คพ.)">↗</a></span>
+              <span class="hbar-val" style="color:#b45309;">220 ตัน/วัน</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill amber" style="width:44%"></div></div>
+            <div class="hbar-desc">🟠 ระบบผสมผสาน — ยืนยันจากข้อมูล อบจ. ว่า ทม.คอหงส์ไม่ส่งไปเกาะแต้วแต่เข้าบ้านพรุ</div>
+          </div>
+
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">🚛 ทม.สะเดา (96 ไร่ · ฝังกลบถูกต้อง) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener" title="ที่มา: place.waste.csv ปี 2568">↗</a></span>
+              <span class="hbar-val">72 ตัน/วัน</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:14.4%"></div></div>
+          </div>
+
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">🚛 ทม.ควนลัง อ.หาดใหญ่ (16 ไร่ · เทกอง) <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener" title="ที่มา: place.waste.csv ปี 2568">↗</a></span>
+              <span class="hbar-val" style="color:#dc2626;">60 ตัน/วัน</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill red" style="width:12%"></div></div>
+            <div class="hbar-desc">🔴 เทกองกลางแจ้ง • นอกจากนี้ยังมีจุดย่อยอีก 16 แห่งทั่วจังหวัด (0.1–11.5 ตัน/วัน รวม 22 แห่งในปี 2568)</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>💡 สรุปเชื่อมมาที่คอหงส์:</strong> จากขยะทั้งจังหวัด <strong>1,591 ตัน/วัน</strong> → <strong>ทม.คอหงส์มีสัดส่วน 51.6 ตัน/วัน</strong> (~1,548 ตัน/เดือน) และส่งเข้า <strong>Cluster บ้านพรุ (220 ตัน/วัน)</strong> หากแยกเศษอาหาร+ถุง PBAT เข้าระบบหมักปุ๋ยเทศบาล จะลดภาระขนส่งและค่ากำจัดได้โดยตรง
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:auto;">
+          <a class="src-link" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener">🔗 place.waste.csv ↗</a>
+          <a class="src-link" href="https://songkhla.gdcatalog.go.th/dataset/disaster_151" target="_blank" rel="noopener">🔗 บันทึกตาชั่ง อบจ.สงขลา (21,050 เที่ยว) ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- SECTION 2 (MICRO): KHOHONG MUNICIPALITY SPOTLIGHT -->
+    <div class="sec-head">
+      <div class="sec-title">⭐ 2. เจาะลึกพื้นที่นำร่อง — เทศบาลเมืองคอหงส์ (แผนที่ 8 หมู่บ้าน → โครงสร้างขยะ → แยก 4 ถัง)</div>
+      <div class="sec-note">แหล่งข้อมูล: เทศบาลเมืองคอหงส์ (khohongcity.go.th), กรมควบคุมมลพิษ &amp; ม.อ.</div>
+    </div>
+
+    <section class="kh-banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div>
+          <div style="font-size:16px;font-weight:700;color:#14532d;">🏛️ โปรไฟล์เทศบาลเมืองคอหงส์ อ.หาดใหญ่ จ.สงขลา (ครอบคลุมทั้ง ต.คอหงส์)</div>
+          <div style="font-size:12.5px;color:#3d5547;margin-top:2px;">เมืองเศรษฐกิจ-การศึกษาติด ม.อ. และ รพ.มอ. มีหอพัก ตลาดนัด และร้านอาหารหนาแน่น — ศักยภาพสูงที่สุดสำหรับการนำร่องถุง PBAT</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="f-btn" href="Khohong_PBAT_Map.html" style="text-decoration:none;">📍 เปิดแผนที่ 14 หมุดคอหงส์ ↗</a>
+          <a class="f-btn" href="https://www.khohongcity.go.th/" target="_blank" rel="noopener" style="text-decoration:none;">🏛️ เว็บ ทม.คอหงส์ ↗</a>
+        </div>
+      </div>
+
+      <!-- 6 Key Khohong Stats -->
+      <div class="kh-stats">
+        <div class="kh-stat">
+          <div class="kh-stat-v">🗺️ 34.57 <span style="font-size:11px;">ตร.กม.</span></div>
+          <div class="kh-stat-l">พื้นที่รวม (~21,606 ไร่) <a class="ref-ico" href="https://www.khohongcity.go.th/" target="_blank" rel="noopener" title="ที่มา: ข้อมูลพื้นฐานเทศบาลเมืองคอหงส์">↗</a></div>
+        </div>
+        <div class="kh-stat">
+          <div class="kh-stat-v">🏘️ 8 หมู่ / 30</div>
+          <div class="kh-stat-l">8 หมู่บ้าน • 30 ชุมชน <a class="ref-ico" href="https://www.khohongcity.go.th/" target="_blank" rel="noopener" title="ที่มา: ข้อมูลเขตการปกครอง ทม.คอหงส์">↗</a></div>
+        </div>
+        <div class="kh-stat">
+          <div class="kh-stat-v">🏠 28,719</div>
+          <div class="kh-stat-l">จำนวนครัวเรือนในเขตเทศบาล <a class="ref-ico" href="https://www.khohongcity.go.th/" target="_blank" rel="noopener" title="ที่มา: สถิติครัวเรือน ทม.คอหงส์">↗</a></div>
+        </div>
+        <div class="kh-stat">
+          <div class="kh-stat-v">👥 44,845 <span style="font-size:11px;">คน</span></div>
+          <div class="kh-stat-l">ฐานคำนวณขยะ คพ. (ทะเบียนล่าสุด ~46.4k + แฝง ม.อ.) <a class="ref-ico" href="https://www.khohongcity.go.th/" target="_blank" rel="noopener" title="ที่มา: สถิติประชากร ทม.คอหงส์ (44,845 × 1.15 กก. = 51.6 ตัน/วัน)">↗</a></div>
+        </div>
+        <div class="kh-stat" style="border-color:#86efac;background:#f0fdf4;">
+          <div class="kh-stat-v" style="color:#15803d;">🗑️ 51.6 <span style="font-size:11px;">ตัน/วัน</span></div>
+          <div class="kh-stat-l">ขยะรวม (~1,548 ตัน/เดือน) <a class="ref-ico" href="Khohong_PBAT_Songkhla_Infographic.html" title="ดูแผนที่ขยะ 127 ตำบล จ.สงขลา">↗</a></div>
+        </div>
+        <div class="kh-stat" style="border-color:#fde68a;background:#fffbeb;">
+          <div class="kh-stat-v" style="color:#b45309;">🛍️ ~5.4 <span style="font-size:11px;">ตัน/วัน</span></div>
+          <div class="kh-stat-l">ถุง/ฟิล์มเป้า PBAT (~10.5%) <a class="ref-ico" href="https://www.pcd.go.th/" target="_blank" rel="noopener" title="ที่มา: สัดส่วนองค์ประกอบขยะ ม.อ. และ คพ.">↗</a></div>
+        </div>
+      </div>
+
+      <!-- 2A: Interactive Khohong Mini-Map + 8 Villages (Right after Macro -> Khohong Profile!) -->
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#14532d;margin-bottom:8px;">🗺️ แผนที่เขตเทศบาลเมืองคอหงส์ &amp; 8 หมู่บ้าน (คลิกการ์ดหมู่บ้านเพื่อซูมดูตำแหน่งจริงบนแผนที่)</div>
+        <div class="kh-map-layout">
+          <div class="kh-minimap-wrap">
+            <div class="kh-map-badge">🟢 ขอบเขตจริง ต.คอหงส์ (34.57 ตร.กม.)</div>
+            <button class="kh-map-reset" onclick="resetKhMiniMap()">⊡ ดูทั้งตำบล</button>
+            <div id="khMiniMap"></div>
+          </div>
+          <div class="village-grid" id="khVillageGrid">
+            <div class="v-card pilot" data-vid="m8" onclick="focusVillage('m8')">
+              <strong>⭐ ม.8 บ้านในไร่ (จุดเปิดตัว 24 ม.ค.) <a class="ref-ico map" href="Khohong_PBAT_Map.html?focus=p1" onclick="event.stopPropagation()" title="เปิดแผนที่นำทางหลาดสายเตราะ">📍</a></strong>
+              <span>หลาดสายเตราะ บ้านในไร่ • แก้มลิงคลองเรียน • สำนักงานเทศบาลเมืองคอหงส์</span>
+            </div>
+            <div class="v-card" data-vid="m2" onclick="focusVillage('m2')">
+              <strong>🏥 ม.2 บ้านคอหงส์ (โซน ม.อ.) <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=cp_b2b" onclick="event.stopPropagation()" title="เปิดแผนที่ ม.อ. และ รพ.มอ.">📍</a></strong>
+              <span>ม.อ. หาดใหญ่ • รพ.สงขลานครินทร์ (844+ เตียง) • ตลาดเกษตร ม.อ. • โรงช้าง ม.อ.</span>
+            </div>
+            <div class="v-card" data-vid="m3" onclick="focusVillage('m3')">
+              <strong>🎓 ม.3 บ้านทุ่งรี / โคกวัด <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=supplier" onclick="event.stopPropagation()" title="เปิดแผนที่ตลาดศรีตรัง & ยี่ปั๊ว">📍</a></strong>
+              <span>ตลาดศรีตรัง • ศรีตรังบรรจุภัณฑ์ (ยี่ปั๊ว #1) • โซนหอพัก ม.อ. หนาแน่น • รร.ริชแมน</span>
+            </div>
+            <div class="v-card" data-vid="m6" onclick="focusVillage('m6')">
+              <strong>🌙 ม.6 บ้านทุ่งโดน / กาญจนวนิช <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" onclick="event.stopPropagation()" title="เปิดแผนที่ตลาดกรีนเวย์/อาเซียน">📍</a></strong>
+              <span>ตลาดกรีนเวย์ • อาเซียนไนท์ฯ • แม็คโคร หาดใหญ่ (เครือ CP) • รร.ทีอาร์ ร็อคฮิลล์</span>
+            </div>
+            <div class="v-card" data-vid="m1" onclick="focusVillage('m1')">
+              <strong>🛍️ ม.1 บ้านคลองเตย <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=cp_b2b" onclick="event.stopPropagation()" title="เปิดแผนที่โซนคลองเตย/รพ.กรุงเทพ">📍</a></strong>
+              <span>ตลาดคลองเตย • ใกล้โซนคลองเรียน-เพชรเกษม • เชื่อมเซ็นทรัล/โลตัส/รพ.กรุงเทพฯ</span>
+            </div>
+            <div class="v-card" data-vid="m5" onclick="focusVillage('m5')">
+              <strong>📦 ม.5 บ้านคลองหวะ <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=supplier" onclick="event.stopPropagation()" title="เปิดแผนที่ยี่ปั๊วคลองหวะ">📍</a></strong>
+              <span>ยี่ปั๊วใหญ่: สหชัยพลาสติก &amp; เอเซียอุตสาหกรรมโฟม • โซนถ.สายเอเชีย/กาญจนวนิช</span>
+            </div>
+            <div class="v-card" data-vid="m4" onclick="focusVillage('m4')">
+              <strong>🏘️ ม.4 บ้านคลองเปล <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" onclick="event.stopPropagation()" title="เปิดแผนที่ตลาดคลอง ร.5">📍</a></strong>
+              <span>ชุมชนพักอาศัยหนาแน่น • เชื่อมเส้นทางไปตลาดคลอง ร.5 และสวนสาธารณะหาดใหญ่</span>
+            </div>
+            <div class="v-card" data-vid="m7" onclick="focusVillage('m7')">
+              <strong>🌱 ม.7 บ้านปลักธง <a class="ref-ico" href="https://songkhla.gdcatalog.go.th/dataset/dataset_10_387" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="ที่มา: ข้อมูลบ่อกำจัดขยะ ทม.บ้านพรุ (220 ตัน/วัน)">↗</a></strong>
+              <span>ชุมชนเกษตร/ชานเมือง • เชื่อมต่อเส้นทางส่งขยะเข้า Cluster ทม.บ้านพรุ (220 ตัน/วัน)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B: Khohong 51.6 t/d Waste Breakdown TRASH-BAG DONUT CHART + 4-BIN REAL TRASH BINS -->
+      <div style="background:#ffffff;border:1px solid #dfe7e2;border-radius:12px;padding:16px 18px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+          <strong style="font-size:13.5px;color:var(--ink);">🛍️ โครงสร้างขยะ 51.6 ตัน/วัน ของเทศบาลเมืองคอหงส์ (อ้างอิงสัดส่วนองค์ประกอบขยะเมือง ม.อ./หาดใหญ่)</strong>
+          <span style="font-size:11.8px;color:#15803d;font-weight:700;background:#dcfce7;padding:3px 10px;border-radius:999px;">🌿 อินทรีย์ + ถุง/ฟิล์ม = 58.7% (~30.3 ตัน/วัน) เป้าหมักปุ๋ยคู่ PBAT</span>
+        </div>
+
+        <!-- Donut Chart with Trash Bag Icon Center -->
+        <div class="waste-donut-layout">
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 240 240" role="img" aria-label="กราฟวงกลมสัดส่วนขยะเทศบาลเมืองคอหงส์ 51.6 ตันต่อวัน">
+              <circle cx="120" cy="120" r="84" fill="#f8faf9" stroke="#eef3ef" stroke-width="28" />
+              <g transform="rotate(-90 120 120)">
+                <!-- 1. อินทรีย์/เศษอาหาร 48.2% -->
+                <circle class="donut-seg" cx="120" cy="120" r="84" stroke="#16a34a" stroke-dasharray="254.39 527.79" stroke-dashoffset="0"><title>🍃 อินทรีย์/เศษอาหาร: 48.2% (~24.9 ตัน/วัน)</title></circle>
+                <!-- 2. ถุงพลาสติก/ฟิล์ม 10.5% (เป้า PBAT) -->
+                <circle class="donut-seg" cx="120" cy="120" r="84" stroke="#0284c7" stroke-dasharray="55.42 527.79" stroke-dashoffset="-254.39"><title>🛍️ ถุงพลาสติก/ฟิล์ม (เป้า PBAT): 10.5% (~5.4 ตัน/วัน)</title></circle>
+                <!-- 3. พลาสติกแข็ง/PET 5.2% -->
+                <circle class="donut-seg" cx="120" cy="120" r="84" stroke="#6366f1" stroke-dasharray="27.45 527.79" stroke-dashoffset="-309.81"><title>🧴 พลาสติกแข็ง/PET: 5.2% (~2.7 ตัน/วัน)</title></circle>
+                <!-- 4. แก้ว 8.2% -->
+                <circle class="donut-seg" cx="120" cy="120" r="84" stroke="#a855f7" stroke-dasharray="43.28 527.79" stroke-dashoffset="-337.26"><title>🍾 แก้ว: 8.2% (~4.2 ตัน/วัน)</title></circle>
+                <!-- 5. กระดาษ 6.5% -->
+                <circle class="donut-seg" cx="120" cy="120" r="84" stroke="#f59e0b" stroke-dasharray="34.31 527.79" stroke-dashoffset="-380.54"><title>📦 กระดาษ/ลัง: 6.5% (~3.4 ตัน/วัน)</title></circle>
+                <!-- 6. อื่นๆ & โลหะ 21.4% -->
+                <circle class="donut-seg" cx="120" cy="120" r="84" stroke="#64748b" stroke-dasharray="112.95 527.79" stroke-dashoffset="-414.85"><title>⚙️ อื่นๆ &amp; โลหะ: 21.4% (~11.0 ตัน/วัน)</title></circle>
+              </g>
+              <!-- Center Trash-Bag Illustration + KPI -->
+              <g transform="translate(96, 56)">
+                <!-- Tied top of trash bag -->
+                <path d="M16 14 L11 4 C10 2 13 1 16 3 L24 8 L32 3 C35 1 38 2 37 4 L32 14 Z" fill="#15803d"/>
+                <rect x="14" y="12" width="20" height="4" rx="2" fill="#facc15"/>
+                <!-- Bag body -->
+                <path d="M14 16 C6 22 4 34 7 44 C9 49 14 52 24 52 C34 52 39 49 41 44 C44 34 42 22 34 16 Z" fill="#16a34a"/>
+                <!-- Leaf mark on bag -->
+                <path d="M24 25 C19 29 18 35 24 41 C30 35 29 29 24 25 Z" fill="#dcfce7"/>
+                <path d="M24 29 L24 41" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <text x="120" y="131" text-anchor="middle" font-size="22" font-weight="700" fill="#14532d">51.6</text>
+              <text x="120" y="147" text-anchor="middle" font-size="11" font-weight="600" fill="#5a6f63">ตันขยะ / วัน</text>
+              <rect x="64" y="155" width="112" height="20" rx="10" fill="#dcfce7" />
+              <text x="120" y="169" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">58.7% เป้าหมัก PBAT</text>
+            </svg>
+          </div>
+
+          <div class="donut-legend-grid">
+            <div class="dl-item pbat-hl">
+              <div class="dl-ico" style="background:#16a34a;">🍃</div>
+              <div class="dl-info">
+                <div class="dl-name">อินทรีย์ / เศษอาหาร</div>
+                <div class="dl-sub">~24.9 ตัน/วัน • ใส่ถุง PBAT หมักได้</div>
+              </div>
+              <div class="dl-pct" style="color:#15803d;">48.2%</div>
+            </div>
+            <div class="dl-item pbat-hl" style="border-color:#7dd3fc;background:#f0f9ff;">
+              <div class="dl-ico" style="background:#0284c7;">🛍️</div>
+              <div class="dl-info">
+                <div class="dl-name">ถุงพลาสติก / ฟิล์ม ⭐</div>
+                <div class="dl-sub">~5.4 ตัน/วัน • เป้าแทนที่ PBAT</div>
+              </div>
+              <div class="dl-pct" style="color:#0369a1;">10.5%</div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-ico" style="background:#64748b;">⚙️</div>
+              <div class="dl-info">
+                <div class="dl-name">อื่นๆ / โลหะ / ผ้า</div>
+                <div class="dl-sub">~11.0 ตัน/วัน • ขยะทั่วไป+โลหะ</div>
+              </div>
+              <div class="dl-pct" style="color:#475569;">21.4%</div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-ico" style="background:#a855f7;">🍾</div>
+              <div class="dl-info">
+                <div class="dl-name">ขวดแก้ว / เศษแก้ว</div>
+                <div class="dl-sub">~4.2 ตัน/วัน • ขายธนาคารขยะ</div>
+              </div>
+              <div class="dl-pct" style="color:#7e22ce;">8.2%</div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-ico" style="background:#f59e0b;">📦</div>
+              <div class="dl-info">
+                <div class="dl-name">กระดาษ / ลัง / กล่อง</div>
+                <div class="dl-sub">~3.4 ตัน/วัน • รีไซเคิลได้</div>
+              </div>
+              <div class="dl-pct" style="color:#b45309;">6.5%</div>
+            </div>
+            <div class="dl-item">
+              <div class="dl-ico" style="background:#6366f1;">🧴</div>
+              <div class="dl-info">
+                <div class="dl-name">พลาสติกแข็ง / ขวด PET</div>
+                <div class="dl-sub">~2.7 ตัน/วัน • รีไซเคิลได้</div>
+              </div>
+              <div class="dl-pct" style="color:#4338ca;">5.2%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deep 4-Bin Sorting & Sub-Category Matrix with REALISTIC 4-COLOR MUNICIPAL TRASH BIN SVGs -->
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid #e6eee9;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong style="font-size:13.2px;color:#14532d;">🗑️ เจาะลึกการแยกประเภทขยะ 4 ถัง (มาตรฐาน คพ.) &amp; จุดที่ถุง PBAT เข้าไปแทนที่ในคอหงส์</strong>
+            <span style="font-size:11px;color:var(--muted);">อ้างอิงองค์ประกอบขยะเทศบาล จ.สงขลา (ม.อ.) + Roadmap พลาสติก คพ.</span>
+          </div>
+          <div class="bin-tabs" id="binTabs">
+            <button type="button" class="bin-tab active" onclick="filterBins('all', this)">🗑️ ดูครบ 4 ถัง (51.6 ตัน/วัน)</button>
+            <button type="button" class="bin-tab" onclick="filterBins('green', this)">🍃 ถังเขียว: อินทรีย์ + ถุง PBAT</button>
+            <button type="button" class="bin-tab" onclick="filterBins('blue', this)">🛍️ ถังน้ำเงิน: ถุงพลาสติก/ขยะทั่วไป</button>
+            <button type="button" class="bin-tab" onclick="filterBins('yellow', this)">♻️ ถังเหลือง: รีไซเคิล (ธนาคารขยะ)</button>
+            <button type="button" class="bin-tab" onclick="filterBins('red', this)">☣️ ถังแดง: ขยะอันตราย/ติดเชื้อ</button>
+          </div>
+          <div class="bin-grid" id="binGrid">
+            <!-- Green Bin -->
+            <div class="bin-card" data-bin="green">
+              <div class="bin-head">
+                <div class="bin-head-left">
+                  <div class="bin-svg-box" title="ถังขยะสีเขียว — ขยะเปียก/อินทรีย์">
+                    <svg viewBox="0 0 48 56" width="40" height="48" aria-hidden="true">
+                      <rect x="17" y="2" width="14" height="4" rx="2" fill="#15803d"/>
+                      <path d="M7 9 C7 7 9 6 12 6 L36 6 C39 6 41 7 41 9 L42 13 L6 13 Z" fill="#16a34a"/>
+                      <path d="M9 14 L39 14 L36 49 C35.8 51 34.2 52 32 52 L16 52 C13.8 52 12.2 51 12 49 Z" fill="#22c55e"/>
+                      <rect x="12" y="51" width="6" height="4" rx="2" fill="#14532d"/>
+                      <rect x="30" y="51" width="6" height="4" rx="2" fill="#14532d"/>
+                      <circle cx="24" cy="32" r="10" fill="#ffffff" opacity="0.92"/>
+                      <path d="M24 25 C19.5 28.5 19 34 24 39 C29 34 28.5 28.5 24 25 Z" fill="#15803d"/>
+                      <path d="M24 28.5 L24 39" stroke="#dcfce7" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="bin-title">ถังเขียว — ขยะอินทรีย์ / เปียกย่อยสลายได้ <a class="ref-ico" href="https://www.khohongcity.go.th/news/detail/261637" target="_blank" rel="noopener" title="ที่มา: โครงการถังขยะเปียกลดโลกร้อน ทม.คอหงส์">↗</a></div>
+                    <div style="font-size:11px;color:var(--muted);">สัดส่วนสูงสุดในคอหงส์ • จุดเชื่อมระบบหมักปุ๋ยคู่ถุง PBAT</div>
+                  </div>
+                </div>
+                <span class="bin-tons">~24.9 ตัน/วัน<br><span style="font-size:11px;font-weight:600;">(48.2%)</span></span>
+              </div>
+              <div class="bin-sublist">
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🍲</span>
+                  <div>
+                    <strong>1) เศษอาหาร &amp; เศษผักผลไม้ตลาดสด (~42.2% ≈ 21.8 ตัน/วัน)</strong> <span class="pbat-fit">⭐ ใส่ถุง PBAT ได้ทั้งถุง</span><br>
+                    แกง เศษผักหลาดสายเตราะ/ตลาดเกษตร เศษอาหารโรงช้าง ม.อ./โรงแรม (ค่าเฉลี่ยสงขลา 37.8%–60%)
+                  </div>
+                </div>
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🌿</span>
+                  <div>
+                    <strong>2) กิ่งไม้ ใบไม้ &amp; ขยะสวน (~6.0% ≈ 3.1 ตัน/วัน)</strong><br>
+                    ใบไม้ร่วง เศษหญ้า (ค่าเฉลี่ยสงขลา 5.99%) ใช้ผสมเพิ่มคาร์บอนในบ่อปุ๋ยหมักเติมอากาศ
+                  </div>
+                </div>
+              </div>
+              <div class="bin-dest">🎯 <strong>ปลายทางในคอหงส์:</strong> บ่อปุ๋ยหมักเติมอากาศ ทม.คอหงส์ &amp; ถังขยะเปียกลดโลกร้อน (ต่อยอด T-VER คาร์บอนเครดิต)</div>
+            </div>
+
+            <!-- Blue Bin -->
+            <div class="bin-card blue" data-bin="blue">
+              <div class="bin-head">
+                <div class="bin-head-left">
+                  <div class="bin-svg-box" title="ถังขยะสีน้ำเงิน — ขยะทั่วไป/ถุงพลาสติกเปื้อน">
+                    <svg viewBox="0 0 48 56" width="40" height="48" aria-hidden="true">
+                      <rect x="17" y="2" width="14" height="4" rx="2" fill="#0369a1"/>
+                      <path d="M7 9 C7 7 9 6 12 6 L36 6 C39 6 41 7 41 9 L42 13 L6 13 Z" fill="#0284c7"/>
+                      <path d="M9 14 L39 14 L36 49 C35.8 51 34.2 52 32 52 L16 52 C13.8 52 12.2 51 12 49 Z" fill="#0ea5e9"/>
+                      <rect x="12" y="51" width="6" height="4" rx="2" fill="#075985"/>
+                      <rect x="30" y="51" width="6" height="4" rx="2" fill="#075985"/>
+                      <circle cx="24" cy="32" r="10" fill="#ffffff" opacity="0.92"/>
+                      <path d="M19 28 L29 28 L30 38 C30 39 29 40 28 40 L20 40 C19 40 18 39 18 38 Z" fill="#0284c7"/>
+                      <path d="M21 28 L21 26 C21 24.5 22.2 24 24 24 C25.8 24 27 24.5 27 26 L27 28" fill="none" stroke="#0284c7" stroke-width="1.8"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="bin-title">ถังน้ำเงิน — ถุงพลาสติกเปื้อน &amp; ขยะทั่วไป <a class="ref-ico" href="https://www.pcd.go.th/" target="_blank" rel="noopener" title="ที่มา: Roadmap การจัดการขยะพลาสติก กรมควบคุมมลพิษ">↗</a></div>
+                    <div style="font-size:11px;color:var(--muted);">โซนเป้าหมายหลักในการเปลี่ยนถุง PE/PP เดิมเป็น PBAT</div>
+                  </div>
+                </div>
+                <span class="bin-tons">~5.4t ถุง<br><span style="font-size:11px;font-weight:600;">+ ~10.5t อื่นๆ</span></span>
+              </div>
+              <div class="bin-sublist">
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🛍️</span>
+                  <div>
+                    <strong>1) ถุงหูหิ้ว (HDPE/LLDPE) &amp; ถุงขยะดำ (LDPE)</strong> <span class="pbat-fit">⭐ เป้าแทนที่ PBAT</span><br>
+                    ถุงหูหิ้ว 6×14", 8×16", 12×20" และถุงขยะ 24×28", 30×40" ที่ปนเปื้อนเศษอาหารจนรีไซเคิลไม่ได้
+                  </div>
+                </div>
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🥤</span>
+                  <div>
+                    <strong>2) ถุงร้อน–เย็น (PP/LDPE), ถุงแก้วชาเย็น &amp; โฟม (PS)</strong> <span class="pbat-fit">ต่อยอดถุงแก้ว PBAT</span><br>
+                    กลุ่ม Single-use ที่ คพ. กำหนดให้ลด/เลิกใช้ (กล่องโฟม แก้วบาง หลอด) และซองฟิล์มหลายชั้น
+                  </div>
+                </div>
+              </div>
+              <div class="bin-dest">🎯 <strong>ปลายทางในคอหงส์:</strong> หากเปลี่ยนเป็นถุง PBAT จะย้ายไป <strong>ถังเขียวหมักปุ๋ย</strong> ลดขยะส่งบ่อ ทม.บ้านพรุ (220 ตัน/วัน)</div>
+            </div>
+
+            <!-- Yellow Bin -->
+            <div class="bin-card yellow" data-bin="yellow">
+              <div class="bin-head">
+                <div class="bin-head-left">
+                  <div class="bin-svg-box" title="ถังขยะสีเหลือง — ขยะรีไซเคิล">
+                    <svg viewBox="0 0 48 56" width="40" height="48" aria-hidden="true">
+                      <rect x="17" y="2" width="14" height="4" rx="2" fill="#a16207"/>
+                      <path d="M7 9 C7 7 9 6 12 6 L36 6 C39 6 41 7 41 9 L42 13 L6 13 Z" fill="#ca8a04"/>
+                      <path d="M9 14 L39 14 L36 49 C35.8 51 34.2 52 32 52 L16 52 C13.8 52 12.2 51 12 49 Z" fill="#eab308"/>
+                      <rect x="12" y="51" width="6" height="4" rx="2" fill="#854d0e"/>
+                      <rect x="30" y="51" width="6" height="4" rx="2" fill="#854d0e"/>
+                      <circle cx="24" cy="32" r="10" fill="#ffffff" opacity="0.94"/>
+                      <text x="24" y="36.5" text-anchor="middle" font-size="14" font-weight="700" fill="#a16207">♻</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="bin-title">ถังเหลือง — ขยะรีไซเคิล (ล้างสะอาด ขายได้) <a class="ref-ico" href="https://www.khohongcity.go.th/news/detail/380206" target="_blank" rel="noopener" title="ที่มา: ห้องธนาคารขยะรีไซเคิล ทม.คอหงส์">↗</a></div>
+                    <div style="font-size:11px;color:var(--muted);">เชื่อมเข้า "ห้องธนาคารขยะรีไซเคิล ทม.คอหงส์"</div>
+                  </div>
+                </div>
+                <span class="bin-tons">~10.8 ตัน/วัน<br><span style="font-size:11px;font-weight:600;">(20.9%)</span></span>
+              </div>
+              <div class="bin-sublist">
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🧴</span>
+                  <div>
+                    <strong>1) พลาสติกแข็ง &amp; ขวด PET/PP (~5.2% ≈ 2.7 ตัน/วัน)</strong><br>
+                    ขวดน้ำดื่มใส แก้วพลาสติกแข็ง กล่องอาหารสะอาด ล้างแล้วขายได้ราคาดี
+                  </div>
+                </div>
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">📦</span>
+                  <div>
+                    <strong>2) แก้ว (~8.2% ≈ 4.2t) • กระดาษ/ลัง (~6.5% ≈ 3.4t) • โลหะ/กระป๋อง (~1.0% ≈ 0.5t)</strong>
+                  </div>
+                </div>
+              </div>
+              <div class="bin-dest">🎯 <strong>ปลายทางในคอหงส์:</strong> ห้องธนาคารขยะรีไซเคิล ทม.คอหงส์ (09.30–15.00 น.) — เสนอแลกแต้มเป็นส่วนลดถุง PBAT</div>
+            </div>
+
+            <!-- Red Bin -->
+            <div class="bin-card red" data-bin="red">
+              <div class="bin-head">
+                <div class="bin-head-left">
+                  <div class="bin-svg-box" title="ถังขยะสีแดง — ขยะอันตราย/ติดเชื้อ">
+                    <svg viewBox="0 0 48 56" width="40" height="48" aria-hidden="true">
+                      <rect x="17" y="2" width="14" height="4" rx="2" fill="#991b1b"/>
+                      <path d="M7 9 C7 7 9 6 12 6 L36 6 C39 6 41 7 41 9 L42 13 L6 13 Z" fill="#b91c1c"/>
+                      <path d="M9 14 L39 14 L36 49 C35.8 51 34.2 52 32 52 L16 52 C13.8 52 12.2 51 12 49 Z" fill="#ef4444"/>
+                      <rect x="12" y="51" width="6" height="4" rx="2" fill="#7f1d1d"/>
+                      <rect x="30" y="51" width="6" height="4" rx="2" fill="#7f1d1d"/>
+                      <circle cx="24" cy="32" r="10" fill="#ffffff" opacity="0.94"/>
+                      <text x="24" y="36.5" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">!</text>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="bin-title">ถังแดง — ขยะอันตรายชุมชน &amp; ขยะติดเชื้อ <a class="ref-ico" href="https://khohongcity.go.th/news/detail/155454" target="_blank" rel="noopener" title="ที่มา: กิจกรรมขยะพิษแลกไข่ ทม.คอหงส์">↗</a></div>
+                    <div style="font-size:11px;color:var(--muted);">ห้ามทิ้งปนถุง PBAT หรือบ่อหมักปุ๋ยเด็ดขาด</div>
+                  </div>
+                </div>
+                <span class="bin-tons">~0.5 ตัน/วัน<br><span style="font-size:11px;font-weight:600;">(~1%)</span></span>
+              </div>
+              <div class="bin-sublist">
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🔋</span>
+                  <div>
+                    <strong>1) ขยะอันตรายครัวเรือน:</strong> ถ่านไฟฉาย หลอดไฟฟลูออเรสเซนต์ กระป๋องสเปรย์ แบตเตอรี่ ยาหมดอายุ
+                  </div>
+                </div>
+                <div class="bin-sub">
+                  <span class="bin-sub-ico">🏥</span>
+                  <div>
+                    <strong>2) ขยะติดเชื้อสถานพยาบาล:</strong> รพ.มอ. / รพ.กรุงเทพฯ / คลินิก (แยกกำจัดเตาเผาเฉพาะทางตามกฎหมาย)
+                  </div>
+                </div>
+              </div>
+              <div class="bin-dest">🎯 <strong>ปลายทางในคอหงส์:</strong> จุดรับขยะพิษ/กิจกรรมขยะพิษแลกไข่ ทม.คอหงส์ และระบบกำจัดขยะอันตราย อบจ.สงขลา</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Khohong Existing Activities -->
+      <div class="callout" style="margin-top:0;">
+        <strong>🤝 กิจกรรมสิ่งแวดล้อมที่เทศบาลเมืองคอหงส์ทำอยู่แล้ว:</strong> <strong>ตลาดนัดเกษตรอินทรีย์/ตลาดยิ้มสุข (Green Market)</strong> • <strong>ธนาคารขยะรีไซเคิล ทม.คอหงส์</strong> • <strong>กิจกรรมขยะรีไซเคิลแลกไข่/ขยะพิษแลกไข่</strong> • <strong>ระบบปุ๋ยหมักเติมอากาศ &amp; ถังขยะเปียกลดโลกร้อน</strong> — ทีม CPPC สามารถนำถุง PBAT เข้าไปเสริมระบบเดิมได้ทันทีโดยไม่ต้องเริ่มจากศูนย์
+      </div>
+    </section>
+
+    <!-- SECTION 3: STORY-DRIVEN BAG TYPES, SIZES & DETAILED CHANNEL PRICE TABLE -->
+    <div class="sec-head">
+      <div class="sec-title">💰 3. ราคากลาง → คอหงส์ใช้ถุงอะไรบ้าง (สัดส่วน &amp; ขนาด) → ตารางเทียบราคาแยกช่องทาง vs CP</div>
+      <div class="sec-note">อ้างอิง: กรมการค้าภายใน (มิ.ย. 69), กรมควบคุมมลพิษ (คพ.), Chula/PSU &amp; ข้อมูลจริง CPPC</div>
+    </div>
+
+    <!-- STEP 3.1: OPEN CLEANLY WITH BENCHMARK PRICES (บาท/กก.) -->
+    <article class="card" style="margin-bottom:14px;border:1.5px solid #86efac;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🏷️ ราคากลางถุงพลาสติกขายส่ง (บาท/กก.) &amp; ขนาดมาตรฐานที่พบบ่อย</div>
+          <div class="card-sub">กรมการค้าภายใน · ข่าวเลขที่ 170/2569 (17 มิ.ย. 69) — ใช้เป็นฐานเปรียบเทียบก่อนเจาะสัดส่วนและราคาแยกช่องทาง</div>
+        </div>
+        <span class="tag">ราคาขายส่งกลาง · DIT</span>
+      </div>
+
+      <div class="grid-2" style="align-items:center;">
+        <div class="hbar-list">
+          <div class="hbar-item">
+            <div class="hbar-top"><span class="hbar-name">🛍️ ถุงหูหิ้ว (HDPE)</span><span class="hbar-val">45 บาท/กก.</span></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-top"><span class="hbar-name">🍜 ถุงร้อน–เย็น (PP/LDPE)</span><span class="hbar-val">42 บาท/กก.</span></div>
+            <div class="hbar-track"><div class="hbar-fill sky" style="width:93%"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-top"><span class="hbar-name">🖤 ถุงขยะ (LDPE)</span><span class="hbar-val">40 บาท/กก.</span></div>
+            <div class="hbar-track"><div class="hbar-fill amber" style="width:89%"></div></div>
+          </div>
+        </div>
+
+        <div style="background:#f8faf9;border:1px solid #e4ede7;border-radius:11px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--ink);">📏 ขนาดถุงมาตรฐานที่พบบ่อยในตลาด &amp; องค์กร (นิ้ว)</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;color:var(--muted);min-width:68px;">🛍️ ถุงหูหิ้ว:</span>
+            <span class="size-chip">6 × 14"</span>
+            <span class="size-chip">8 × 16"</span>
+            <span class="size-chip">12 × 20"</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;color:var(--muted);min-width:68px;">🖤 ถุงขยะ:</span>
+            <span class="size-chip">18 × 20"</span>
+            <span class="size-chip">24 × 28"</span>
+            <span class="size-chip">30 × 34"/40"</span>
+          </div>
+          <a class="src-link" style="margin-top:2px;" href="https://www.dit.go.th/th/news/press-releases/2569/%E0%B8%82-%E0%B8%B2%E0%B8%A7%E0%B9%80%E0%B8%A5%E0%B8%82%E0%B8%97-1702569-%E0%B8%9E%E0%B8%B2%E0%B8%93-%E0%B8%8A%E0%B8%A2-%E0%B8%95-%E0%B8%94%E0%B8%95%E0%B8%B2%E0%B8%A1%E0%B9%83%E0%B8%81%E0%B8%A5-%E0%B8%8A-%E0%B8%94-%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%88-%E0%B8%A0-%E0%B8%93%E0%B8%91-%E0%B8%9E%E0%B8%A5%E0%B8%B2%E0%B8%AA%E0%B8%95-%E0%B8%81%E0%B9%80%E0%B8%A3-%E0%B8%A1%E0%B8%9B%E0%B8%A3-%E0%B8%9A%E0%B8%A5%E0%B8%94-%E0%B8%AB%E0%B8%A5-%E0%B8%87%E0%B8%A7-%E0%B8%81%E0%B8%A4%E0%B8%95%E0%B8%95%E0%B8%B0%E0%B8%A7-%E0%B8%99%E0%B8%AD%E0%B8%AD%E0%B8%81%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%A5-%E0%B8%84%E0%B8%A5%E0%B8%B2%E0%B8%A2-%E0%B8%84%E0%B8%B2%E0%B8%94%E0%B8%97%E0%B8%A2%E0%B8%AD%E0%B8%A2%E0%B8%A5%E0%B8%94%E0%B8%A5%E0%B8%87%E0%B8%95-%E0%B8%AD%E0%B9%80%E0%B8%99-%E0%B8%AD%E0%B8%87-24-%E0%B8%A1-%E0%B8%96-%E0%B8%99%E0%B8%B2%E0%B8%A2%E0%B8%99-2569/" target="_blank" rel="noopener">🔗 กรมการค้าภายใน · ข่าว 170/2569 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- STEP 3.2: STORY CARD — WHAT PLASTIC BAGS ARE USED IN KHOHONG? (PROPORTIONS + SIZES) -->
+    <article class="card" style="margin-bottom:14px;border:1.5px solid #bae6fd;background:linear-gradient(135deg,#f8fcff 0%,#ffffff 65%,#f0fdf4 100%);">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🛍️ ในเทศบาลเมืองคอหงส์ ใช้ถุงพลาสติกประเภทไหนบ้าง? สัดส่วนเท่าไร? และใช้ขนาดไหน?</div>
+          <div class="card-sub">เจาะจากปริมาณถุง/ฟิล์มพลาสติกในขยะคอหงส์ <strong>~5.4 ตัน/วัน (~162 ตัน/เดือน)</strong> แยกตามลักษณะการใช้งานจริงในตลาดนัด โรงอาหาร ม.อ. รพ.มอ. และโรงแรม</div>
+        </div>
+        <span class="tag sky">4 ประเภทหลักในคอหงส์</span>
+      </div>
+
+      <!-- Stacked Proportion Bar of 4 Bag Types in Khohong -->
+      <div>
+        <div class="stack-bar" style="height:18px;">
+          <div style="width:48%;background:#15803d;" title="ถุงหูหิ้ว (HDPE) ~48% (~2.6 ตัน/วัน)"></div>
+          <div style="width:26%;background:#0284c7;" title="ถุงร้อน-ถุงเย็น (PP/LDPE) ~26% (~1.4 ตัน/วัน)"></div>
+          <div style="width:18%;background:#d97706;" title="ถุงขยะ/รองถัง (LDPE/HDPE) ~18% (~1.0 ตัน/วัน)"></div>
+          <div style="width:8%;background:#7c3aed;" title="ถุงแก้ว/ถุงม้วนปรุ ~8% (~0.4 ตัน/วัน)"></div>
+        </div>
+        <div class="stack-legend" style="margin-top:7px;">
+          <span><i class="dot" style="background:#15803d"></i><strong>🛍️ ถุงหูหิ้ว 48%</strong> (~2.6 ตัน/วัน)</span>
+          <span><i class="dot" style="background:#0284c7"></i><strong>🍜 ถุงร้อน–เย็น 26%</strong> (~1.4 ตัน/วัน)</span>
+          <span><i class="dot" style="background:#d97706"></i><strong>🖤 ถุงขยะ/รองถัง 18%</strong> (~1.0 ตัน/วัน)</span>
+          <span><i class="dot" style="background:#7c3aed"></i><strong>🧋 ถุงแก้ว &amp; ถุงม้วนปรุ 8%</strong> (~0.4 ตัน/วัน)</span>
+        </div>
+      </div>
+
+      <!-- 4 Detailed Bag Type Cards -->
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;">
+        <div style="background:#ffffff;border:1px solid #cce3d2;border-top:3.5px solid #15803d;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <strong style="font-size:13px;color:#14532d;">🛍️ 1. ถุงหูหิ้ว <a class="ref-ico" href="https://epo13.pcd.go.th/th/news/detail/20820" target="_blank" rel="noopener" title="ที่มา: คพ./สคพ.13 — ฐานถุงหูหิ้วไทย 45,000 ล้านใบ/ปี (>500,000 ตัน/ปี) 70% อยู่ในตลาดสดและร้านชำ">↗</a></strong>
+            <span style="font-size:14px;font-weight:700;color:#15803d;">48%</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">~2.6 ตัน/วัน • อันดับ 1 ในชุมชนไทย (>500,000 ตัน/ปี) ใช้งานหนาแน่นใน 6 ตลาดนัดคอหงส์ (กรีนเวย์, ศรีตรัง, อาเซียน, หลาดฯ, เกษตร ม.อ., คลอง ร.5)</div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink);margin-top:2px;">📏 ขนาดที่ใช้จริง:</div>
+          <div class="chip-row" style="margin-top:0;">
+            <span class="size-chip">8×16" (57%)</span>
+            <span class="size-chip">6×14" (36%)</span>
+            <span class="size-chip">12×20" (7%)</span>
+          </div>
+        </div>
+
+        <div style="background:#ffffff;border:1px solid #bae6fd;border-top:3.5px solid #0284c7;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <strong style="font-size:13px;color:#0369a1;">🍜 2. ถุงร้อน–เย็น <a class="ref-ico" href="https://www.pcd.go.th/" target="_blank" rel="noopener" title="ที่มา: แผนปฏิบัติการขยะพลาสติกระยะที่ 2 (2566–2570) คพ. — กลุ่มฟิล์มชั้นเดียวปนเปื้อนอาหาร">↗</a></strong>
+            <span style="font-size:14px;font-weight:700;color:#0284c7;">26%</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">~1.4 ตัน/วัน • กลุ่มฟิล์มชั้นเดียวปนเปื้อนอาหาร (แกง ก๋วยเตี๋ยว น้ำจิ้ม เดลิเวอรี่รอบ ม.อ. และโรงช้าง ม.อ.) รีไซเคิลไม่ได้</div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink);margin-top:2px;">📏 ขนาดที่ใช้จริง:</div>
+          <div class="chip-row" style="margin-top:0;">
+            <span class="size-chip">4×7" / 5×8"</span>
+            <span class="size-chip">6×9" (แกง)</span>
+            <span class="size-chip">7×11"</span>
+          </div>
+        </div>
+
+        <div style="background:#ffffff;border:1px solid #fde68a;border-top:3.5px solid #d97706;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <strong style="font-size:13px;color:#92400e;">🖤 3. ถุงขยะ/รองถัง <a class="ref-ico" href="https://www.gprocurement.go.th/" target="_blank" rel="noopener" title="ที่มา: e-GP รพ.หาดใหญ่ 1.815 ลบ./ปี + รพ.มอ. 602k + วิจัยพฤติกรรมมัดขยะใส่ถุงริมทางหาดใหญ่">↗</a></strong>
+            <span style="font-size:14px;font-weight:700;color:#b45309;">18%</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">~1.0 ตัน/วัน • รพ.มอ. (844+ เตียง), ม.อ., โรงแรม, แม็คโคร และครัวเรือนหาดใหญ่ที่นิยมมัดขยะใส่ถุงวางริมทาง ⭐ เป้า B2B</div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink);margin-top:2px;">📏 ขนาดที่ใช้จริง:</div>
+          <div class="chip-row" style="margin-top:0;">
+            <span class="size-chip">30×34"/40" (65%)</span>
+            <span class="size-chip">36×45" (21%)</span>
+            <span class="size-chip">24×28" / 18×20"</span>
+          </div>
+        </div>
+
+        <div style="background:#ffffff;border:1px solid #ddd6fe;border-top:3.5px solid #7c3aed;border-radius:11px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <strong style="font-size:13px;color:#6d28d9;">🧋 4. ถุงแก้ว/ม้วนปรุ <a class="ref-ico" href="Khohong_PBAT_Project_Overview.html" title="ที่มา: Key Summary _ แผนปฏิบัติการ_WS1n.xlsx — CP Axtra ถุงม้วนปรุ 2,800 ตัน/ปี + True Coffee 600k บ./ปี">↗</a></strong>
+            <span style="font-size:14px;font-weight:700;color:#7c3aed;">8%</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);">~0.4 ตัน/วัน • ร้านชากาแฟหน้า ม.อ. และโซนผักผลไม้แม็คโคร/โลตัส (เชื่อมดีลใหญ่ CP Axtra 2,800 ตัน/ปี &amp; True Coffee)</div>
+          <div style="font-size:11px;font-weight:600;color:var(--ink);margin-top:2px;">📏 ขนาดที่ใช้จริง:</div>
+          <div class="chip-row" style="margin-top:0;">
+            <span class="size-chip">ถุงแก้ว 16–22 oz</span>
+            <span class="size-chip">ม้วนปรุ 8×12" / 10×15"</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Explicit Research Sources Strip for Step 3.2 -->
+      <div style="background:#f8faf9;border:1px dashed #b7d7c3;border-radius:9px;padding:8px 12px;font-size:11.2px;color:#365042;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <strong>📚 ที่มาข้อมูลสัดส่วน &amp; พฤติกรรมใช้ถุง:</strong>
+        <a href="https://www.pcd.go.th/" target="_blank" rel="noopener">🔗 แผนขยะพลาสติก ระยะที่ 2 (คพ.) ↗</a>
+        <a href="https://www.tei.or.th/" target="_blank" rel="noopener">🔗 สถาบันสิ่งแวดล้อมไทย (TEI) ↗</a>
+        <a href="https://epo13.pcd.go.th/th/news/detail/20820" target="_blank" rel="noopener">🔗 สคพ.13 (ฐาน 45,000 ล้านใบ/ปี) ↗</a>
+        <a href="https://psub.psu.ac.th/?p=16476" target="_blank" rel="noopener">🔗 ผลชั่งขยะ PSU Bazaar (ม.อ.) ↗</a>
+        <span style="color:var(--muted);">• สัดส่วน % รายประเภทในคอหงส์เป็นการเทียบสัดส่วนโครงสร้างขยะเมือง ม.อ./คพ. (รอยืนยันสัดส่วนจริงจากลงพื้นที่ 25–27 ธ.ค.)</span>
+      </div>
+    </article>
+
+    <!-- STEP 3.3: DETAILED CHANNEL & BRAND COMPARISON TABLE WITH LOGOS + UNIT TOGGLE (ใบ / กก.) -->
+    <article class="card" id="priceCard" style="margin-bottom:14px;border:1.5px solid #86efac;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🧮 ตารางเทียบปริมาณใช้ &amp; ราคาถุงแยกตามช่องทาง (ตลาดสด • Makro • Lotus's vs CPPC PBAT) <a class="ref-ico" href="ข้อมูลถุงขยะ.xlsx" title="เปิดไฟล์ ข้อมูลถุงขยะ.xlsx จากน้องเป้">↗</a></div>
+          <div class="card-sub">แยกคอลัมน์ราคาแต่ละเจ้าให้เทียบกันแบบชัดๆ — กดสลับหน่วย <strong>บาท/ใบ</strong> หรือ <strong>บาท/กก.</strong> ได้ทันทีที่ปุ่มด้านขวา</div>
+        </div>
+        <div class="unit-toggle" role="group" aria-label="สลับหน่วยราคา">
+          <button type="button" class="ut-btn active" id="ut-pc" onclick="setPriceUnit('pc')">🏷️ บาท / ใบ</button>
+          <button type="button" class="ut-btn" id="ut-kg" onclick="setPriceUnit('kg')">⚖️ บาท / กก.</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="price-tbl">
+          <colgroup>
+            <col style="width:17%;">
+            <col style="width:15%;">
+            <col style="width:10.5%;">
+            <col style="width:10.5%;">
+            <col style="width:10.5%;">
+            <col style="width:10.5%;">
+            <col style="width:10.5%;">
+            <col style="width:15.5%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th rowspan="2">ประเภท &amp; ขนาดถุง</th>
+              <th rowspan="2">📊 ปริมาณใช้คอหงส์<br><span style="font-weight:400;font-size:10px;"><span class="u-pc">(ประมาณการ ใบ/เดือน)</span><span class="u-kg">(ประมาณการ กก./เดือน)</span></span></th>
+              <th colspan="3" class="num" style="background:#f8fafc;border-bottom:2px solid #cbd5e1;color:#334155;">ราคาถุงพลาสติก PE เดิมในตลาด (<span class="u-pc">บาท/ใบ</span><span class="u-kg">บาท/กก.</span>)</th>
+              <th colspan="2" class="num" style="background:#dcfce7;border-bottom:2px solid #86efac;color:#14532d;">
+                <span style="display:inline-flex;align-items:center;gap:5px;vertical-align:middle;justify-content:center;">
+                  <svg viewBox="0 0 64 24" width="46" height="18" aria-label="CPPC"><rect width="64" height="24" rx="6" fill="#15803d"/><text x="32" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" font-family="sans-serif">CPPC</text></svg>
+                  ราคา PBAT เครือ CP
+                </span>
+              </th>
+              <th rowspan="2">💡 ส่วนต่าง CP เทียบห้าง</th>
+            </tr>
+            <tr>
+              <th class="num" style="background:#f8fafc;">
+                <div style="font-size:11px;font-weight:700;color:#334155;">🏪 ขายส่ง/ตลาด</div>
+                <div style="font-size:9.5px;font-weight:400;color:#64748b;">กรมการค้าภายใน</div>
+              </th>
+              <th class="num" style="background:#fff1f2;">
+                <svg viewBox="0 0 74 22" width="66" height="20" aria-label="Makro"><rect width="74" height="22" rx="5" fill="#e11d48"/><text x="37" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff" font-family="sans-serif" letter-spacing="0.5">makro</text></svg>
+              </th>
+              <th class="num" style="background:#f0fdfa;">
+                <svg viewBox="0 0 78 22" width="70" height="20" aria-label="Lotus's"><rect width="78" height="22" rx="5" fill="#00a99d"/><circle cx="11" cy="11" r="4" fill="#facc15"/><text x="45" y="15" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff" font-family="sans-serif">Lotus's</text></svg>
+              </th>
+              <th class="num" style="background:#ecfdf5;color:#14532d;">
+                <div style="font-size:11px;font-weight:700;">เรตส่ง 107 บ./กก.</div>
+                <div style="font-size:9.5px;font-weight:500;">(รวม VAT 7%)</div>
+              </th>
+              <th class="num" style="background:#f0fdf4;color:#166534;">
+                <div style="font-size:11px;font-weight:700;">เรตปลีก 160 บ./กก.</div>
+                <div style="font-size:9.5px;font-weight:500;">(ออนไลน์/ปลีก)</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Group 1: Trash Bags -->
+            <tr>
+              <td colspan="8" style="background:linear-gradient(90deg,#14532d 0%,#15803d 100%);color:#ffffff;font-weight:700;font-size:12.6px;padding:9px 14px;border-left:5px solid #4ade80;">🖤 กลุ่มที่ 1: ถุงขยะ / ถุงรองถังเศษอาหาร (หนา 40 ไมครอน แพ็ก 1 กก. — ข้อมูลราคาจริงจาก CPPC)</td>
+            </tr>
+            <tr style="background:#f0fdf4;">
+              <th>🖤 ถุงขยะดำ 30×34" / 30×40" ⭐ <a class="ref-ico" href="ข้อมูลถุงขยะ.xlsx" title="ที่มา: ข้อมูลถุงขยะ.xlsx + Makro PRO / Lotus's">↗</a><span class="row-sub">ถัง 50–60 ลิตร • 15 ใบ/กก. (หนา 40µm)</span></th>
+              <td>
+                <strong style="color:#0369a1;"><span class="u-pc">~14,500–22,000 ใบ/ด.</span><span class="u-kg">~1,000–1,500 กก./ด.</span></strong>
+                <span class="row-sub">ตลาด/โรงช้าง 60% • รพ./รร. 40%</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~2.70–4.00 บ./ใบ</span><span class="u-kg">40–60 บ./กก.</span></strong>
+                <span class="row-sub"><span class="u-pc">กลาง 40 บ./กก.</span><span class="u-kg">กลาง 40 บ./กก.</span></span>
+              </td>
+              <td class="num">
+                <strong style="color:#be123c;"><span class="u-pc">5.27 บ./ใบ</span><span class="u-kg">79.05 บ./กก.</span></strong>
+                <span class="row-sub"><span class="u-pc">รุ่นหนา 15 ใบ • Savepak 24 ใบ: 2.88–3.21 บ.</span><span class="u-kg">รุ่นหนา 15 ใบ • Savepak 69–77 บ./กก.</span> <a class="ref-ico" href="https://www.makro.pro/" target="_blank" rel="noopener" title="ที่มา: ข้อมูลถุงขยะ.xlsx & Makro PRO (Savepak 69–77 บ./24 ใบ)">↗</a></span>
+              </td>
+              <td class="num">
+                <strong style="color:#0f766e;"><span class="u-pc">3.00–3.50 บ./ใบ</span><span class="u-kg">72–84 บ./กก.</span></strong>
+                <span class="row-sub">Aro 72 บ./Savepak 84 บ. (24 ใบ) <a class="ref-ico" href="https://www.lotuss.com/" target="_blank" rel="noopener" title="ที่มา: Lotus's Online (Aro 1 กก. 24 ใบ 72 บ. / Savepak 24 ใบ 84 บ.)">↗</a></span>
+              </td>
+              <td class="num" style="background:#dcfce7;">
+                <strong style="color:#14532d;font-size:13.5px;"><span class="u-pc">7.13 บ./ใบ</span><span class="u-kg">107 บ./กก.</span></strong>
+                <span class="row-sub"><span class="u-pc">(ก่อน VAT 6.67)</span><span class="u-kg">(ก่อน VAT 100)</span></span>
+              </td>
+              <td class="num"><strong><span class="u-pc">10.67 บ./ใบ</span><span class="u-kg">160 บ./กก.</span></strong></td>
+              <td>
+                <strong style="color:#15803d;"><span class="u-pc">🔥 +1.86 บ./ใบ (+35%)</span><span class="u-kg">🔥 +27.95 บ./กก. (+35%)</span></strong>
+                <span class="row-sub">เทียบ Makro 40µm ปิด B2B ง่ายสุด!</span>
+              </td>
+            </tr>
+            <tr>
+              <th>🖤🤍 ถุงขยะ 24×28" (ดำ/ขาว) <a class="ref-ico" href="ข้อมูลถุงขยะ.xlsx" title="ที่มา: ข้อมูลถุงขยะ.xlsx">↗</a><span class="row-sub">ถัง 25–30 ลิตร • 22 ใบ/กก.</span></th>
+              <td>
+                <strong style="color:#0369a1;"><span class="u-pc">~2,200–3,500 ใบ/ด.</span><span class="u-kg">~100–160 กก./ด.</span></strong>
+                <span class="row-sub">โรงแรม • ออฟฟิศ/หอพัก</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~1.80–2.50 บ./ใบ</span><span class="u-kg">40–55 บ./กก.</span></strong>
+                <span class="row-sub">กลาง 40 บ./กก.</span>
+              </td>
+              <td class="num"><strong><span class="u-pc">1.70 บ./ใบ</span><span class="u-kg">~37.4 บ./กก.</span></strong></td>
+              <td class="num"><strong><span class="u-pc">2.07 บ./ใบ</span><span class="u-kg">~45.5 บ./กก.</span></strong></td>
+              <td class="num" style="background:#f0fdf4;">
+                <strong style="color:#15803d;"><span class="u-pc">4.86 บ./ใบ</span><span class="u-kg">107 บ./กก.</span></strong>
+                <span class="row-sub"><span class="u-pc">(ก่อน VAT 4.55)</span><span class="u-kg">(ก่อน VAT 100)</span></span>
+              </td>
+              <td class="num"><strong><span class="u-pc">7.27 บ./ใบ</span><span class="u-kg">160 บ./กก.</span></strong></td>
+              <td>
+                <strong><span class="u-pc">+2.79 ถึง +3.16 บ./ใบ</span><span class="u-kg">+61.5 ถึง +69.6 บ./กก.</span></strong>
+                <span class="row-sub">(~2.4–2.9× เทียบห้าง)</span>
+              </td>
+            </tr>
+            <tr>
+              <th>🖤🤍 ถุงขยะ 18×20" (ดำ/ขาว) <a class="ref-ico" href="ข้อมูลถุงขยะ.xlsx" title="ที่มา: ข้อมูลถุงขยะ.xlsx">↗</a><span class="row-sub">ถังเล็กห้องพัก • 41 ใบ/กก.</span></th>
+              <td>
+                <strong style="color:#0369a1;"><span class="u-pc">~800–1,500 ใบ/ด.</span><span class="u-kg">~20–40 กก./ด.</span></strong>
+                <span class="row-sub">ห้องพัก รร. • ห้องตรวจ รพ.</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~1.00–1.50 บ./ใบ</span><span class="u-kg">40–60 บ./กก.</span></strong>
+                <span class="row-sub">กลาง 40 บ./กก.</span>
+              </td>
+              <td class="num"><strong><span class="u-pc">1.00 บ./ใบ</span><span class="u-kg">~41.0 บ./กก.</span></strong><span class="row-sub">(สีขาว)</span></td>
+              <td class="num"><strong><span class="u-pc">0.97 บ./ใบ</span><span class="u-kg">~39.8 บ./กก.</span></strong><span class="row-sub">(สีดำ)</span></td>
+              <td class="num" style="background:#f0fdf4;">
+                <strong style="color:#15803d;"><span class="u-pc">2.61 บ./ใบ</span><span class="u-kg">107 บ./กก.</span></strong>
+                <span class="row-sub"><span class="u-pc">(ก่อน VAT 2.44)</span><span class="u-kg">(ก่อน VAT 100)</span></span>
+              </td>
+              <td class="num"><strong><span class="u-pc">3.90 บ./ใบ</span><span class="u-kg">160 บ./กก.</span></strong></td>
+              <td>
+                <strong><span class="u-pc">+1.61 ถึง +1.64 บ./ใบ</span><span class="u-kg">+66.0 ถึง +67.2 บ./กก.</span></strong>
+                <span class="row-sub">(~2.6× เทียบห้าง)</span>
+              </td>
+            </tr>
+
+            <!-- Group 2: Carrier & Food Bags -->
+            <tr>
+              <td colspan="8" style="background:linear-gradient(90deg,#0369a1 0%,#0284c7 100%);color:#ffffff;font-weight:700;font-size:12.6px;padding:9px 14px;border-left:5px solid #7dd3fc;">🛍️ กลุ่มที่ 2: ถุงหูหิ้ว &amp; ถุงร้อน–เย็นตลาดสด (คอหงส์ใช้รวม ~660k–930k ใบ/ด. หรือ ~3.5–5.0 ตัน/ด. • ราคา CPPC รอข้อมูล)</td>
+            </tr>
+            <tr>
+              <th>🛍️ ถุงหูหิ้ว 8×16 นิ้ว ⭐<span class="row-sub">ไซส์หลักกับข้าว • ~136–208 ใบ/กก.</span></th>
+              <td>
+                <strong style="color:#0369a1;"><span class="u-pc">~375,000–530,000 ใบ/ด.</span><span class="u-kg">~2,100–3,000 กก./ด.</span></strong>
+                <span class="row-sub">57% ของ 6 ตลาดนัดคอหงส์</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.25–0.35 บ./ใบ</span><span class="u-kg">45 บ./กก.</span></strong>
+                <span class="row-sub">กรมการค้าฯ</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.60–0.85 บ./ใบ</span><span class="u-kg">120 บ./กก.</span></strong>
+                <span class="row-sub">ฮีโร่ 60 บ./500ก. <a class="ref-ico" href="https://www.makro.pro/" target="_blank" rel="noopener" title="ที่มา: Makro PRO — ฮีโร่ ถุงหูหิ้วใส LL 8×16 นิ้ว 500 กรัม ราคา 60 บาท">↗</a></span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.45–0.65 บ./ใบ</span><span class="u-kg">60–120 บ./กก.</span></strong>
+                <span class="row-sub">ปลีก/แพ็ก</span>
+              </td>
+              <td class="num" style="background:#f8faf9;"><span class="st-wait">รอข้อมูล</span></td>
+              <td class="num"><span class="st-wait">รอข้อมูล</span></td>
+              <td>ไซส์ขายดี #1 ตลาดนัด — รอราคา CPPC</td>
+            </tr>
+            <tr>
+              <th>🛍️ ถุงหูหิ้ว 6×14 นิ้ว<span class="row-sub">ขนม/ผักถุงเล็ก • ~260–300 ใบ/กก.</span></th>
+              <td>
+                <strong style="color:#0369a1;"><span class="u-pc">~240,000–340,000 ใบ/ด.</span><span class="u-kg">~900–1,300 กก./ด.</span></strong>
+                <span class="row-sub">36% ของ 6 ตลาดนัดคอหงส์</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.15–0.20 บ./ใบ</span><span class="u-kg">45 บ./กก.</span></strong>
+                <span class="row-sub">กรมการค้าฯ</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.35–0.50 บ./ใบ</span><span class="u-kg">120 บ./กก.</span></strong>
+                <span class="row-sub">ฮีโร่ 60 บ./500ก. <a class="ref-ico" href="https://www.makro.pro/" target="_blank" rel="noopener" title="ที่มา: Makro PRO — ฮีโร่ ถุงหูหิ้วใส LL 6×14 นิ้ว 500 กรัม ราคา 60 บาท">↗</a></span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.25–0.35 บ./ใบ</span><span class="u-kg">60–120 บ./กก.</span></strong>
+                <span class="row-sub">ปลีก/แพ็ก</span>
+              </td>
+              <td class="num" style="background:#f8faf9;"><span class="st-wait">รอข้อมูล</span></td>
+              <td class="num"><span class="st-wait">รอข้อมูล</span></td>
+              <td>ต้องใช้ Subsidy ร่วมเทศบาลช่วงนำร่อง</td>
+            </tr>
+            <tr>
+              <th>🛍️ ถุงหูหิ้ว 12×20" &amp; ร้อน–เย็น<span class="row-sub">ของชิ้นใหญ่ / ถุงแกง / ถุงแก้ว</span></th>
+              <td>
+                <strong style="color:#0369a1;"><span class="u-pc">~45,000–60,000 ใบ/ด.</span><span class="u-kg">~450–650 กก./ด.</span></strong>
+                <span class="row-sub">7% ตลาดเกษตร/ร้านผักสด</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.45–0.75 บ./ใบ</span><span class="u-kg">42–45 บ./กก.</span></strong>
+                <span class="row-sub">ร้อน-เย็น 42</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.60–1.10 บ./ใบ</span><span class="u-kg">60–130 บ./กก.</span></strong>
+                <span class="row-sub">ปลีก/แพ็ก</span>
+              </td>
+              <td class="num">
+                <strong><span class="u-pc">~0.60–1.10 บ./ใบ</span><span class="u-kg">60–130 บ./กก.</span></strong>
+                <span class="row-sub">ปลีก/แพ็ก</span>
+              </td>
+              <td class="num" style="background:#f8faf9;"><span class="st-wait">รอข้อมูล</span></td>
+              <td class="num"><span class="st-wait">รอข้อมูล</span></td>
+              <td>เน้นจุดขายเหนียว + ต่อยอดถุงแก้ว</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 45B Bag Channel Breakdown Bar -->
+      <div style="background:#f8faf9;border:1px solid #dfe7e2;border-radius:10px;padding:12px 14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <strong style="font-size:12.5px;color:var(--ink);">🛍️ ปริมาณการใช้ถุงหูหิ้วของไทยแยกตามช่องทาง (ฐาน 45,000 ล้านใบ/ปี · คพ. &amp; สถาบันพลาสติก) <a class="ref-ico" href="https://epo13.pcd.go.th/th/news/detail/20820" target="_blank" rel="noopener" title="ที่มา: สคพ.13 / คพ. และสถาบันพลาสติก">↗</a></strong>
+          <span style="font-size:11.5px;font-weight:700;color:#15803d;">ตลาดสด + ร้านโชว์ห่วย รวมกันสูงถึง 70% (31,500 ล้านใบ/ปี)</span>
+        </div>
+        <div class="stack-bar" style="height:16px;">
+          <div style="width:40%;background:#15803d;" title="ตลาดสด/แผงลอย 40% (~18,000 ล้านใบ/ปี)"></div>
+          <div style="width:30%;background:#0284c7;" title="ร้านขายของชำ/โชว์ห่วย 30% (~13,500 ล้านใบ/ปี)"></div>
+          <div style="width:30%;background:#f59e0b;" title="ห้างสรรพสินค้า/ร้านสะดวกซื้อ 30% (~13,500 ล้านใบ/ปี)"></div>
+        </div>
+        <div class="stack-legend" style="margin-top:6px;">
+          <span><i class="dot" style="background:#15803d"></i><strong>ตลาดสด &amp; แผงลอย 40%</strong> (~18,000 ล้านใบ/ปี)</span>
+          <span><i class="dot" style="background:#0284c7"></i><strong>ร้านของชำ / โชว์ห่วย 30%</strong> (~13,500 ล้านใบ/ปี)</span>
+          <span><i class="dot" style="background:#f59e0b"></i><strong>ห้างฯ &amp; ร้านสะดวกซื้อ 30%</strong> (~13,500 ล้านใบ/ปี)</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 4: PUBLIC PROCUREMENT BUDGETS + TARGET MARKETS -->
+    <div class="sec-head">
+      <div class="sec-title">🏛️ 4. งบจัดซื้อจัดจ้างจัดการขยะในพื้นที่ (e-GP) &amp; บริบทตลาดเป้าหมาย</div>
+      <div class="sec-note">ข้อมูลประกาศจัดซื้อจัดจ้างภาครัฐและข้อมูลตลาดในเขต ต.คอหงส์ อ.หาดใหญ่</div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-head">
+        <div>
+          <div class="card-title">งบจัดซื้อจัดจ้างงานขยะ &amp; ถุงพลาสติกของหน่วยงานรัฐในหาดใหญ่–คอหงส์</div>
+          <div class="card-sub">ใช้ประกอบการวางแผนเสนอ Subsidy กับเทศบาลเมืองคอหงส์ และเสนอขาย B2B กับ รพ./ม.อ.</div>
+        </div>
+        <a class="src-link" href="https://www.gprocurement.go.th/" target="_blank" rel="noopener">🔗 ระบบ e-GP กรมบัญชีกลาง ↗</a>
+      </div>
+      <div class="hbar-list">
+        <div class="hbar-item">
+          <div class="hbar-top">
+            <span class="hbar-name">🏛️ เทศบาลเมืองคอหงส์ — โครงการบริหารจัดการเก็บขนขยะมูลฝอย (e-bidding) <a class="ref-ico" href="https://www.gprocurement.go.th/" target="_blank" rel="noopener" title="ที่มา: ประกาศ e-bidding ระบบ e-GP กรมบัญชีกลาง">↗</a></span>
+            <span class="hbar-val" style="color:#b45309;">92,507,806 บาท</span>
+          </div>
+          <div class="hbar-track"><div class="hbar-fill amber" style="width:100%"></div></div>
+        </div>
+        <div class="hbar-item">
+          <div class="hbar-top">
+            <span class="hbar-name">🏥 โรงพยาบาลหาดใหญ่ — ประกวดราคาจ้างเหมากำจัดขยะติดเชื้อ <a class="ref-ico" href="https://www.hatyaihospital.go.th/" target="_blank" rel="noopener" title="ที่มา: ประกาศจัดซื้อจัดจ้าง รพ.หาดใหญ่">↗</a></span>
+            <span class="hbar-val">1,815,000 บาท</span>
+          </div>
+          <div class="hbar-track"><div class="hbar-fill purple" style="width:28%"></div></div>
+        </div>
+        <div class="hbar-item">
+          <div class="hbar-top">
+            <span class="hbar-name">🎓 ม.อ. วิทยาเขตหาดใหญ่ — จ้างเหมาเอกชนเก็บขยะระบบรวม <a class="ref-ico" href="https://www.psu.ac.th/" target="_blank" rel="noopener" title="ที่มา: ประกาศจัดซื้อจัดจ้าง ม.อ. หาดใหญ่">↗</a></span>
+            <span class="hbar-val">865,456 บาท</span>
+          </div>
+          <div class="hbar-track"><div class="hbar-fill sky" style="width:18%"></div></div>
+        </div>
+        <div class="hbar-item">
+          <div class="hbar-top">
+            <span class="hbar-name">🏥 คณะแพทยศาสตร์ ม.อ. (รพ.มอ.) — จ้างขนย้ายขยะ 12 เดือน + ซื้อถุงทนความร้อน 35×80" (4,000 ใบ) <a class="ref-ico" href="https://med.psu.ac.th/" target="_blank" rel="noopener" title="ที่มา: ประกาศจัดซื้อจัดจ้าง คณะแพทยศาสตร์ ม.อ.">↗</a></span>
+            <span class="hbar-val">602,356 บาท</span>
+          </div>
+          <div class="hbar-track"><div class="hbar-fill" style="width:14%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="spot-grid">
+      <div class="spot-card">
+        <strong>🌿 หลาดสายเตราะ บ้านในไร่</strong>
+        <div class="spot-metric">ตลาดนำร่อง 24 ม.ค.</div>
+        <div class="spot-desc">เทศบาลเมืองคอหงส์ดำเนินงาน (Green Market) เปิดอาทิตย์ 06.00–10.00 น. มีร้านใช้บรรจุภัณฑ์ธรรมชาติอยู่แล้ว</div>
+        <a class="src-link" href="https://psub.psu.ac.th/?p=12212" target="_blank" rel="noopener">PSU Broadcast ↗</a>
+      </div>
+      <div class="spot-card">
+        <strong>🥬 ตลาดเกษตร ม.อ.</strong>
+        <div class="spot-metric">&gt; 50 ร้านค้า/แผง</div>
+        <div class="spot-desc">ตลาดต้องชม (กรมการค้าภายใน) เปิด จ./พ./ศ. 14:30–19:30 น. กลุ่มลูกค้าและแม่ค้ารักษ์โลกสูง</div>
+        <a class="src-link" href="https://www.dit.go.th/th/market/2383/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%83%E0%B8%95/%E0%B8%AA%E0%B8%87%E0%B8%82%E0%B8%A5%E0%B8%B2/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A9%E0%B8%95%E0%B8%A3-%E0%B8%A1%E0%B8%AD/" target="_blank" rel="noopener">กรมการค้าภายใน ↗</a>
+      </div>
+      <div class="spot-card">
+        <strong>🍜 Greenway Food Station</strong>
+        <div class="spot-metric">~70 ร้านอาหาร</div>
+        <div class="spot-desc">ข้อมูลฐานปี 2561 (Wongnai) โซนอาหารขนาดใหญ่ใน ต.คอหงส์ ใช้ถุงหูหิ้วและถุงรองถังปริมาณสูง</div>
+        <a class="src-link" href="https://www.wongnai.com/articles/greenway-food-station-hatyai" target="_blank" rel="noopener">ดูแหล่งอ้างอิง ↗</a>
+      </div>
+      <div class="spot-card">
+        <strong>🐘 ศูนย์อาหารโรงช้าง ม.อ.</strong>
+        <div class="spot-metric">มาตรฐาน SAN Plus</div>
+        <div class="spot-desc">ศูนย์อาหารใหญ่สุดใน ม.อ. มีระเบียบผู้เช่างดโฟม ลดถุงหูหิ้ว และมัดถุงดำส่งคอกขยะทุกวัน</div>
+        <a class="src-link" href="https://www.psu.ac.th/" target="_blank" rel="noopener">ม.สงขลานครินทร์ ↗</a>
+      </div>
+    </div>
+
+    <!-- SECTION 5: STRATEGIC ENABLERS (TOURISM/DEMAND DRIVERS + KHOHONG POLICIES + GPP/TAX) -->
+    <div class="sec-head">
+      <div class="sec-title">🚀 5. ข้อมูลหนุนการขาย B2B, นโยบายคอหงส์ &amp; มาตรฐานจัดซื้อภาครัฐ</div>
+      <div class="sec-note">ข้อมูลเสริมจาก ททท., ม.อ., เทศบาลเมืองคอหงส์, สมอ. และกรมสรรพากร สำหรับใช้นำเสนอนายกฯ และลูกค้า B2B</div>
+    </div>
+
+    <div class="grid-3">
+      <!-- ปัจจัยหนุนตลาด -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📈 ปัจจัยหนุนตลาดในหาดใหญ่–สงขลา</div>
+            <div class="card-sub">ขนาดประชากรแฝง นักท่องเที่ยว และสถาบันหลักใน ต.คอหงส์</div>
+          </div>
+          <span class="tag sky">ปัจจัยหนุนตลาด</span>
+        </div>
+        <div class="mini-pair">
+          <div class="mini-box">
+            <div class="mini-val" style="color:#0369a1;">7.18 <span style="font-size:12px;">ล้านคน-ครั้ง</span></div>
+            <div class="mini-lbl">นักท่องเที่ยวสงขลาปี 68 (โตจาก 6.99 ล้าน ปี 67) <a class="ref-ico" href="https://www.tatnewsthai.org/" target="_blank" rel="noopener" title="ที่มา: สถิติการท่องเที่ยว ททท.">↗</a></div>
+          </div>
+          <div class="mini-box">
+            <div class="mini-val">54,046 <span style="font-size:12px;">ลบ.</span></div>
+            <div class="mini-lbl">รายได้ท่องเที่ยวสงขลาปี 68 (โตจาก 50,286 ลบ.) <a class="ref-ico" href="https://www.tatnewsthai.org/" target="_blank" rel="noopener" title="ที่มา: สถิติรายได้ท่องเที่ยว ททท.">↗</a></div>
+          </div>
+          <div class="mini-box">
+            <div class="mini-val">37k–42k</div>
+            <div class="mini-lbl">นักศึกษา ม.อ. (วิทยาเขตหาดใหญ่ใหญ่สุด) <a class="ref-ico" href="https://www.psu.ac.th/" target="_blank" rel="noopener" title="ที่มา: มหาวิทยาลัยสงขลานครินทร์">↗</a></div>
+          </div>
+          <div class="mini-box">
+            <div class="mini-val" style="color:#b45309;">844–853 <span style="font-size:12px;">เตียง</span></div>
+            <div class="mini-lbl">ขนาด รพ.สงขลานครินทร์ (ใหญ่สุดในภาคใต้) <a class="ref-ico" href="https://hospital.psu.ac.th/" target="_blank" rel="noopener" title="ที่มา: โรงพยาบาลสงขลานครินทร์">↗</a></div>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>💡 มุมขาย B2B:</strong> ต.คอหงส์ไม่ได้มีแค่ประชากรทะเบียน 44,845 คน แต่มีประชากรแฝงจาก ม.อ., รพ.มอ. และนักท่องเที่ยวไนท์มาร์เก็ต/โรงแรมสูงมาก
+        </div>
+      </article>
+
+      <!-- University กรณีศึกษาจริง (Moved here next to ปัจจัยหนุนตลาด & GPP/Tax!) -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">🎓 กรณีศึกษานับถุงจริงในมหาวิทยาลัย</div>
+            <div class="card-sub">Chula Zero Waste &amp; งาน PSU Bazaar (ม.อ.) — หลักฐานหนุนการลด/เปลี่ยนถุง</div>
+          </div>
+          <span class="tag">กรณีศึกษาจริง</span>
+        </div>
+
+        <div class="hbar-list">
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">Chula · ต.ค. 59 (ก่อนเริ่มงดแจกฟรี)</span>
+              <span class="hbar-val">132,600 ใบ/ด.</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill red" style="width:100%"></div></div>
+          </div>
+          <div class="hbar-item">
+            <div class="hbar-top">
+              <span class="hbar-name">Chula · ก.พ. 60 (หลังเริ่มมาตรการ)</span>
+              <span class="hbar-val">16,700 ใบ/ด. (-87%)</span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:12.6%"></div></div>
+          </div>
+        </div>
+
+        <div style="padding-top:8px;border-top:1px solid #edf2ef;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🎓 ผลชั่งขยะจริงในงาน PSU Bazaar ม.อ. (2 วัน)</div>
+          <div class="mini-pair">
+            <div class="mini-box">
+              <div class="mini-val">114.6 <span style="font-size:12px;">กก.</span></div>
+              <div class="mini-lbl">เศษอาหารที่ชั่งได้ (เหมาะหมักคู่ PBAT)</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-val" style="color:#0284c7;">8.4 <span style="font-size:12px;">กก.</span></div>
+              <div class="mini-lbl">ถุงพลาสติกที่คัดแยกได้ในงาน</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;">
+          <a class="src-link" href="https://psub.psu.ac.th/?p=16476" target="_blank" rel="noopener">🔗 PSU Bazaar ↗</a>
+          <a class="src-link" href="https://image.mfa.go.th/mfa/0/phQBrXL4xr/migrate_directory/news-20180808-165335-452585.pdf#page=39" target="_blank" rel="noopener">🔗 Chula Zero Waste ↗</a>
+        </div>
+      </article>
+
+      <!-- Standards, GPP & Tax -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">📜 มาตรฐานจัดซื้อภาครัฐ &amp; สิทธิภาษี B2B</div>
+            <div class="card-sub">เกณฑ์ที่ รพ. / มหาวิทยาลัย / เอกชน ใช้ตัดสินใจซื้อ</div>
+          </div>
+          <span class="tag amber">GPP &amp; Tax</span>
+        </div>
+        <div class="hbar-list" style="gap:9px;">
+          <div class="mini-box" style="border-left:3px solid #15803d;">
+            <strong style="font-size:12.5px;">มอก. 17088-2555 (ISO 17088 / EN 13432) <a class="ref-ico" href="https://www.tisi.go.th/" target="_blank" rel="noopener" title="ที่มา: สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม (สมอ.)">↗</a></strong>
+            <div class="mini-lbl" style="margin-top:3px;">มาตรฐานพลาสติกสลายตัวได้ทางชีวภาพของไทย ใช้แนบ TOR ภาครัฐและป้องกันการเคลมเกินจริง</div>
+          </div>
+          <div class="mini-box" style="border-left:3px solid #7c3aed;">
+            <strong style="font-size:12.5px;">บัญชีนวัตกรรมไทย &amp; จัดซื้อสีเขียว (GPP) <a class="ref-ico" href="https://www.gprocurement.go.th/" target="_blank" rel="noopener" title="ที่มา: ระเบียบจัดซื้อจัดจ้างภาครัฐ e-GP / GPP">↗</a></strong>
+            <div class="mini-lbl" style="margin-top:3px;">สินค้าในบัญชีนวัตกรรมช่วยให้หน่วยงานรัฐ (ทม.คอหงส์ / ม.อ. / รพ.มอ.) จัดซื้อแบบคัดเลือก/เฉพาะเจาะจงได้ง่ายขึ้น</div>
+          </div>
+          <div class="mini-box" style="border-left:3px solid #d97706;">
+            <strong style="font-size:12.5px;">สิทธิภาษีหักรายจ่าย 1.25 เท่า (11 ประเภท) <a class="ref-ico" href="https://www.rd.go.th/" target="_blank" rel="noopener" title="ที่มา: มาตรการภาษี Green Tax Expense กรมสรรพากร">↗</a></strong>
+            <div class="mini-lbl" style="margin-top:3px;">ครอบคลุมถุงหูหิ้ว ถุงขยะ ฟิล์มคลุมดิน (ต้องมีใบรับรอง สศอ.) — <em>หมายเหตุ: รอบเดิมสิ้นสุด 31 ธ.ค. 67 แนะนำให้ฝ่ายบัญชี CPPC ตรวจสถานะการต่ออายุปี 68–70</em></div>
+          </div>
+        </div>
+        <a class="src-link" href="https://www.tisi.go.th/" target="_blank" rel="noopener">🔗 สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม (สมอ.) ↗</a>
+      </article>
+    </div>
+
+    <!-- EXPANDED FULL-WIDTH SECTION 5B: 5 EXISTING KHOHONG PROJECTS TO EXTEND WITH PBAT -->
+    <article class="card" style="margin-top:16px;border:1.5px solid #86efac;background:linear-gradient(135deg,#f0fdf4 0%,#ffffff 55%,#fffdf5 100%);">
+      <div class="card-head">
+        <div>
+          <div class="card-title" style="font-size:16px;color:#14532d;">🌿 แผนต่อยอด 5 โครงการเดิมของเทศบาลเมืองคอหงส์ด้วยถุง PBAT (Pitch นายกฯ 27 ธ.ค.)</div>
+          <div class="card-sub">ไม่ต้องเริ่มจากศูนย์ — ชี้ให้เห็นชัดทุกโครงการว่า <strong>เดิมทำอะไรอยู่ → ปัญหาเดิมคืออะไร → PBAT เข้าไปต่อยอดตรงไหน → นายกฯ และชุมชนได้อะไร</strong></div>
+        </div>
+        <span class="tag">5 โครงการพร้อมต่อยอด</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;">
+        <!-- Project 1 -->
+        <div style="background:#ffffff;border:1px solid #cce3d2;border-top:4px solid #15803d;border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13.5px;color:#14532d;">1) 🌱 ถังขยะเปียกลดโลกร้อน &amp; ปุ๋ยหมักเติมอากาศ</strong>
+            <span class="tag" style="font-size:10px;">ความเข้ากัน 100%</span>
+          </div>
+          <div style="font-size:11.8px;color:#2e4538;line-height:1.5;">
+            <div><strong>📌 โครงการเดิม:</strong> รณรงค์แยกขยะเปียกใน 28,719 ครัวเรือน / 30 ชุมชน และทำปุ๋ยหมักเติมอากาศร่วมกับแกนนำสุขภาพ–หมู่บ้านจัดสรร พร้อมประเมิน <strong>RE-X-RAY จังหวัดสงขลา</strong></div>
+            <div style="margin-top:4px;"><strong>⚠️ ปัญหาเดิม:</strong> ชาวบ้าน/แม่ค้าไม่อยากแกะถุงเศษอาหารที่เปื้อนเทลงถัง หรือโยนถุง PE ปนลงกองหมัก ทำให้เกิดไมโครพลาสติก</div>
+            <div style="margin-top:4px;background:#f0fdf4;border-radius:7px;padding:6px 8px;color:#14532d;"><strong>🌿 PBAT ต่อยอด:</strong> ใช้ถุง PBAT ใส่เศษอาหารแล้ว <strong>หมักลงถังขยะเปียก/กองปุ๋ยเติมอากาศได้ทั้งถุง</strong> ไม่ต้องแกะแยก ได้ปุ๋ยหมักสะอาดจริง</div>
+            <div style="margin-top:4px;"><strong>🎯 ผลลัพธ์นายกฯ:</strong> ผ่านเกณฑ์ RE-X-RAY เต็ม 100% + ลดน้ำหนักขยะเปียกที่ต้องจ่ายค่าส่งเข้า Cluster บ้านพรุ</div>
+          </div>
+          <div style="margin-top:auto;padding-top:6px;border-top:1px dashed #d8e6dd;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="src-link" href="https://www.khohongcity.go.th/news/detail/261637" target="_blank" rel="noopener">🔗 ข่าว ทม.คอหงส์ ↗</a>
+            <a class="src-link" href="https://sk-local.go.th/gallery_fb/detail/93852/data.html" target="_blank" rel="noopener">🔗 RE-X-RAY สงขลา ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div style="background:#ffffff;border:1px solid #fde68a;border-top:4px solid #d97706;border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13.5px;color:#92400e;">2) 🛒 หลาดสายเตราะ (ม.8) &amp; ตลาดยิ้มสุข Green Market</strong>
+            <span class="tag amber" style="font-size:10px;">⭐ จุดเปิดตัว 24 ม.ค.</span>
+          </div>
+          <div style="font-size:11.8px;color:#2e4538;line-height:1.5;">
+            <div><strong>📌 โครงการเดิม:</strong> ตลาดชุมชนวันอาทิตย์ที่ ทม.คอหงส์ผลักดันเศรษฐกิจชุมชน ท่องเที่ยววิถีธรรมชาติ และอาหารปลอดภัย (เชื่อมตลาดเกษตรอินทรีย์/ตลาดยิ้มสุข)</div>
+            <div style="margin-top:4px;"><strong>⚠️ ปัญหาเดิม:</strong> ร้านค้า ~35 ร้านยังใช้ถุงหูหิ้ว PE 6×14" และ 8×16" ปะปน ทำให้คอนเซ็ปต์ "ตลาดสีเขียว" ยังไม่ครบทุกขั้นตอน</div>
+            <div style="margin-top:4px;background:#fffbeb;border-radius:7px;padding:6px 8px;color:#78350f;"><strong>🌿 PBAT ต่อยอด:</strong> ทำ <strong>"หลาดสายเตราะโมเดล"</strong> ใช้ถุงหูหิ้ว PBAT พิมพ์โลโก้เทศบาล + ตั้งบูธแยกขยะ 3 สถานี เก็บเศษอาหาร+ถุง PBAT เข้าบ่อหมัก</div>
+            <div style="margin-top:4px;"><strong>🎯 ผลลัพธ์นายกฯ:</strong> ได้ต้นแบบ Zero-Plastic Market แห่งแรกของหาดใหญ่ ใช้ประชาสัมพันธ์และขยายผลสู่ตลาดกรีนเวย์/ศรีตรัง</div>
+          </div>
+          <div style="margin-top:auto;padding-top:6px;border-top:1px dashed #e6dec5;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="src-link" href="https://psub.psu.ac.th/?p=12212" target="_blank" rel="noopener">🔗 PSU Broadcast หลาดสายเตราะ ↗</a>
+            <a class="src-link" href="Khohong_PBAT_Immersive_Timeline.html">✨ ดูแผนวันเปิดตัว 24 ม.ค. ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div style="background:#ffffff;border:1px solid #bae6fd;border-top:4px solid #0284c7;border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13.5px;color:#0369a1;">3) ♻️ ธนาคารขยะรีไซเคิล (MOI Waste Bank) &amp; ขยะแลกไข่</strong>
+            <span class="tag sky" style="font-size:10px;">กลไก Subsidy</span>
+          </div>
+          <div style="font-size:11.8px;color:#2e4538;line-height:1.5;">
+            <div><strong>📌 โครงการเดิม:</strong> เปิดห้องรับฝาก/รับซื้อขยะรีไซเคิล 09.30–15.00 น. (ขวด PET, แก้ว, กล่องนม, กระป๋อง, ลัง) + กิจกรรมขยะรีไซเคิลแลกไข่ และขยะพิษแลกไข่</div>
+            <div style="margin-top:4px;"><strong>⚠️ ปัญหาเดิม:</strong> รับได้เฉพาะขยะแห้งสะอาด ถุงพลาสติกเปื้อนอาหารขายไม่ได้ และแม่ค้ากังวลเรื่องราคาถุง PBAT สูงกว่า PE</div>
+            <div style="margin-top:4px;background:#f0f9ff;border-radius:7px;padding:6px 8px;color:#0c4a6e;"><strong>🌿 PBAT ต่อยอด:</strong> เพิ่มสิทธิ์ <strong>"ฝากขยะรีไซเคิล = แลกคูปองส่วนลด/รับฟรีถุง PBAT"</strong> ช่วยลดภาระราคาช่วงนำร่องแบบ Win-Win</div>
+            <div style="margin-top:4px;"><strong>🎯 ผลลัพธ์นายกฯ:</strong> ยอดสมาชิกธนาคารขยะเพิ่ม + สร้างเศรษฐกิจหมุนเวียน (เศรษฐกิจหมุนเวียน) ที่ชาวบ้านได้ประโยชน์จริง</div>
+          </div>
+          <div style="margin-top:auto;padding-top:6px;border-top:1px dashed #cde3ef;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="src-link" href="https://www.khohongcity.go.th/news/detail/380206" target="_blank" rel="noopener">🔗 ห้องธนาคารขยะ ↗</a>
+            <a class="src-link" href="https://www.khohongcity.go.th/news/detail/356072/data.html" target="_blank" rel="noopener">🔗 ประกาศรับฝาก ↗</a>
+            <a class="src-link" href="https://khohongcity.go.th/news/detail/155454" target="_blank" rel="noopener">🔗 ขยะแลกไข่ ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div style="background:#ffffff;border:1px solid #ddd6fe;border-top:4px solid #7c3aed;border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13.5px;color:#6d28d9;">4) 🌍 คาร์บอนเครดิต อปท. (Standard T-VER · อบก./สถ.)</strong>
+            <span class="tag" style="background:#ede9fe;color:#6d28d9;font-size:10px;">รายได้คืนชุมชน</span>
+          </div>
+          <div style="font-size:11.8px;color:#2e4538;line-height:1.5;">
+            <div><strong>📌 โครงการเดิม:</strong> สถ. และ อบก. ขึ้นทะเบียนถังขยะเปียกลดโลกร้อนครบ 76 จังหวัด (ก.ค. 62–มิ.ย. 69) ศักยภาพลดก๊าซ ~492,212 tCO2eq/ปี ซื้อขายนำร่อง ~100–260 บ./ตัน CO2</div>
+            <div style="margin-top:4px;"><strong>⚠️ ปัญหาเดิม:</strong> การวัดและบันทึกหลักฐานปริมาณขยะเปียกที่ดึงออกจากบ่อฝังกลบจริงทำได้ยากและไม่สม่ำเสมอ</div>
+            <div style="margin-top:4px;background:#f5f3ff;border-radius:7px;padding:6px 8px;color:#4c1d95;"><strong>🌿 PBAT ต่อยอด:</strong> ชั่งน้ำหนักถุง PBAT+เศษอาหารจากตลาดนัดและโรงช้าง ม.อ. ที่ส่งหมักปุ๋ยจริง เป็นหลักฐานคำนวณ T-VER ได้แม่นยำ</div>
+            <div style="margin-top:4px;"><strong>🎯 ผลลัพธ์นายกฯ:</strong> สร้างรายได้คาร์บอนเครดิตเข้ากองทุนชุมชน + ยกระดับคอหงส์สู่เมืองคาร์บอนต่ำ (Low Carbon City)</div>
+          </div>
+          <div style="margin-top:auto;padding-top:6px;border-top:1px dashed #ddd6fe;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="src-link" href="https://cc.dla.go.th/pub/abousUs.do" target="_blank" rel="noopener">🔗 ระบบคาร์บอนเครดิต สถ. ↗</a>
+            <a class="src-link" href="https://www.tgo.or.th/2023/index.php/th/post/tgo-%E0%B8%A3%E0%B9%88%E0%B8%A7%E0%B8%A1%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%8B%E0%B8%B7%E0%B9%89%E0%B8%AD%E0%B8%82%E0%B8%B2%E0%B8%A2%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%94%E0%B8%B4%E0%B8%95-%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%96%E0%B8%B1%E0%B8%87%E0%B8%82%E0%B8%A2%E0%B8%B0%E0%B9%80%E0%B8%9B%E0%B8%B5%E0%B8%A2%E0%B8%81-%E0%B8%A5%E0%B8%94%E0%B9%82%E0%B8%A5%E0%B8%81%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%99-%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B8%B8%E0%B9%88%E0%B8%87%E0%B8%AA%E0%B8%B9%E0%B9%88%E0%B8%AA%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B8%A1%E0%B8%84%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%AD%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%B3%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%A2%E0%B8%B1%E0%B9%88%E0%B8%87%E0%B8%A2%E0%B8%B7%E0%B8%99-325" target="_blank" rel="noopener">🔗 อบก. (TGO) ↗</a>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div style="background:#ffffff;border:1px solid #a7f3d0;border-top:4px solid #0f766e;border-radius:12px;padding:14px 15px;display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:13.5px;color:#115e59;">5) 🏥 เมืองสีเขียวร่วมกับ ม.อ. &amp; รพ.สงขลานครินทร์</strong>
+            <span class="tag" style="background:#ccfbf1;color:#115e59;font-size:10px;">ลดงบ 92.51 ลบ.</span>
+          </div>
+          <div style="font-size:11.8px;color:#2e4538;line-height:1.5;">
+            <div><strong>📌 โครงการเดิม:</strong> ม.อ. เดินหน้า PSU Green Campus (ศูนย์อาหารโรงช้างมาตรฐาน SAN Plus งดโฟม) + รพ.มอ. (844+ เตียง) แยกขยะครัวขนาดใหญ่ ในเขตที่ ทม.คอหงส์ใช้งบเก็บขนขยะ <strong>92.51 ลบ.</strong></div>
+            <div style="margin-top:4px;"><strong>⚠️ ปัญหาเดิม:</strong> ถุงขยะดำ 30×34"/30×40" รองถังเศษอาหารในโรงอาหารและครัว รพ. ยังเป็น PE ต้องขนส่งทิ้งบ่อขยะรวม</div>
+            <div style="margin-top:4px;background:#f0fdfa;border-radius:7px;padding:6px 8px;color:#115e59;"><strong>🌿 PBAT ต่อยอด:</strong> เปลี่ยนใช้ถุงขยะดำ PBAT 30×34" CPPC (<strong>7.13 บ./ใบ</strong> — ต่างจาก Makro แค่ +1.86 บ.) จัดซื้อผ่านเกณฑ์ GPP/มอก. 17088</div>
+            <div style="margin-top:4px;"><strong>🎯 ผลลัพธ์นายกฯ:</strong> ลดน้ำหนักขยะเปียกในสัญญาเก็บขน 92.51 ลบ. + ได้ทีมอาจารย์ ม.อ. ร่วมเก็บข้อมูลวัดผลวิชาการให้เทศบาล</div>
+          </div>
+          <div style="margin-top:auto;padding-top:6px;border-top:1px dashed #b9e5dc;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="src-link" href="https://www.psu.ac.th/" target="_blank" rel="noopener">🔗 ม.สงขลานครินทร์ ↗</a>
+            <a class="src-link" href="https://hospital.psu.ac.th/" target="_blank" rel="noopener">🔗 รพ.สงขลานครินทร์ ↗</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- SECTION 6: 12-POINT FIELD SURVEY TABLE -->
+    <div class="sec-head" id="surveySection">
+      <div class="sec-title">📋 6. ประมาณการเบื้องต้น &amp; แผนเก็บยอดใช้ถุงรายร้านจริง 12 จุด (25–27 ธ.ค. 2569)</div>
+      <div class="sec-note">ตัวเลขสีฟ้าเป็น <strong>ประมาณการเบื้องต้นจากขนาดตลาด/จำนวนร้านและวันเปิดทำการ</strong> สำหรับใช้วางแผนผลิต — รอยืนยันตัวเลขจริงหน้างาน</div>
+    </div>
+
+    <section class="card">
+      <div class="est-summary-strip" id="estSummaryStrip">
+        <div class="est-sum-box">
+          <div class="est-sum-val">~595,000 – 848,000 ใบ/ด.</div>
+          <div class="est-sum-lbl">🛒 รวม 6 ตลาดเป้าหมาย (นำร่อง 1 + เทียบ 5) • ~3.0–4.3 ตัน/ด.</div>
+        </div>
+        <div class="est-sum-box">
+          <div class="est-sum-val">~80,000 – 114,000 ใบ/ด.</div>
+          <div class="est-sum-lbl">🏢 องค์กร B2B 4 แห่ง (โรงช้าง, รพ.มอ., แม็คโคร, Centara)</div>
+        </div>
+        <div class="est-sum-box" style="background:#f0fdf4;border-color:#bbf7d0;">
+          <div class="est-sum-val" style="color:#15803d;">~780,000 – 1,400,000+ ใบ/ด.</div>
+          <div class="est-sum-lbl" style="color:#2d4f3a;">📦 ศักยภาพช่องทางยี่ปั๊ว 2 แห่ง (ศรีตรังฯ + HA-BAG • ~7–13 ตัน/ด.)</div>
+        </div>
+      </div>
+
+      <!-- Visual Breakdown by Bag Size (Icon + Quantity + % Share + Horizontal Bar) -->
+      <div class="grid-2" id="estSizeBreakdown" style="margin:6px 0 4px;">
+        <!-- Carrier Bags by Size -->
+        <div style="background:#f8faf9;border:1px solid #dfe7e2;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #e6eee9;padding-bottom:8px;">
+            <div>
+              <strong style="font-size:13.5px;color:#14532d;">🛍️ ปริมาณถุงหูหิ้วแยกตามไซส์ (End-User)</strong>
+              <div style="font-size:11px;color:var(--muted);">รวม 6 ตลาด + โรงช้าง + แม็คโคร (~660k–930k ใบ/ด. • ไม่นับซ้ำยี่ปั๊ว)</div>
+            </div>
+            <span class="tag">100% หูหิ้ว</span>
+          </div>
+          <div class="hbar-list">
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🛍️ ไซส์ 8×16 นิ้ว <span style="font-weight:500;color:var(--muted);">(ไซส์หลักกับข้าว/ตลาดนัด)</span></span>
+                <span class="hbar-val">~375k–530k ใบ/ด. · <strong>57%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill" style="width:57%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~2.1–3.0 ตัน/ด. • สเปกหูหิ้ว CPPC: <span class="st-wait" style="font-size:10px;padding:0 6px;">รอข้อมูล</span></div>
+            </div>
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🛍️ ไซส์ 6×14 นิ้ว <span style="font-weight:500;color:var(--muted);">(ขนม/ของกินเล่น/ผักถุงเล็ก)</span></span>
+                <span class="hbar-val" style="color:#0369a1;">~240k–340k ใบ/ด. · <strong>36%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill sky" style="width:36%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~0.9–1.3 ตัน/ด. • ใช้เยอะในหลาดสายเตราะ/ตลาดศรีตรัง</div>
+            </div>
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🛍️ ไซส์ 12×20 นิ้ว <span style="font-weight:500;color:var(--muted);">(ผักผลไม้/ของชิ้นใหญ่)</span></span>
+                <span class="hbar-val" style="color:#b45309;">~45k–60k ใบ/ด. · <strong>7%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill amber" style="width:7%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~0.45–0.65 ตัน/ด. • เด่นในตลาดเกษตร ม.อ. และร้านผักสด</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trash Bags by Size -->
+        <div style="background:#f8faf9;border:1px solid #dfe7e2;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid #e6eee9;padding-bottom:8px;">
+            <div>
+              <strong style="font-size:13.5px;color:#14532d;">🖤 ปริมาณถุงขยะ/รองถังแยกตามไซส์ (End-User)</strong>
+              <div style="font-size:11px;color:var(--muted);">รวมตลาด + โรงช้าง + รพ.มอ. + แม็คโคร + รร. (~22k–34k ใบ/ด.)</div>
+            </div>
+            <span class="tag amber">100% ถุงขยะ</span>
+          </div>
+          <div class="hbar-list">
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🖤 ไซส์ 30×40" / 30×34" <span style="font-weight:500;color:var(--muted);">(ถัง 50–60 ลิตร)</span></span>
+                <span class="hbar-val" style="color:#b45309;">~14.5k–22k ใบ/ด. · <strong>65%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill amber" style="width:65%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~1.0–1.5 ตัน/ด. • ไซส์หลักของตลาด, ครัว รพ.มอ., โรงช้าง และโรงแรม</div>
+            </div>
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🖤 ไซส์ 36×45 นิ้ว <span style="font-weight:500;color:var(--muted);">(ถังใหญ่ รพ.มอ./แม็คโคร)</span></span>
+                <span class="hbar-val" style="color:#6d28d9;">~4.5k–7k ใบ/ด. · <strong>21%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill purple" style="width:21%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~0.45–0.70 ตัน/ด. • สเปก CPPC: <span class="st-wait" style="font-size:10px;padding:0 6px;">รอข้อมูล</span></div>
+            </div>
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🖤 ไซส์ 24×28 นิ้ว <span style="font-weight:500;color:var(--muted);">(ถังกลาง 25–30 ลิตร รร./ออฟฟิศ)</span></span>
+                <span class="hbar-val" style="color:#0369a1;">~2.2k–3.5k ใบ/ด. · <strong>10%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill sky" style="width:10%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~0.10–0.16 ตัน/ด. • มีสเปก CPPC ทั้งสีดำและสีขาว (22 ใบ/กก.)</div>
+            </div>
+            <div class="hbar-item">
+              <div class="hbar-top">
+                <span class="hbar-name">🖤 ไซส์ 18×20 นิ้ว <span style="font-weight:500;color:var(--muted);">(ถังเล็กห้องพัก/โต๊ะ)</span></span>
+                <span class="hbar-val">~800–1,500 ใบ/ด. · <strong>4%</strong></span>
+              </div>
+              <div class="hbar-track"><div class="hbar-fill" style="width:4%"></div></div>
+              <div class="hbar-desc">น้ำหนัก ~0.02–0.04 ตัน/ด. • มีสเปก CPPC ทั้งสีดำและสีขาว (41 ใบ/กก.)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div class="filters" aria-label="กรองกลุ่มสำรวจ">
+          <button type="button" class="f-btn" data-track="all" aria-pressed="true">ทั้งหมด (12)</button>
+          <button type="button" class="f-btn" data-track="pilot" aria-pressed="false">⭐ ตลาดนำร่อง (1)</button>
+          <button type="button" class="f-btn" data-track="comparison_market" aria-pressed="false">🛒 ตลาดเทียบ (5)</button>
+          <button type="button" class="f-btn" data-track="b2b" aria-pressed="false">🏢 ผู้ประกอบการ &amp; องค์กร (6)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="f-btn" id="btnToggleEst" aria-pressed="true" onclick="toggleEstMode()">📐 แสดงประมาณการเบื้องต้น: ON</button>
+          <span class="tag amber">ยอดวัดจริงหน้างาน: 0 / 12 จุด</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>จุดสำรวจ</th>
+              <th>ประเภทถุง</th>
+              <th class="num">ใบ / วันเปิด</th>
+              <th class="num">ใบ / เดือน</th>
+              <th class="num">ขนาดคาดการณ์ (นิ้ว)</th>
+              <th>สถานะข้อมูล</th>
+            </tr>
+          </thead>
+          <tbody id="surveyTbody">
+            <tr data-track="pilot">
+              <th>ร้านค้าหลาดสายเตราะ บ้านในไร่ <a class="ref-ico" href="https://psub.psu.ac.th/?p=12212" target="_blank" rel="noopener" title="ที่มา: PSU Broadcast · หลาดสายเตราะ">↗</a><a class="ref-ico map" href="Khohong_PBAT_Map.html?focus=p1" title="เปิดพิกัดหลาดสายเตราะบนแผนที่">📍</a><span class="row-sub">⭐ ตลาดนำร่อง • เปิดเฉพาะอาทิตย์ (4 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว</td>
+              <td class="num est-cell" data-est="~1,500–2,000" data-sub="~35 ร้าน × 40–60 ใบ"><span class="est-val">~1,500–2,000</span><span class="est-formula">~35 ร้าน × 40–60 ใบ</span></td>
+              <td class="num est-cell" data-est="~6,000–8,000" data-sub="~30–45 กก./ด."><span class="est-val">~6,000–8,000</span><span class="est-formula">~30–45 กก./ด.</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16"' data-sub=""><span class="est-val">6×14", 8×16"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="comparison_market">
+              <th>ร้านค้าในตลาดเกษตร ม.อ. <a class="ref-ico" href="https://www.dit.go.th/th/market/2383/%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%83%E0%B8%95/%E0%B8%AA%E0%B8%87%E0%B8%82%E0%B8%A5%E0%B8%B2/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B9%80%E0%B8%81%E0%B8%A9%E0%B8%95%E0%B8%A3-%E0%B8%A1%E0%B8%AD/" target="_blank" rel="noopener" title="ที่มา: กรมการค้าภายใน · ตลาดเกษตร ม.อ.">↗</a><a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" title="เปิดพิกัดบนแผนที่">📍</a><span class="row-sub">🛒 ตลาดเทียบ • &gt;50 ร้าน (จ./พ./ศ. 13 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว</td>
+              <td class="num est-cell" data-est="~3,500–5,000" data-sub="~55 ร้าน × 60–90 ใบ"><span class="est-val">~3,500–5,000</span><span class="est-formula">~55 ร้าน × 60–90 ใบ</span></td>
+              <td class="num est-cell" data-est="~45,000–65,000" data-sub="~220–320 กก./ด."><span class="est-val">~45,000–65,000</span><span class="est-formula">~220–320 กก./ด.</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16", 12×20"' data-sub=""><span class="est-val">6×14", 8×16", 12×20"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="comparison_market">
+              <th>Greenway Night Market — โซนอาหาร <a class="ref-ico" href="https://www.wongnai.com/articles/greenway-food-station-hatyai" target="_blank" rel="noopener" title="ที่มา: Wongnai · Greenway Food Station (~70 ร้าน)">↗</a><a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" title="เปิดพิกัดบนแผนที่">📍</a><span class="row-sub">🛒 ตลาดเทียบ • ~70 ร้านอาหาร (26 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว / ถุงรองถังเศษอาหาร</td>
+              <td class="num est-cell" data-est="~7,000–10,000" data-sub="~70 ร้าน × 100–140 ใบ"><span class="est-val">~7,000–10,000</span><span class="est-formula">~70 ร้าน × 100–140 ใบ</span></td>
+              <td class="num est-cell" data-est="~180,000–260,000" data-sub="รวมถุงขยะ ~4,500 ใบ"><span class="est-val">~180,000–260,000</span><span class="est-formula">รวมถุงขยะ ~4,500 ใบ</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16", 30×40"' data-sub=""><span class="est-val">6×14", 8×16", 30×40"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="comparison_market">
+              <th>ร้านอาหารตลาดอาเซียนไนท์บาซาร์ <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" title="เปิดพิกัดตลาดอาเซียนบนแผนที่">📍</a><span class="row-sub">🛒 ตลาดเทียบ • ~55 ร้านอาหาร (26 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว</td>
+              <td class="num est-cell" data-est="~4,500–6,500" data-sub="~55 ร้าน × 80–120 ใบ"><span class="est-val">~4,500–6,500</span><span class="est-formula">~55 ร้าน × 80–120 ใบ</span></td>
+              <td class="num est-cell" data-est="~115,000–170,000" data-sub="~580–850 กก./ด."><span class="est-val">~115,000–170,000</span><span class="est-formula">~580–850 กก./ด.</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16"' data-sub=""><span class="est-val">6×14", 8×16"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="comparison_market">
+              <th>ผู้ค้าตลาดศรีตรัง <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" title="เปิดพิกัดตลาดศรีตรังบนแผนที่">📍</a><span class="row-sub">🛒 ตลาดเทียบ • ~70 ร้านหน้า ม.อ. (30 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว</td>
+              <td class="num est-cell" data-est="~5,500–7,500" data-sub="~70 ร้าน × 80–110 ใบ"><span class="est-val">~5,500–7,500</span><span class="est-formula">~70 ร้าน × 80–110 ใบ</span></td>
+              <td class="num est-cell" data-est="~165,000–225,000" data-sub="~820–1,120 กก./ด."><span class="est-val">~165,000–225,000</span><span class="est-formula">~820–1,120 กก./ด.</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16"' data-sub=""><span class="est-val">6×14", 8×16"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="comparison_market">
+              <th>ผู้ค้าตลาดคลอง ร.5 <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=market" title="เปิดพิกัดตลาดคลอง ร.5 บนแผนที่">📍</a><span class="row-sub">🛒 ตลาดเทียบ • ~45 ร้านชุมชน (30 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว / ถุงรองถังเศษอาหาร</td>
+              <td class="num est-cell" data-est="~2,800–4,000" data-sub="~45 ร้าน × 60–90 ใบ"><span class="est-val">~2,800–4,000</span><span class="est-formula">~45 ร้าน × 60–90 ใบ</span></td>
+              <td class="num est-cell" data-est="~84,000–120,000" data-sub="~420–600 กก./ด."><span class="est-val">~84,000–120,000</span><span class="est-formula">~420–600 กก./ด.</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16", 30×40"' data-sub=""><span class="est-val">6×14", 8×16", 30×40"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="b2b">
+              <th>ร้านค้าและผู้ดูแลศูนย์อาหารโรงช้าง ม.อ. <a class="ref-ico" href="https://www.psu.ac.th/" target="_blank" rel="noopener" title="ที่มา: ม.อ. หาดใหญ่ (มาตรฐาน SAN Plus)">↗</a><a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=cp_b2b" title="เปิดพิกัด ม.อ. บนแผนที่">📍</a><span class="row-sub">🏢 องค์กร • มาตรฐาน SAN Plus (~26 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว / ถุงรองถังเศษอาหาร</td>
+              <td class="num est-cell" data-est="~2,500–3,500" data-sub="รวมถุงขยะ ~60 ใบ/วัน"><span class="est-val">~2,500–3,500</span><span class="est-formula">รวมถุงขยะ ~60 ใบ/วัน</span></td>
+              <td class="num est-cell" data-est="~65,000–90,000" data-sub="ถุงขยะ ~1,560 ใบ/ด."><span class="est-val">~65,000–90,000</span><span class="est-formula">ถุงขยะ ~1,560 ใบ/ด.</span></td>
+              <td class="num est-cell" data-est='6×14", 8×16", 30×40"' data-sub=""><span class="est-val">6×14", 8×16", 30×40"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="b2b">
+              <th>ศรีตรังบรรจุภัณฑ์ <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=supplier" title="เปิดพิกัดและเบอร์โทรร้านยี่ปั๊วบนแผนที่">📍</a><span class="row-sub">🏢 ยี่ปั๊วบรรจุภัณฑ์ (097-925-4252 • 30 วัน/ด.)</span></th>
+              <td>ถุงหูหิ้ว / ถุงขยะ (ยอดขายส่ง)</td>
+              <td class="num est-cell" data-est="~25,000–45,000" data-sub="~150–300 กก./วัน"><span class="est-val">~25,000–45,000</span><span class="est-formula">~150–300 กก./วัน</span></td>
+              <td class="num est-cell" data-est="~750,000–1,350,000" data-sub="~4.5–9.0 ตัน/ด."><span class="est-val">~750,000–1,350,000</span><span class="est-formula">~4.5–9.0 ตัน/ด.</span></td>
+              <td class="num est-cell" data-est='6×14"–12×20", 30×40"' data-sub=""><span class="est-val">6×14"–12×20", 30×40"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="b2b">
+              <th>โรงพยาบาลสงขลานครินทร์ — ครัวและโรงอาหาร <a class="ref-ico" href="https://hospital.psu.ac.th/" target="_blank" rel="noopener" title="ที่มา: โรงพยาบาลสงขลานครินทร์ (844–853 เตียง)">↗</a><a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=cp_b2b" title="เปิดพิกัด รพ.มอ. บนแผนที่">📍</a><span class="row-sub">🏢 รพ.มอ. • 844–853 เตียง (30 วัน/ด.)</span></th>
+              <td>ถุงรองถังเศษอาหาร / ถุงขยะ</td>
+              <td class="num est-cell" data-est="~120–180" data-sub="ครัว+โรงอาหาร+ตึก"><span class="est-val">~120–180</span><span class="est-formula">ครัว+โรงอาหาร+ตึก</span></td>
+              <td class="num est-cell" data-est="~3,600–5,400" data-sub="~300–450 กก./ด."><span class="est-val">~3,600–5,400</span><span class="est-formula">~300–450 กก./ด.</span></td>
+              <td class="num est-cell" data-est='30×40", 36×45"' data-sub=""><span class="est-val">30×40", 36×45"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="b2b">
+              <th>HA-BAG หาดใหญ่ <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=supplier" title="ดูกลุ่มยี่ปั๊ว/ผู้ประกอบการถุงบนแผนที่">📍</a><span class="row-sub">🏢 ผู้ประกอบการถุงพลาสติก (ยอดขายถุงขยะ)</span></th>
+              <td>ถุงขยะ (B2B / ขายส่ง)</td>
+              <td class="num est-cell" data-est="~1,000–1,800" data-sub="~80–150 กก./วัน"><span class="est-val">~1,000–1,800</span><span class="est-formula">~80–150 กก./วัน</span></td>
+              <td class="num est-cell" data-est="~30,000–54,000" data-sub="~2.4–4.5 ตัน/ด."><span class="est-val">~30,000–54,000</span><span class="est-formula">~2.4–4.5 ตัน/ด.</span></td>
+              <td class="num est-cell" data-est='24×28", 30×40", 36×45"' data-sub=""><span class="est-val">24×28", 30×40", 36×45"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="b2b">
+              <th>แม็คโคร สาขาหาดใหญ่ <a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=cp_b2b" title="เปิดพิกัดแม็คโคร หาดใหญ่ บนแผนที่">📍</a><span class="row-sub">🏢 เครือ CP (ต.คอหงส์ • ใช้ในสาขา 30 วัน/ด.)</span></th>
+              <td>ถุงขยะ / ถุงหูหิ้ว (ใช้ภายใน)</td>
+              <td class="num est-cell" data-est="~300–500" data-sub="โซนสด+ถุงขยะสาขา"><span class="est-val">~300–500</span><span class="est-formula">โซนสด+ถุงขยะสาขา</span></td>
+              <td class="num est-cell" data-est="~9,000–15,000" data-sub="ไม่รวมยอดขายหน้าร้าน"><span class="est-val">~9,000–15,000</span><span class="est-formula">ไม่รวมยอดขายหน้าร้าน</span></td>
+              <td class="num est-cell" data-est='30×40", 36×45", 8×16"' data-sub=""><span class="est-val">30×40", 36×45", 8×16"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+            <tr data-track="b2b">
+              <th>Centara Hotel Hat Yai <a class="ref-ico" href="https://www.centarahotelsresorts.com/centara/chy" target="_blank" rel="noopener" title="เว็บไซต์ Centara Hotel Hat Yai">↗</a><a class="ref-ico map" href="Khohong_PBAT_Map.html?cat=hotel" title="ดูกลุ่มโรงแรมเป้าหมายบนแผนที่">📍</a><span class="row-sub">🏢 โรงแรม B2B • ~245 ห้อง+ครัว (30 วัน/ด.)</span></th>
+              <td>ถุงรองถังเศษอาหาร / ถุงขยะ</td>
+              <td class="num est-cell" data-est="~80–120" data-sub="ครัว+ห้องจัดเลี้ยง"><span class="est-val">~80–120</span><span class="est-formula">ครัว+ห้องจัดเลี้ยง</span></td>
+              <td class="num est-cell" data-est="~2,400–3,600" data-sub="~200–300 กก./ด."><span class="est-val">~2,400–3,600</span><span class="est-formula">~200–300 กก./ด.</span></td>
+              <td class="num est-cell" data-est='24×28", 30×40"' data-sub=""><span class="est-val">24×28", 30×40"</span></td>
+              <td><span class="st-est est-badge">📐 ประมาณการ • รอวัดจริง</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Transparent Calculation Methodology Box -->
+      <div style="background:#f8faf9;border:1px solid #d5e3db;border-radius:11px;padding:13px 16px;font-size:12px;color:#273d31;line-height:1.55;">
+        <div style="font-weight:700;color:#14532d;margin-bottom:6px;">🧮 วิธีคำนวณตัวเลขประมาณการเบื้องต้น (Methodology &amp; สูตรที่ใช้ในตารางด้านบน)</div>
+        <div class="grid-3" style="gap:10px;">
+          <div class="mini-box" style="background:#ffffff;">
+            <strong style="font-size:12px;color:#15803d;">1) ตลาดสด / ตลาดนัด (6 แห่ง)</strong>
+            <div class="mini-lbl" style="margin-top:3px;">
+              <strong>สูตร:</strong> จำนวนร้าน × ใบ/ร้าน/วัน × วันเปิด/เดือน<br>
+              • ตลาดเช้าชุมชน: 40–60 ใบ/ร้าน/วัน<br>
+              • ตลาดเย็นชุมชน: 60–90 ใบ/ร้าน/วัน<br>
+              • ไนท์มาร์เก็ตอาหาร: 80–140 ใบ/ร้าน/วัน<br>
+              • แปลงเป็น กก.: หารเฉลี่ย <strong>~200 ใบ/กก.</strong> (หูหิ้วคละ 6×14–8×16")
+            </div>
+          </div>
+          <div class="mini-box" style="background:#ffffff;">
+            <strong style="font-size:12px;color:#0369a1;">2) องค์กร B2B (รพ. / ม.อ. / รร. / แม็คโคร)</strong>
+            <div class="mini-lbl" style="margin-top:3px;">
+              <strong>สูตร:</strong> จุดตั้งถัง/ครัว/ห้องพัก × รอบเปลี่ยน/วัน × 30 วัน<br>
+              • รพ.มอ. (844 เตียง+ครัว): ~120–180 ใบ/วัน<br>
+              • โรงแรม (~245 ห้อง+ครัว): ~80–120 ใบ/วัน<br>
+              • แปลงเป็น กก.: หาร <strong>12–15 ใบ/กก.</strong> (อิง CPPC 30×34" = 15 ใบ/กก.)
+            </div>
+          </div>
+          <div class="mini-box" style="background:#ffffff;">
+            <strong style="font-size:12px;color:#b45309;">3) ยี่ปั๊ว / ค้าส่ง (ศรีตรังฯ / HA-BAG)</strong>
+            <div class="mini-lbl" style="margin-top:3px;">
+              <strong>สูตร:</strong> ยอดหมุนเวียน (กก./วัน) × 30 วัน × ใบ/กก.<br>
+              • ยี่ปั๊วตลาดใหญ่: ~150–300 กก./วัน (คละ ~160 ใบ/กก.)<br>
+              • ค้าส่งถุงขยะ B2B: ~80–150 กก./วัน (~12 ใบ/กก.)<br>
+              • <em>ทุกตัวเลขจะแทนที่ด้วยยอดจริงหลังสำรวจ 25–27 ธ.ค.</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span>แหล่งข้อมูล: Open Data สงขลา (<a href="https://songkhla.gdcatalog.go.th/" target="_blank" rel="noopener">songkhla.gdcatalog.go.th</a>) · กรมควบคุมมลพิษ · กรมการค้าภายใน · ระบบ e-GP · ม.สงขลานครินทร์</span>
+      <span>เอกสารโครงการ: <a href="Khohong_PBAT_Customers.sqlite">ทะเบียน SQLite</a> · <a href="02_Khohong_Research_Experts_Pricing_SurveyForm.md" target="_blank">แบบฟอร์มสำรวจหน้างาน (.md)</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Interactive Khohong Mini-Map (Real Tambon Khohong GeoJSON + 8 Villages)
+    const KHOHONG_GEO = {"type": "Feature", "properties": {"tam_code": "901104", "tam_th": "คอหงส์", "tam_en": "Kho Hong", "amp_code": "9011", "amp_th": "หาดใหญ่", "amp_en": "Hat Yai", "pro_code": "90", "pro_th": "สงขลา", "pro_en": "Songkhla", "reg_nesdb": "South", "reg_royin": "South", "perimeter": 41.57507828701, "area_sqkm": 35.44517250992, "postcode": ["90110"], "lat": 7.007226, "lon": 100.502937}, "geometry": {"type": "MultiPolygon", "coordinates": [[[[100.5230986025836, 7.004766017380877], [100.5383091601267, 6.987867404595884], [100.5401556323368, 6.973044092521588], [100.52615059967479, 6.981988340546933], [100.5220565937318, 6.993057110126591], [100.50493263639642, 6.975314946935763], [100.50473932049995, 6.968264846116184], [100.4919529676897, 6.9759292376774], [100.47026556687048, 6.972756431191058], [100.46229821194503, 6.979276419486923], [100.46088964778691, 6.985637567597611], [100.46520159354252, 6.984136024617928], [100.47344586860692, 6.992170023273052], [100.48431137855997, 6.987888493180776], [100.49515927004776, 7.008375676716735], [100.50394735939868, 7.039060451246474], [100.50077903357361, 7.039679328058519], [100.49706844168992, 7.023067895598175], [100.49006685543787, 7.021340925400851], [100.48391254221922, 7.02080597700362], [100.47880488393727, 7.034622418199425], [100.5090299643345, 7.056773374807745], [100.5093652674166, 7.057066186834159], [100.51813454494749, 7.045158182836609], [100.5230986025836, 7.004766017380877]]]]}};
+    const KH_VILLAGES = [
+      { id: 'm8', num: '★8', pilot: true,  lat: 6.9985, lng: 100.5198, short: '⭐ ม.8 ในไร่ (หลาดสายเตราะ)', title: '⭐ ม.8 บ้านในไร่ (จุดเปิดตัว 24 ม.ค.)', desc: 'หลาดสายเตราะ บ้านในไร่ • แก้มลิงคลองเรียน • สำนักงานเทศบาลเมืองคอหงส์' },
+      { id: 'm2', num: 'ม.2', pilot: false, lat: 7.0068, lng: 100.4962, short: 'ม.2 ม.อ. / รพ.มอ.', title: '🏥 ม.2 บ้านคอหงส์ (โซน ม.อ.)', desc: 'ม.อ. หาดใหญ่ • รพ.สงขลานครินทร์ (844+ เตียง) • ตลาดเกษตร ม.อ. • โรงช้าง' },
+      { id: 'm3', num: 'ม.3', pilot: false, lat: 6.9998, lng: 100.4995, short: 'ม.3 ทุ่งรี / ศรีตรัง', title: '🎓 ม.3 บ้านทุ่งรี / โคกวัด', desc: 'ตลาดศรีตรัง • ศรีตรังบรรจุภัณฑ์ (ยี่ปั๊ว #1) • โซนหอพัก ม.อ. • รร.ริชแมน' },
+      { id: 'm6', num: 'ม.6', pilot: false, lat: 6.9942, lng: 100.4888, short: 'ม.6 กรีนเวย์ / แม็คโคร', title: '🌙 ม.6 บ้านทุ่งโดน / กาญจนวนิช', desc: 'ตลาดกรีนเวย์ • อาเซียนไนท์ฯ • แม็คโคร หาดใหญ่ (เครือ CP) • รร.ทีอาร์ ร็อคฮิลล์' },
+      { id: 'm1', num: 'ม.1', pilot: false, lat: 7.0152, lng: 100.4898, short: 'ม.1 คลองเตย', title: '🛍️ ม.1 บ้านคลองเตย', desc: 'ตลาดคลองเตย • เชื่อมเซ็นทรัล/โลตัส/รพ.กรุงเทพหาดใหญ่' },
+      { id: 'm5', num: 'ม.5', pilot: false, lat: 6.9795, lng: 100.4865, short: 'ม.5 คลองหวะ (ยี่ปั๊ว)', title: '📦 ม.5 บ้านคลองหวะ', desc: 'สหชัยพลาสติก & เอเซียอุตสาหกรรมโฟม • โซนถ.สายเอเชีย' },
+      { id: 'm4', num: 'ม.4', pilot: false, lat: 7.0225, lng: 100.5065, short: 'ม.4 คลองเปล / คลอง ร.5', title: '🏘️ ม.4 บ้านคลองเปล', desc: 'ชุมชนพักอาศัยหนาแน่น • เชื่อมตลาดคลอง ร.5 และสวนสาธารณะหาดใหญ่' },
+      { id: 'm7', num: 'ม.7', pilot: false, lat: 6.9825, lng: 100.5115, short: 'ม.7 ปลักธง → บ้านพรุ', title: '🌱 ม.7 บ้านปลักธง', desc: 'ชุมชนเกษตร/ชานเมือง • เส้นทางส่งขยะเข้า Cluster ทม.บ้านพรุ (220 ตัน/วัน)' }
+    ];
+
+    const khMap = L.map('khMiniMap', { zoomControl: true, scrollWheelZoom: false }).setView([7.002, 100.502], 13);
+    L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=th&x={x}&y={y}&z={z}', {
+      subdomains: ['0', '1', '2', '3'],
+      attribution: '&copy; Google Maps',
+      maxZoom: 18
+    }).addTo(khMap);
+
+    const khPoly = L.geoJSON(KHOHONG_GEO, {
+      style: { color: '#15803d', weight: 2.5, fillColor: '#22c55e', fillOpacity: 0.14, dashArray: '6,4' }
+    }).addTo(khMap);
+
+    const khMarkers = {};
+    KH_VILLAGES.forEach(v => {
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="kh-pin ${v.pilot ? 'pilot' : ''}">${v.num}</div>`,
+        iconSize: v.pilot ? [30, 30] : [26, 26],
+        iconAnchor: v.pilot ? [15, 15] : [13, 13]
+      });
+      const m = L.marker([v.lat, v.lng], { icon, zIndexOffset: v.pilot ? 900 : 100 })
+        .bindTooltip(v.short, { permanent: true, direction: 'top', offset: [0, -14], className: `kh-pin-lbl ${v.pilot ? 'pilot' : ''}` })
+        .bindPopup(`<div style="font-family:'IBM Plex Sans Thai',sans-serif;max-width:230px;"><strong style="color:#14532d;font-size:12.5px;">${v.title}</strong><div style="font-size:11.5px;color:#3d5547;margin-top:4px;">${v.desc}</div></div>`)
+        .addTo(khMap);
+      m.on('click', () => highlightVillageCard(v.id));
+      khMarkers[v.id] = m;
+    });
+
+    function highlightVillageCard(vid) {
+      document.querySelectorAll('#khVillageGrid .v-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.vid === vid);
+      });
+    }
+    window.focusVillage = function(vid) {
+      const v = KH_VILLAGES.find(x => x.id === vid);
+      if (!v) return;
+      highlightVillageCard(vid);
+      khMap.flyTo([v.lat, v.lng], 15, { duration: 0.55 });
+      setTimeout(() => khMarkers[vid].openPopup(), 380);
+    };
+    window.resetKhMiniMap = function() {
+      highlightVillageCard('');
+      khMap.closePopup();
+      khMap.fitBounds(khPoly.getBounds(), { padding: [24, 24] });
+    };
+    setTimeout(() => { khMap.invalidateSize(); khMap.fitBounds(khPoly.getBounds(), { padding: [24, 24] }); }, 180);
+
+    window.filterBins = function(key, btn) {
+      document.querySelectorAll('#binTabs .bin-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#binGrid .bin-card').forEach(c => {
+        c.style.display = (key === 'all' || c.dataset.bin === key) ? '' : 'none';
+      });
+    };
+
+    window.setPriceUnit = function(unit) {
+      const card = document.getElementById('priceCard');
+      if (!card) return;
+      const isKg = (unit === 'kg');
+      card.classList.toggle('unit-kg', isKg);
+      document.getElementById('ut-pc').classList.toggle('active', !isKg);
+      document.getElementById('ut-kg').classList.toggle('active', isKg);
+    };
+
+    let showEst = true;
+    window.toggleEstMode = function() {
+      showEst = !showEst;
+      const btn = document.getElementById('btnToggleEst');
+      btn.setAttribute('aria-pressed', String(showEst));
+      btn.textContent = showEst ? '📐 แสดงประมาณการเบื้องต้น: ON' : '📋 แสดงเฉพาะยอดวัดจริง (—)';
+      document.getElementById('estSummaryStrip').style.display = showEst ? '' : 'none';
+      document.getElementById('estSizeBreakdown').style.display = showEst ? '' : 'none';
+      document.querySelectorAll('#surveyTbody .est-cell').forEach(td => {
+        if (showEst) {
+          td.innerHTML = `<span class="est-val">${td.dataset.est}</span>` + (td.dataset.sub ? `<span class="est-formula">${td.dataset.sub}</span>` : '');
+        } else {
+          td.innerHTML = '—';
+        }
+      });
+      document.querySelectorAll('#surveyTbody .est-badge').forEach(sp => {
+        if (showEst) {
+          sp.className = 'st-est est-badge';
+          sp.textContent = '📐 ประมาณการ • รอวัดจริง';
+        } else {
+          sp.className = 'st-wait est-badge';
+          sp.textContent = 'รอสำรวจ 25–27 ธ.ค.';
+        }
+      });
+    };
+
+    const filters = document.querySelector('.filters');
+    filters.addEventListener('click', event => {
+      const btn = event.target.closest('button[data-track]');
+      if (!btn) return;
+      const track = btn.dataset.track;
+      filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      document.querySelectorAll('#surveyTbody tr').forEach(row => {
+        row.hidden = track !== 'all' && row.dataset.track !== track;
+      });
+    });
+  </script>
+</body>
+</html>

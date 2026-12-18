@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Influencer, คนดังสายกรีน &amp; ผู้เชี่ยวชาญ | โครงการ PBAT คอหงส์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --panel: #ffffff;
+      --surface: #f8faf9;
+      --border: #dfe7e2;
+      --ink: #18271f;
+      --muted: #5a6f63;
+      --green: #15803d;
+      --green-dark: #14532d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 60%, #16a34a 100%);
+      color: #ffffff;
+      padding: 26px 28px 30px;
+      border-bottom: 1px solid #14532d;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 600; color: #fef08a;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .hero h1 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; line-height: 1.25; }
+    .hero-sub { font-size: 13.5px; color: #dcfce7; margin-top: 6px; max-width: 760px; }
+
+    .combo-box {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.96);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(10, 38, 20, 0.16);
+    }
+    .combo-item { border-left: 3.5px solid #15803d; padding-left: 11px; }
+    .combo-item.sky { border-left-color: #0284c7; }
+    .combo-item.amber { border-left-color: #d97706; }
+    .combo-item strong { display: block; font-size: 13px; color: var(--green-dark); }
+    .combo-item span { font-size: 11.5px; color: var(--muted); }
+
+    /* Toolbar */
+    main { padding: 20px 28px 50px; }
+    .toolbar {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 16px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      box-shadow: 0 1px 4px rgba(15,35,22,0.04);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); cursor: pointer; transition: all 0.14s;
+    }
+    .chip:hover { border-color: #86efac; color: var(--green-dark); background: #f0fdf4; }
+    .chip.active { background: var(--green); color: #ffffff; border-color: var(--green); }
+    .search-inp {
+      font-family: inherit; font-size: 12.5px; padding: 7px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      width: 240px; outline: none;
+    }
+    .search-inp:focus { border-color: var(--green); background: #ffffff; }
+
+    /* Profile List — 1 Row Per Person with Large Photo */
+    .grid { display: flex; flex-direction: column; gap: 16px; }
+    .p-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; display: grid; grid-template-columns: 220px 1fr; gap: 20px;
+      align-items: stretch;
+      box-shadow: 0 2px 8px rgba(15,35,22,0.05); transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .p-card:hover { border-color: #86efac; box-shadow: 0 6px 18px rgba(21,128,61,0.09); }
+    .avatar {
+      width: 220px; min-height: 220px; border-radius: 14px; flex-shrink: 0;
+      overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      color: #ffffff; font-weight: 700; font-size: 36px;
+      border: 1.5px solid #d5e5dc; background: #eef5f0;
+    }
+    .avatar img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .avatar img:hover { transform: scale(1.04); }
+    .p-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .p-title-wrap { min-width: 0; }
+    .p-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
+    .p-tag {
+      font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green-dark);
+    }
+    .p-tag.fit { background: var(--sky-soft); color: #0369a1; }
+    .p-name { font-size: 18px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .p-channel { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .p-bio {
+      font-size: 13px; color: #2b4034; background: var(--surface);
+      border: 1px solid #e8f0eb; border-radius: 10px; padding: 10px 13px; line-height: 1.58;
+    }
+
+    .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pc-box {
+      border-radius: 10px; padding: 10px 12px; font-size: 12.2px; line-height: 1.52;
+    }
+    .pc-box.pro { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+    .pc-box.con { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+    .pc-box strong { display: block; font-size: 12.2px; margin-bottom: 4px; }
+    .pc-box ul { margin-left: 16px; }
+    .pc-box li { margin-bottom: 3px; }
+
+    .p-foot {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid #edf2ef;
+      display: flex; justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .btn-link {
+      font-size: 11.8px; font-weight: 600; padding: 5px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: #ffffff; color: var(--green-dark);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-link:hover { background: #f0fdf4; border-color: #86efac; }
+    .btn-link.primary { background: #15803d; color: #ffffff; border-color: #15803d; }
+    .btn-link.primary:hover { background: #166534; }
+
+    @media (max-width: 900px) {
+      .combo-box { grid-template-columns: 1fr; }
+      .p-card { grid-template-columns: 1fr; }
+      .avatar { width: 100%; height: 240px; min-height: 240px; }
+    }
+    @media (max-width: 600px) {
+      .pc-grid { grid-template-columns: 1fr; }
+      .hero, main { padding-left: 16px; padding-right: 16px; }
+    }
+    @media print {
+      .toolbar { display: none !important; }
+      .p-card { break-inside: avoid; }
+    }
+  
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    /* === Unified Global Left Sidebar (Pinned Open Default + Collapsible) === */
+    :root { --gs-w: 236px; }
+    body.gs-collapsed { --gs-w: 64px; }
+    body { padding-left: var(--gs-w) !important; transition: padding-left 0.2s ease; }
+    nav.global-sidebar, .global-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--gs-w);
+      background: #ffffff;
+      border-right: 1px solid #dfe7e2;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      padding: 10px 8px;
+      gap: 4px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      transition: width 0.2s ease;
+      font-family: 'IBM Plex Sans Thai', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+    }
+    .gs-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 8px 9px 14px;
+      border-bottom: 1px solid #e6eee9;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .gs-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #14532d, #15803d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .gs-brand-text { transition: opacity 0.15s ease; }
+    body.gs-collapsed .gs-brand-text { opacity: 0; pointer-events: none; }
+    .gs-brand-title { font-size: 13.5px; font-weight: 700; color: #14532d; line-height: 1.2; }
+    .gs-brand-sub { font-size: 10.5px; color: #5a6f63; }
+
+    .gs-brand-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 4px 12px; border-bottom: 1px solid #e6eee9; margin-bottom: 4px;
+    }
+    .gs-brand-row .gs-brand {
+      flex: 1; min-width: 0; padding: 2px 2px; border-bottom: 0; margin-bottom: 0; gap: 8px;
+      white-space: normal; overflow: hidden;
+    }
+    .gs-brand-row .gs-brand-text { min-width: 0; flex: 1; overflow: hidden; }
+    .gs-brand-row .gs-brand-title { font-size: 11.6px; line-height: 1.25; white-space: normal; word-break: keep-all; }
+    .gs-brand-row .gs-brand-sub { font-size: 10px; margin-top: 1px; }
+    .gs-edit-ico {
+      width: 26px; height: 26px; border-radius: 7px; border: 1px solid #dfe7e2;
+      background: #f8faf9; color: #465d50; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0; text-decoration: none; transition: all 0.14s ease;
+    }
+    .gs-edit-ico:hover { background: #fef3c7; border-color: #f59e0b; transform: scale(1.05); }
+    body.gs-collapsed .gs-edit-ico { display: none; }
+
+    .gs-resizer {
+      position: fixed; top: 0; bottom: 0; left: calc(var(--gs-w) - 3px); width: 6px;
+      z-index: 10000; cursor: col-resize; background: transparent; transition: background 0.15s ease;
+    }
+    .gs-resizer:hover, .gs-resizer.resizing { background: rgba(21, 128, 61, 0.35); }
+    body.gs-collapsed .gs-resizer { display: none; }
+    body.gs-resizing { user-select: none; cursor: col-resize; }
+    body.gs-resizing, body.gs-resizing .global-sidebar { transition: none !important; }
+
+    .gs-nav-list { display: flex; flex-direction: column; gap: 3px; }
+    .gs-group-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #15803d;
+      padding: 8px 10px 3px;
+      margin-top: 4px;
+      border-top: 1px solid #edf2ef;
+      white-space: nowrap;
+      text-transform: uppercase;
+      transition: opacity 0.15s ease;
+    }
+    .gs-group-lbl:first-child { margin-top: 0; border-top: 0; padding-top: 2px; }
+    body.gs-collapsed .gs-group-lbl { opacity: 0; height: 6px; padding: 0; overflow: hidden; margin-top: 6px; }
+
+    /* Strategy Accordion Groups in Sidebar */
+    .gs-acc { margin-top: 2px; border-top: 1px solid #edf2ef; padding-top: 2px; }
+    .gs-acc-sum {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 11.2px;
+      font-weight: 700;
+      color: #14532d;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .gs-acc-sum::-webkit-details-marker { display: none; }
+    .gs-acc-sum:hover { background: #f0fdf4; }
+    .gs-acc-ico { width: 22px; text-align: center; font-size: 14px; flex-shrink: 0; }
+    .gs-acc-title { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+    .gs-acc-chev { font-size: 10px; color: #5a6f63; transition: transform 0.15s ease; flex-shrink: 0; }
+    .gs-acc[open] > .gs-acc-sum .gs-acc-chev { transform: rotate(90deg); }
+    .gs-acc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin: 2px 0 4px 10px;
+      padding-left: 6px;
+      border-left: 2px solid #dcfce7;
+    }
+    .gs-acc-body .gs-item { padding: 6px 8px; gap: 8px; }
+    .gs-acc-body .gs-icon { width: 22px; font-size: 15px; }
+    .gs-acc-body .gs-name { font-size: 12px; }
+    .gs-acc-body .gs-desc { font-size: 9.8px; }
+    body.gs-collapsed .gs-acc-title, body.gs-collapsed .gs-acc-chev { display: none; }
+    body.gs-collapsed .gs-acc-body { margin-left: 0; padding-left: 0; border-left: 0; }
+    .gs-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #465d50 !important;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+    .gs-item.dragging { opacity: 0.4; border: 1.5px dashed #15803d; }
+    .gs-item.drag-over { border-top: 2.5px solid #15803d; background: #f0fdf4; }
+    .gs-drag {
+      font-size: 12px;
+      color: #9ab2a4;
+      cursor: grab;
+      padding: 0 2px;
+      margin-left: auto;
+      opacity: 0;
+      transition: opacity 0.14s;
+    }
+    .gs-item:hover .gs-drag { opacity: 1; }
+    .gs-item.active .gs-drag { color: #bbf7d0; }
+    body.gs-collapsed .gs-drag { display: none; }
+    .gs-item:hover {
+      background: #f0fdf4;
+      color: #14532d;
+      border-color: #bbf7d0;
+    }
+    .gs-item.active {
+      background: #15803d;
+      color: #ffffff !important;
+      border-color: #15803d;
+    }
+    .gs-icon { width: 28px; text-align: center; font-size: 18px; flex-shrink: 0; }
+    .gs-label { transition: opacity 0.15s ease; min-width: 0; }
+    body.gs-collapsed .gs-label { opacity: 0; pointer-events: none; }
+    .gs-name { font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .gs-desc { font-size: 10.5px; color: #647b6e; }
+    .gs-item.active .gs-desc { color: #dcfce7; }
+
+    .gs-spacer { flex: 1; }
+    .gs-footer { border-top: 1px solid #e6eee9; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .gs-date-pill {
+      display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 9px;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11px; white-space: nowrap;
+    }
+    .gs-pin-btn {
+      font-family: inherit; display: flex; align-items: center; gap: 11px; padding: 8px 10px;
+      border-radius: 9px; background: #f8faf9; border: 1px solid #dfe7e2; color: #3d5246;
+      font-size: 11.5px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .gs-pin-btn:hover { background: #eef3f0; color: #18271f; }
+    @media print { .global-sidebar { display: none !important; } body { padding-left: 0 !important; } }
+
+
+  </style>
+</head>
+<body>
+  <!-- Unified Global Navigation Sidebar -->
+  <nav class="global-sidebar" id="globalSidebar">
+    <div class="gs-brand-row">
+      <a class="gs-brand" href="Khohong_PBAT_Project_Overview.html">
+        <div class="gs-logo">🌿</div>
+        <div class="gs-brand-text">
+          <div class="gs-brand-title">บรรจุภัณฑ์ย่อยสลายรักโลก</div>
+          <div class="gs-brand-sub">CPPC × SLP4</div>
+        </div>
+      </a>
+      <a class="gs-edit-ico" href="Khohong_PBAT_Project_Overview.html?edit=1" title="เปิดโหมดแก้ไข">✏️</a>
+    </div>
+    <div class="gs-nav-list" id="gsNavList">
+      <div class="gs-group-lbl">ภาพรวมโครงการ</div>
+      <a class="gs-item" href="Khohong_PBAT_Project_Overview.html" data-gs-key="overview" title="ภาพรวมโครงการ CPPC">
+        <span class="gs-icon">🏢</span>
+        <div class="gs-label">
+          <div class="gs-name">ภาพรวมโครงการ CPPC</div>
+          <div class="gs-desc">แผน 4 ด้าน • RACI • ทีมงาน</div>
+        </div>
+      </a>
+      <div class="gs-group-lbl">4 กลยุทธ์หลัก</div>
+      <details class="gs-acc" data-strat="product">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark"><span class="gs-acc-ico">🧪</span><span class="gs-acc-title">กลยุทธ์ 1: พัฒนาสินค้า &amp; Benchmark</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=product" data-gs-key="strat_product" title="แผนพัฒนาสินค้า & ลดต้นทุน">
+            <span class="gs-icon">🧪</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนพัฒนาสินค้า & ลดต้นทุน</div>
+              <div class="gs-desc">PHA • NPD • ปรับสูตร • Benchmark</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Bag_Usage_Infographic.html" data-gs-key="bag_usage" title="ปริมาณและราคาถุง">
+            <span class="gs-icon">🛍️</span>
+            <div class="gs-label">
+              <div class="gs-name">ปริมาณและราคาถุง</div>
+              <div class="gs-desc">ขยะคอหงส์ & เทียบราคา CP</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="sales">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 2: ช่องทางการขาย"><span class="gs-acc-ico">🛒</span><span class="gs-acc-title">กลยุทธ์ 2: ช่องทางการขาย</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=sales" data-gs-key="strat_sales" title="แผนช่องทางการขาย">
+            <span class="gs-icon">🛒</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนช่องทางการขาย</div>
+              <div class="gs-desc">CP Axtra • True Coffee • CPF</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="brand" open>
+        <summary class="gs-acc-sum" title="กลยุทธ์ 3: แบรนด์ & POC ⭐"><span class="gs-acc-ico">🌿</span><span class="gs-acc-title">กลยุทธ์ 3: แบรนด์ & POC ⭐</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=brand" data-gs-key="strat_brand" title="แผนแบรนด์ & POC นำร่อง">
+            <span class="gs-icon">🌿</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนแบรนด์ & POC นำร่อง</div>
+              <div class="gs-desc">Green packs • Web • POC</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Songkhla_Infographic.html" data-gs-key="infographic" title="แผนที่ขยะ 77 จังหวัด">
+            <span class="gs-icon">🗺️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนที่ขยะ 77 จังหวัด</div>
+              <div class="gs-desc">คัดเลือกพื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_POC_Expansion.html" data-gs-key="poc_other" title="POC พื้นที่อื่นๆ">
+            <span class="gs-icon">🎯</span>
+            <div class="gs-label">
+              <div class="gs-name">POC พื้นที่อื่นๆ</div>
+              <div class="gs-desc">9 พื้นที่เป้าหมายทั่วไทย</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Immersive_Timeline.html" data-gs-key="timeline" title="คอหงส์: ไทม์ไลน์เปิดตัวงาน">
+            <span class="gs-icon">📅</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: ไทม์ไลน์เปิดตัวงาน</div>
+              <div class="gs-desc">ลำดับงาน M0 → M7</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Launch_Dashboard.html" data-gs-key="dashboard" title="คอหงส์: แผนงาน & เช็กลิสต์">
+            <span class="gs-icon">📋</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนงาน & เช็กลิสต์</div>
+              <div class="gs-desc">แผนผังงาน 32 รายการ</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Map.html" data-gs-key="map" title="คอหงส์: แผนที่ & ทริป">
+            <span class="gs-icon">📍</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: แผนที่ & ทริป</div>
+              <div class="gs-desc">14 จุดหลัก • 23–25 ธ.ค.</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Trip_Itinerary_24_27Dec.html" data-gs-key="trip_itinerary"
+            title="ตาราง: แผนการเดินทาง 24–27 ธ.ค.">
+            <span class="gs-icon">🚐</span>
+            <div class="gs-label">
+              <div class="gs-name">ตาราง: แผนการเดินทาง 24–27 ธ.ค.</div>
+              <div class="gs-desc">คิวราชการ/เอกชน • รถตู้</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Mayor_Projects.html" data-gs-key="mayor_projects"
+            title="คอหงส์: โครงการต่อเนื่องนายกฯ">
+            <span class="gs-icon">🏛️</span>
+            <div class="gs-label">
+              <div class="gs-name">คอหงส์: โครงการต่อเนื่องนายกฯ</div>
+              <div class="gs-desc">6 โครงการจริง ทม.คอหงส์</div>
+            </div>
+          </a>
+          <a class="gs-item active" href="Khohong_PBAT_Influencers_Experts.html" data-gs-key="influencers" title="อินฟลูเอนเซอร์ & วิทยากร">
+            <span class="gs-icon">🌟</span>
+            <div class="gs-label">
+              <div class="gs-name">อินฟลูเอนเซอร์ & วิทยากร</div>
+              <div class="gs-desc">16 ราย • สื่อสารแบรนด์</div>
+            </div>
+          </a>
+          <a class="gs-item" href="Khohong_PBAT_Posters.html" data-gs-key="posters" title="ชุดโปสเตอร์ PBAT">
+            <span class="gs-icon">🖼️</span>
+            <div class="gs-label">
+              <div class="gs-name">ชุดโปสเตอร์ PBAT</div>
+              <div class="gs-desc">8 แผ่น พร้อมพิมพ์ A3</div>
+            </div>
+          </a>
+        </div>
+      </details>
+      <details class="gs-acc" data-strat="circular">
+        <summary class="gs-acc-sum" title="กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI"><span class="gs-acc-ico">♻️</span><span class="gs-acc-title">กลยุทธ์ 4: เศรษฐกิจหมุนเวียน &amp; BOI</span><span class="gs-acc-chev">▸</span></summary>
+        <div class="gs-acc-body">
+          <a class="gs-item" href="Khohong_PBAT_Project_Overview.html?pillar=circular" data-gs-key="strat_circular" title="แผนเศรษฐกิจหมุนเวียน">
+            <span class="gs-icon">♻️</span>
+            <div class="gs-label">
+              <div class="gs-name">แผนเศรษฐกิจหมุนเวียน</div>
+              <div class="gs-desc">PPP Plastic • แยกคืน • BOI/Carbon</div>
+            </div>
+          </a>
+        </div>
+      </details>
+<div class="gs-group-lbl">ข้อมูลอ้างอิง</div>
+      <a class="gs-item" href="Khohong_PBAT_Data_Methodology.html" data-gs-key="methodology" title="ที่มาและวิธีเก็บข้อมูล">
+        <span class="gs-icon">📚</span>
+        <div class="gs-label">
+          <div class="gs-name">ที่มาและวิธีเก็บข้อมูล</div>
+          <div class="gs-desc">ชั่งรถ • Open Data • สูตร</div>
+        </div>
+      </a>
+    </div>
+    <div class="gs-spacer"></div>
+    <div class="gs-footer">
+      <div class="gs-date-pill" title="วันเปิดตัว อาทิตย์ 24 ม.ค. 70">
+        <span class="gs-icon" style="font-size:15px;">🎉</span>
+        <div class="gs-label">
+          <div style="font-weight:600;">เปิดตัว 24 ม.ค. 70</div>
+          <div style="font-size:9.5px;opacity:0.85;">พบนายกฯ 23–25 ธ.ค. 69</div>
+        </div>
+      </div>
+      <button class="gs-pin-btn" onclick="toggleGlobalSidebar()" title="หุบ / กางแถบเมนูด้านซ้าย">
+        <span class="gs-icon" id="gsToggleIcon" style="font-size:14px;">◀</span>
+        <span class="gs-label" id="gsToggleText">หุบแถบเมนู</span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function() {
+      function syncBtn() {
+        const c = document.body.classList.contains('gs-collapsed');
+        const ic = document.getElementById('gsToggleIcon');
+        const tx = document.getElementById('gsToggleText');
+        if (ic) ic.textContent = c ? '▶' : '◀';
+        if (tx) tx.textContent = c ? 'กางแถบเมนู' : 'หุบแถบเมนู';
+      }
+      if (localStorage.getItem('cppc_gs_collapsed') === '1') {
+        document.body.classList.add('gs-collapsed');
+      }
+      syncBtn();
+      window.toggleGlobalSidebar = function() {
+        document.body.classList.toggle('gs-collapsed');
+        localStorage.setItem('cppc_gs_collapsed', document.body.classList.contains('gs-collapsed') ? '1' : '0');
+        syncBtn();
+        setTimeout(() => {
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        }, 220);
+      };
+
+      // Grouped sidebar uses clean fixed 3-section structure (clear legacy flat order key if present)
+      try { localStorage.removeItem('cppc_gs_order_v1'); } catch (e) {}
+
+
+      // Sidebar Right-Edge Resizer (shared width across all pages)
+      (function() {
+        const W_KEY = 'cppc_gs_width_v1';
+        try {
+          const savedW = parseInt(localStorage.getItem(W_KEY), 10);
+          if (savedW >= 200 && savedW <= 440) document.documentElement.style.setProperty('--gs-w', savedW + 'px');
+        } catch (e) {}
+        if (document.getElementById('gsResizer')) return;
+        const r = document.createElement('div');
+        r.id = 'gsResizer';
+        r.className = 'gs-resizer';
+        r.title = 'ลากเพื่อขยาย/ย่อความกว้าง Sidebar (ดับเบิลคลิกเพื่อคืนค่าเริ่มต้น)';
+        document.body.appendChild(r);
+        let drag = false;
+        r.addEventListener('mousedown', e => {
+          if (document.body.classList.contains('gs-collapsed')) return;
+          drag = true; r.classList.add('resizing'); document.body.classList.add('gs-resizing'); e.preventDefault();
+        });
+        window.addEventListener('mousemove', e => {
+          if (!drag) return;
+          const w = Math.max(200, Math.min(440, e.clientX));
+          document.documentElement.style.setProperty('--gs-w', w + 'px');
+        });
+        window.addEventListener('mouseup', () => {
+          if (!drag) return;
+          drag = false; r.classList.remove('resizing'); document.body.classList.remove('gs-resizing');
+          const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--gs-w'), 10);
+          if (cur >= 200 && cur <= 440) { try { localStorage.setItem(W_KEY, String(cur)); } catch (e) {} }
+          window.dispatchEvent(new Event('resize'));
+          if (typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize();
+        });
+        r.addEventListener('dblclick', () => {
+          document.documentElement.style.setProperty('--gs-w', '236px');
+          try { localStorage.removeItem(W_KEY); } catch (e) {}
+          window.dispatchEvent(new Event('resize'));
+        });
+      })();
+
+      // Apply saved Sidebar custom titles & ordering from Edit Mode
+      try {
+        const raw = localStorage.getItem('cppc_gs_custom_v1');
+        if (raw) {
+          const st = JSON.parse(raw);
+          const bt = document.querySelector('.gs-brand-title');
+          const bs = document.querySelector('.gs-brand-sub');
+          if (bt && st.brandTitle) bt.textContent = st.brandTitle;
+          if (bs && st.brandSub) bs.textContent = st.brandSub;
+          const nav = document.getElementById('gsNavList');
+          if (nav) {
+            if (st.stratOrder && st.stratOrder.length) {
+              const accMap = {};
+              const accs = Array.from(nav.querySelectorAll(':scope > details.gs-acc'));
+              accs.forEach(d => { accMap[d.getAttribute('data-strat')] = d; });
+              const refAnchor = accs.length ? accs[accs.length - 1].nextSibling : null;
+              st.stratOrder.forEach(sid => { if (accMap[sid]) nav.insertBefore(accMap[sid], refAnchor); });
+            }
+            if (st.stratTitles) {
+              Object.entries(st.stratTitles).forEach(([sid, title]) => {
+                const tEl = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > summary .gs-acc-title');
+                if (tEl && title) tEl.textContent = title;
+              });
+            }
+            if (st.itemOrders) {
+              const allItemsMap = {};
+              nav.querySelectorAll('a.gs-item[data-gs-key]').forEach(a => { allItemsMap[a.getAttribute('data-gs-key')] = a; });
+              Object.entries(st.itemOrders).forEach(([sid, keys]) => {
+                const body = nav.querySelector('details.gs-acc[data-strat="' + sid + '"] > .gs-acc-body');
+                if (!body) return;
+                keys.forEach(k => { if (allItemsMap[k]) body.appendChild(allItemsMap[k]); });
+              });
+            }
+            if (st.itemLabels) {
+              Object.entries(st.itemLabels).forEach(([k, lbl]) => {
+                const a = nav.querySelector('a.gs-item[data-gs-key="' + k + '"]');
+                if (!a) return;
+                const nm = a.querySelector('.gs-name');
+                const ds = a.querySelector('.gs-desc');
+                if (nm && lbl.name) { nm.textContent = lbl.name; a.title = lbl.name; }
+                if (ds && lbl.desc !== undefined) ds.textContent = lbl.desc;
+              });
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-kicker">🌟 CPPC × เทศบาลเมืองคอหงส์ • ทำเนียบ Influencer, คนดังสายกรีน &amp; ผู้เชี่ยวชาญ</div>
+      <h1>รายชื่อ Influencer สายสิ่งแวดล้อม–แยกขยะ &amp; วิทยากร (16 ราย)</h1>
+      <p class="hero-sub">สรุปประวัติคร่าวๆ, จุดเด่น, จุดด้อย/ข้อควรระวัง, รูปภาพอ้างอิง และบทบาทที่เหมาะกับงานเปิดตัวถุง PBAT หลาดสายเตราะ (24 ม.ค. 70)</p>
+
+      <div class="combo-box">
+        <div class="combo-item">
+          <strong>🎤 วิทยากรหน้างาน 24 ม.ค. (แนะนำ #1)</strong>
+          <span>รศ.ดร.แก้วตา แก้วตาทิพย์ (ม.อ. หาดใหญ่) — เป็นคนกลาง อยู่ในคอหงส์ น่าเชื่อถือสูง</span>
+        </div>
+        <div class="combo-item sky">
+          <strong>🎬 คลิป VTR ให้ความรู้ / รีวิวแยกขยะ</strong>
+          <span>ก้อง กรีนกรีน หรือ ลุงซาเล้งฯ — เล่าเรื่องแยกขยะสนุกและแม่นเรื่องระบบปลายทาง</span>
+        </div>
+        <div class="combo-item amber">
+          <strong>📣 สื่อท้องถิ่นเข้าถึงชาวคอหงส์–หาดใหญ่</strong>
+          <span>PSU Broadcast + เพจเทศบาลคอหงส์ (และ กิน@หาดใหญ่ / HatyaiFocus ช่วงขยายผล)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="chips" id="groupChips">
+        <button class="chip active" onclick="setGroup('all', this)">ทั้งหมด (16)</button>
+        <button class="chip" onclick="setGroup('waste', this)">♻️ สายแยกขยะตัวจริง (3)</button>
+        <button class="chip" onclick="setGroup('celeb', this)">⭐ คนดังระดับประเทศ (5)</button>
+        <button class="chip" onclick="setGroup('academic', this)">🎓 นักวิชาการ ม.อ. &amp; ชาติ (3)</button>
+        <button class="chip" onclick="setGroup('local', this)">📍 ท้องถิ่นหาดใหญ่ &amp; เครือข่าย (5)</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <input type="text" class="search-inp" id="searchInp" placeholder="🔍 ค้นหาชื่อ, จุดเด่น, บทบาท..." oninput="renderCards()" />
+        <button class="chip" onclick="window.print()">🖨️ PDF</button>
+      </div>
+    </div>
+
+    <div class="grid" id="cardGrid"></div>
+  </main>
+
+  <script>
+    const PROFILES = [{"id": "kong", "group": "waste", "groupLabel": "♻️ สายแยกขยะตัวจริง", "name": "ก้อง กรีนกรีน (ชณัฐ วุฒิวิกัยการ)", "channel": "KongGreenGreen • กลุ่ม 'แยกขยะกันเถอะ'", "initials": "KG", "color": "#15803d", "img": "assets/profiles/kong.jpg", "fit": "🎬 คลิป VTR / รีวิวทดสอบถุง", "bio": "คอนเทนต์ครีเอเตอร์สายกรีนแถวหน้าของไทย ผู้ริเริ่มกลุ่มเฟซบุ๊ก 'แยกขยะกันเถอะ' โดดเด่นด้วยสไตล์ 'เรื่องขยะจังหวะสนุก' ย่อยเรื่องยากให้เข้าใจง่าย และเกาะติด พ.ร.บ.เศรษฐกิจหมุนเวียน (เศรษฐกิจหมุนเวียน) อย่างต่อเนื่อง", "pros": ["เล่าเรื่องขยะสนุก ไม่น่าเบื่อ เข้าถึงทั้งคนรุ่นใหม่และคนทั่วไปได้ดีมาก", "เข้าใจความต่างของพลาสติกแต่ละชนิดและระบบจัดการปลายทางจริง", "เหมาะทำคลิปสาธิตทดสอบความเหนียว PBAT และสอนวิธีทิ้งลงถังเขียว"], "cons": ["ฐานผู้ติดตามหลักอยู่ กทม./ระดับประเทศ อาจต้องสื่อสารเสริมในระดับตลาดท้องถิ่น", "ให้ความสำคัญกับระบบจัดการปลายทางจริง (ต้องโชว์บ่อปุ๋ยหมักคอหงส์ให้ชัดเจน)"], "url": "https://www.facebook.com/KongGreenGreen", "imgSearch": "https://www.google.com/search?tbm=isch&q=KongGreenGreen+%E0%B8%81%E0%B9%89%E0%B8%AD%E0%B8%87+%E0%B8%8A%E0%B8%93%E0%B8%B1%E0%B8%90", "imgStyle": "object-fit:cover;object-position:center 20%;", "avatarBg": "#15803d"}, {"id": "saleng", "group": "waste", "groupLabel": "♻️ สายแยกขยะตัวจริง", "name": "ลุงซาเล้งกับขยะที่หายไป (เปรม พฤกษ์ทยานนท์)", "channel": "ลุงซาเล้งกับขยะที่หายไป • แอป Green2Get", "initials": "ลซ", "color": "#0f766e", "img": "assets/profiles/saleng.jpg", "fit": "🎤 ให้ความรู้ระบบแยกขยะ / VTR", "bio": "ผู้เชี่ยวชาญด้านระบบรีไซเคิลและคัดแยกขยะตัวจริงที่เติบโตจากธุรกิจรับซื้อของเก่าของครอบครัว ผู้ร่วมก่อตั้งแอป Green2Get สำหรับสอนวิธีแยกทิ้งขยะแต่ละประเภทอย่างถูกต้อง", "pros": ["ความน่าเชื่อถือสูงมากในเรื่อง 'ขยะชนิดไหนรีไซเคิลได้-ไม่ได้' และการกันปนเปื้อน", "อธิบายชัดเจนได้ว่าทำไมถุง PBAT ต้องลงถังเขียวหมักปุ๋ยและห้ามลงถังรีไซเคิล", "พูดภาษาชาวบ้านตรงไปตรงมา แม่ค้าและเจ้าหน้าที่เทศบาลเข้าใจง่าย"], "cons": ["ตรวจสอบข้อเท็จจริงเข้มงวดมาก (สื่อสารตามจริง) ต้องเตรียมใบรับรอง มอก. 17088 / ผลย่อยสลายจริงจาก RD ให้พร้อม"], "url": "https://www.facebook.com/uncle.saleng", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%A5%E0%B8%B8%E0%B8%87%E0%B8%8B%E0%B8%B2%E0%B9%80%E0%B8%A5%E0%B9%89%E0%B8%87%E0%B8%81%E0%B8%B1%E0%B8%9A%E0%B8%82%E0%B8%A2%E0%B8%B0%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%AB%E0%B8%B2%E0%B8%A2%E0%B9%84%E0%B8%9B+%E0%B9%80%E0%B8%9B%E0%B8%A3%E0%B8%A1", "imgStyle": "object-fit:cover;object-position:center 12%;", "avatarBg": "#eef5f0"}, {"id": "environman", "group": "waste", "groupLabel": "♻️ สายแยกขยะตัวจริง", "name": "Environman (หวาย ร่มธรรม ขำนุรักษ์)", "channel": "เพจ & เว็บไซต์ Environman", "initials": "EN", "color": "#0284c7", "img": "assets/profiles/environman.jpg", "fit": "📰 สกู๊ปกรณีศึกษา / PR ขยายผล", "bio": "สื่อออนไลน์ด้านสิ่งแวดล้อมที่มีผู้ติดตามระดับแสน นำโดย หวาย ร่มธรรม ขำนุรักษ์ นำเสนอข่าวสิ่งแวดล้อม ขยะพลาสติก นวัตกรรมชีวภาพ และนโยบายสาธารณะในรูปแบบ Infographic ที่อ่านง่ายและแชร์ต่อสูง", "pros": ["รูปแบบสื่อเหมาะกับทำสกู๊ปสรุปผลหลังงาน (Post-Event กรณีศึกษาจริง) โครงการต้นแบบคอหงส์", "เข้าถึงกลุ่มผู้บริหาร หน่วยงานรัฐ และลูกค้า B2B (รพ./โรงแรม/มหาวิทยาลัย) ได้ดี"], "cons": ["เป็นสื่อออนไลน์ระดับประเทศ ไม่ได้เน้นเจาะกลุ่มแม่ค้าตลาดสดในพื้นที่โดยตรง", "ควรใช้ช่วงหลังงานเปิดตัวเพื่อขยายผลสู่เทศบาลอื่นมากกว่าช่วงก่อนงาน"], "url": "https://www.environman.co.th/", "imgSearch": "https://www.google.com/search?tbm=isch&q=Environman+%E0%B8%AB%E0%B8%A7%E0%B8%B2%E0%B8%A2+%E0%B8%A3%E0%B9%88%E0%B8%A1%E0%B8%98%E0%B8%A3%E0%B8%A3%E0%B8%A1", "imgStyle": "object-fit:contain;padding:10px;", "avatarBg": "#ffffff"}, {"id": "thon", "group": "celeb", "groupLabel": "⭐ คนดังระดับประเทศ", "name": "ผศ.ดร.ธรณ์ ธำรงนาวาสวัสดิ์", "channel": "นักวิทยาศาสตร์ทางทะเล ม.เกษตรฯ (พี่ธัญแนะนำ)", "initials": "ดร.ธ", "color": "#0369a1", "img": "assets/profiles/thon.jpg", "fit": "🎬 VTR เปิดงาน / Credibility สูงสุด", "bio": "รองคณบดีคณะประมง มหาวิทยาลัยเกษตรศาสตร์ นักวิทยาศาสตร์ทางทะเลและนักอนุรักษ์ชื่อดังของไทย ผู้ผลักดันการลดขยะพลาสติกและถุงก๊อบแก๊บเพื่อปกป้องท้องทะเลไทย (เป็นรายชื่อที่พี่ธัญแนะนำโดยตรง)", "pros": ["น่าเชื่อถือสูงสุดในสายตาภาครัฐ ผู้บริหาร เทศบาล และประชาชนทั่วประเทศ", "เชื่อมโยงเรื่อง 'ลดถุงพลาสติกในสงขลา (จังหวัดติดทะเล 2 ฝั่ง)' เข้ากับทะเลได้ทรงพลังมาก"], "cons": ["คิวงานแน่นมากและมักรับงานระดับนโยบาย/องค์กรใหญ่ ต้องติดต่อล่วงหน้าหรือขออัดคลิปสั้นแทนการเดินทาง"], "url": "https://www.facebook.com/thon.thamrongnawasawat", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%9C%E0%B8%A8.%E0%B8%94%E0%B8%A3.%E0%B8%98%E0%B8%A3%E0%B8%93%E0%B9%8C+%E0%B8%98%E0%B8%B3%E0%B8%A3%E0%B8%87%E0%B8%99%E0%B8%B2%E0%B8%A7%E0%B8%B2%E0%B8%AA%E0%B8%A7%E0%B8%B1%E0%B8%AA%E0%B8%94%E0%B8%B4%E0%B9%8C", "imgStyle": "object-fit:cover;object-position:68% 18%;", "avatarBg": "#eef5f0"}, {"id": "alex", "group": "celeb", "groupLabel": "⭐ คนดังระดับประเทศ", "name": "อเล็กซ์ เรนเดลล์ (Alex Rendell)", "channel": "ทูตสันถวไมตรี UNEP • ผู้ก่อตั้ง EEC Thailand (พี่ธัญแนะนำ)", "initials": "AR", "color": "#15803d", "img": "assets/profiles/alex.jpg", "fit": "🎬 VTR / พรีเซนเตอร์โครงการใหญ่", "bio": "นักแสดงและนักสิ่งแวดล้อมศึกษา ทูตสันถวไมตรีด้านสิ่งแวดล้อมคนแรกของประเทศไทยจากโครงการสิ่งแวดล้อมแห่งสหประชาชาติ (UNEP) และผู้ร่วมก่อตั้งศูนย์สิ่งแวดล้อมศึกษา EEC Thailand", "pros": ["ภาพลักษณ์สะอาด อบอุ่น เข้าถึงได้ทุกวัย (แม่ค้า ชาวบ้าน และคนรุ่นใหม่รู้จักดี)", "มีองค์กร EEC ที่ทำงานด้านสิ่งแวดล้อมศึกษาและขยะพลาสติกจริงจัง ไม่ใช่แค่พรีเซนเตอร์"], "cons": ["ค่าตัวและงบประมาณระดับดารา/พรีเซนเตอร์ระดับประเทศ อาจสูงเกินสเกลงานนำร่อง 1 ตลาด (เหมาะกับเฟสขยายผล)"], "url": "https://th.wikipedia.org/wiki/%E0%B8%AD%E0%B9%80%E0%B8%A5%E0%B9%87%E0%B8%81%E0%B8%8B%E0%B9%8C_%E0%B9%80%E0%B8%A3%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%A5%E0%B8%A5%E0%B9%8C", "imgSearch": "https://www.google.com/search?tbm=isch&q=Alex+Rendell+EEC+Thailand", "imgStyle": "object-fit:cover;object-position:center 20%;", "avatarBg": "#15803d"}, {"id": "wannasingh", "group": "celeb", "groupLabel": "⭐ คนดังระดับประเทศ", "name": "วรรณสิงห์ ประเสริฐกุล", "channel": "Wannasingh Prasertkul • สารคดี Waste Journey", "initials": "วส", "color": "#b45309", "img": "assets/profiles/wannasingh.jpg", "fit": "🎥 สารคดีสั้นวงจรขยะคอหงส์", "bio": "นักเขียน พิธีกร และผู้ผลิตสารคดีสิ่งแวดล้อม เจ้าของซีรีส์ 'Waste Journey' ที่ลงพื้นที่ตามรอยเส้นทางขยะไทยตั้งแต่ถังหน้าบ้านจนถึงหลุมฝังกลบและโรงไฟฟ้าขยะ", "pros": ["เล่าเรื่องเส้นทางขยะ (จากตลาด → ถังเขียว → บ่อหมักคอหงส์/บ้านพรุ) ได้อินและมีพลังมาก", "มีกลุ่มผู้ติดตามที่สนใจเรื่องความยั่งยืนและนโยบายเมือง"], "cons": ["สไตล์เนื้อหาเข้มข้นแนวสารคดี/เชิงวิพากษ์ ต้องชัดเจนเรื่องผลพิสูจน์การย่อยสลายจริงและงบผลิตสูงกว่าอินฟลูฯ ทั่วไป"], "url": "https://th.wikipedia.org/wiki/%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%AA%E0%B8%A3%E0%B8%B4%E0%B8%90%E0%B8%81%E0%B8%B8%E0%B8%A5", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%A7%E0%B8%A3%E0%B8%A3%E0%B8%93%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C+Waste+Journey", "imgStyle": "object-fit:cover;object-position:center 20%;", "avatarBg": "#b45309"}, {"id": "cherry", "group": "celeb", "groupLabel": "⭐ คนดังระดับประเทศ", "name": "เชอรี่ เข็มอัปสร สิริสุขะ", "channel": "นักอนุรักษ์สิ่งแวดล้อม • โครงการส่งพลาสติกกลับบ้าน", "initials": "ชร", "color": "#7c3aed", "img": "assets/profiles/cherry.webp", "fit": "🌿 ภาพลักษณ์ ESG / พิธีเปิดระดับเครือ", "bio": "นักแสดงและนักธุรกิจเพื่อสังคมที่ทุ่มเททำงานด้านอนุรักษ์ป่าและจัดการขยะพลาสติกอย่างจริงจัง ร่วมรณรงค์โครงการ 'ส่งพลาสติกกลับบ้าน' และโครงการลดขยะในชุมชนเมือง", "pros": ["ภาพลักษณ์หรู น่าเชื่อถือ อบอุ่น เข้ากับงานเปิดตัวระดับผู้บริหารเครือ CP และภาครัฐได้ดีมาก", "มีประสบการณ์รณรงค์เรื่องพลาสติกยืด/ถุงพลาสติกโดยตรง"], "cons": ["คิวงานและงบประมาณระดับดาราชั้นนำ เหมาะกับงาน PR ระดับจังหวัดหรือระดับประเทศมากกว่างานตลาดเช้าขนาดย่อม"], "url": "https://th.wikipedia.org/wiki/%E0%B9%80%E0%B8%82%E0%B9%87%E0%B8%A1%E0%B8%AD%E0%B8%B1%E0%B8%9B%E0%B8%AA%E0%B8%A3_%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%AA%E0%B8%B8%E0%B8%82%E0%B8%B0", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B9%80%E0%B8%8A%E0%B8%AD%E0%B8%A3%E0%B8%B5%E0%B9%88+%E0%B9%80%E0%B8%82%E0%B9%87%E0%B8%A1%E0%B8%AD%E0%B8%B1%E0%B8%9B%E0%B8%AA%E0%B8%A3+%E0%B8%AA%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%81%E0%B8%A7%E0%B8%94%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1", "imgStyle": "object-fit:cover;object-position:72% 15%;", "avatarBg": "#eef5f0"}, {"id": "maria", "group": "celeb", "groupLabel": "⭐ คนดังระดับประเทศ", "name": "มารีญา พูลเลิศลาภ", "channel": "ผู้ก่อตั้ง SOS Earth Thailand", "initials": "MP", "color": "#db2777", "img": "assets/profiles/maria.jpg", "fit": "📣 แคมเปญสื่อสารคนรุ่นใหม่ / ม.อ.", "bio": "มิสยูนิเวิร์สไทยแลนด์ 2017 และผู้ก่อตั้งโครงการ SOS Earth เพื่อเดินหน้าเรื่องขยะพลาสติก สภาพภูมิอากาศ และเชื่อมโยงเสียงของคนรุ่นใหม่สู่การเปลี่ยนแปลงเชิงนโยบาย", "pros": ["ดึงดูดความสนใจกลุ่มนักศึกษา ม.อ. และสื่อโซเชียลได้อย่างรวดเร็ว", "มีจุดยืนชัดเจนเรื่องลดขยะพลาสติกและสิ่งแวดล้อม"], "cons": ["งบประมาณสูงและฐานคนดูเน้นกลุ่มคนรุ่นใหม่/สากล มากกว่ากลุ่มแม่ค้าตลาดชุมชนท้องถิ่น"], "url": "https://th.wikipedia.org/wiki/%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B8%B5%E0%B8%8D%E0%B8%B2_%E0%B8%9E%E0%B8%B9%E0%B8%A5%E0%B9%80%E0%B8%A5%E0%B8%B4%E0%B8%A8%E0%B8%A5%E0%B8%B2%E0%B8%A0", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%A1%E0%B8%B2%E0%B8%A3%E0%B8%B5%E0%B8%8D%E0%B8%B2+SOS+Earth", "imgStyle": "object-fit:cover;object-position:center 20%;", "avatarBg": "#db2777"}, {"id": "kaewta", "group": "academic", "groupLabel": "🎓 นักวิชาการ / ผู้เชี่ยวชาญ", "name": "รศ.ดร.แก้วตา แก้วตาทิพย์ ⭐ (ตัวเลือกอันดับ 1)", "channel": "คณะวิทยาศาสตร์ ม.อ. หาดใหญ่ • kaewta.k@psu.ac.th", "initials": "อ.กต", "color": "#14532d", "img": "assets/profiles/kaewta.jpg", "fit": "🎤 วิทยากรคนกลางวันงาน 24 ม.ค.", "bio": "อาจารย์และนักวิจัยผู้เชี่ยวชาญด้านพลาสติกชีวภาพ (Bioplastics / Biopolymers) ประจำคณะวิทยาศาสตร์ มหาวิทยาลัยสงขลานครินทร์ วิทยาเขตหาดใหญ่ (อยู่ใน ต.คอหงส์ — พี่ธัญแนะนำตรง)", "pros": ["อยู่ใน ต.คอหงส์ (ม.อ. หาดใหญ่) เดินทางมาหลาดสายเตราะ 24 ม.ค. ได้สะดวกมาก ประหยัดงบเดินทาง", "เป็น 'คนกลางทางวิชาการ' ที่ชาวคอหงส์และเทศบาลให้ความเคารพเชื่อถือสูงสุด", "เชี่ยวชาญพลาสติกชีวภาพ/การย่อยสลายตรงสาย ตอบคำถามเชิงลึกได้แม่นยำ"], "cons": ["ไม่ใช่อินฟลูฯ สายแมส (ไม่ได้มีฐานผู้ติดตามโซเชียลหลักแสน) — ควรใช้คู่กับสื่อท้องถิ่นหรือคลิปสั้น"], "url": "https://www.sci.psu.ac.th/", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%A3%E0%B8%A8.%E0%B8%94%E0%B8%A3.%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%95%E0%B8%B2+%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%E0%B8%95%E0%B8%B2%E0%B8%97%E0%B8%B4%E0%B8%9E%E0%B8%A2%E0%B9%8C+%E0%B8%A1.%E0%B8%AD.", "imgStyle": "object-fit:cover;object-position:center 20%;", "avatarBg": "#14532d"}, {"id": "wijarn", "group": "academic", "groupLabel": "🎓 นักวิชาการ / ผู้เชี่ยวชาญ", "name": "ดร.วิจารย์ สิมาฉายา", "channel": "ผู้อำนวยการ TEI & ประธาน PPP Plastic (พี่ธัญแนะนำ)", "initials": "ดร.วจ", "color": "#1e40af", "img": "assets/profiles/wijarn.webp", "fit": "🤝 ที่ปรึกษา / ขอแนะนำเครือข่าย", "bio": "อดีตปลัดกระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม ปัจจุบันเป็นผู้อำนวยการสถาบันสิ่งแวดล้อมไทย (TEI) และผู้นำเครือข่าย PPP Plastic เดินหน้า Roadmap การจัดการขยะพลาสติกของประเทศไทย", "pros": ["บารมีระดับนโยบายประเทศ ช่วยเปิดประตูความร่วมมือกับ อบจ.สงขลา / สคพ.16 และแนะนำนักวิชาการสายตรงได้", "เชื่อมโครงการนำร่องคอหงส์เข้าสู่เวที PPP Plastic ระดับประเทศได้"], "cons": ["ระดับผู้บริหารนโยบาย — เหมาะสำหรับปรึกษา/ขอคำแนะนำหรือเชิญให้เกียรติใน VTR มากกว่าลงตลาดนัดเช้า"], "url": "https://www.tei.or.th/", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%94%E0%B8%A3.%E0%B8%A7%E0%B8%B4%E0%B8%88%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C+%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%89%E0%B8%B2%E0%B8%A2%E0%B8%B2", "imgStyle": "object-fit:cover;object-position:center 72%;", "avatarBg": "#eef5f0"}, {"id": "psu_backup", "group": "academic", "groupLabel": "🎓 นักวิชาการ / ผู้เชี่ยวชาญ", "name": "ทีมอาจารย์สำรอง ม.อ. หาดใหญ่ (3 ท่าน)", "channel": "รศ.ดร.ภักดี / ผศ.ดร.เอกวิภู / ผศ.ดร.ชูชาติ (ม.อ.)", "initials": "PSU", "color": "#047857", "img": "assets/profiles/psu_backup.svg", "fit": "🎤 วิทยากรสำรอง / วิจัยผลย่อยสลาย", "bio": "คณาจารย์ผู้เชี่ยวชาญด้านพอลิเมอร์ วัสดุศาสตร์ และการจัดการสิ่งแวดล้อม ม.อ. หาดใหญ่ ที่เตรียมไว้เป็นรายชื่อสำรองกรณี รศ.ดร.แก้วตา ติดภารกิจวันอาทิตย์ 24 ม.ค.", "pros": ["อยู่ในพื้นที่ ต.คอหงส์ ประสานงานง่าย และต่อยอดร่วมทดสอบการย่อยสลายในบ่อหมักเทศบาลได้"], "cons": ["ต้องทาบทามล่วงหน้าเพื่อเช็กความถนัดเฉพาะทางให้ตรงโจทย์ PBAT + ปุ๋ยหมัก"], "url": "https://www.psu.ac.th/", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%A1%E0%B8%AB%E0%B8%B2%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A5%E0%B8%B1%E0%B8%A2%E0%B8%AA%E0%B8%87%E0%B8%82%E0%B8%A5%E0%B8%B2%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B9%8C+%E0%B8%84%E0%B8%93%E0%B8%B0%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%A8%E0%B8%B2%E0%B8%AA%E0%B8%95%E0%B8%A3%E0%B9%8C", "imgStyle": "object-fit:contain;padding:18px;", "avatarBg": "#003566"}, {"id": "psub", "group": "local", "groupLabel": "📍 ท้องถิ่นหาดใหญ่ & เครือข่าย", "name": "PSU Broadcast (สถานีวิทยุ ม.อ.) ⭐", "channel": "psub.psu.ac.th • สื่อชุมชน ม.อ. หาดใหญ่", "initials": "PSUB", "color": "#15803d", "img": "assets/profiles/psub.jpg", "fit": "📣 สื่อท้องถิ่นอันดับ 1 สำหรับคอหงส์", "bio": "สถานีวิทยุและสื่อออนไลน์ของ ม.สงขลานครินทร์ ที่เคยทำสกู๊ปเรื่อง 'หลาดสายเตราะ บ้านในไร่' และ 'ชั่งขยะงาน PSU Bazaar' มาแล้ว มีฐานคนฟังและผู้อ่านใน ต.คอหงส์และหาดใหญ่สูงมาก", "pros": ["รู้จักพื้นที่หลาดสายเตราะและเทศบาลเมืองคอหงส์อยู่แล้ว เชื่อมต่อง่ายและน่าเชื่อถือมาก", "ไม่ใช่นักข่าวสายดราม่า แต่เป็นสื่อเชิงสร้างสรรค์/วิชาการ (สอดคล้องเงื่อนไขงดเชิญสื่อข่าวทั่วไป)"], "cons": ["เน้นข่าวสาระชุมชน ไม่ได้หวือหวาเท่าเพจรีวิวของกินสายแมส"], "url": "https://psub.psu.ac.th/?p=12212", "imgSearch": "https://www.google.com/search?tbm=isch&q=PSU+Broadcast+%E0%B8%AB%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%AA%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B8%B0", "imgStyle": "object-fit:cover;object-position:75% center;", "avatarBg": "#eef5f0"}, {"id": "hatyaifocus", "group": "local", "groupLabel": "📍 ท้องถิ่นหาดใหญ่ & เครือข่าย", "name": "หาดใหญ่โฟกัส (HatyaiFocus)", "channel": "hatyaifocus.com • เพจข่าว & ไลฟ์สไตล์หาดใหญ่", "initials": "HYF", "color": "#ea580c", "img": "assets/profiles/hatyaifocus.jpg", "fit": "📣 โปรโมตวันงาน & ขยายผลหาดใหญ่", "bio": "เพจและเว็บไซต์ท้องถิ่นขนาดใหญ่ที่สุดของหาดใหญ่–สงขลา ('ชัดทุกเรื่องเมืองหาดใหญ่') ครอบคลุมข่าวเทศบาล ตลาดนัด ของกิน และกิจกรรมชุมชนทั่วอำเภอหาดใหญ่", "pros": ["เข้าถึงชาวบ้าน แม่ค้า และเจ้าของธุรกิจในคอหงส์–หาดใหญ่ได้เร็วและกว้างที่สุด", "ใช้งบต่ำกว่าอินฟลูฯ กรุงเทพฯ มาก และทีมงานอยู่ในพื้นที่จริง"], "cons": ["ต้องเช็กเงื่อนไขกับผู้บริหารเรื่อง 'งดเชิญสื่อภายนอกวันงาน' — อาจใช้ลงข่าวประชาสัมพันธ์หลังงานร่วมกับเพจเทศบาลแทน"], "url": "https://www.hatyaifocus.com/", "imgSearch": "https://www.google.com/search?tbm=isch&q=HatyaiFocus+%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88%E0%B9%82%E0%B8%9F%E0%B8%81%E0%B8%B1%E0%B8%AA", "imgStyle": "object-fit:contain;padding:12px;", "avatarBg": "#ffffff"}, {"id": "kinhatyai", "group": "local", "groupLabel": "📍 ท้องถิ่นหาดใหญ่ & เครือข่าย", "name": "กิน@หาดใหญ่ (Kin Add Hatyai)", "channel": "kinaddhatyai.com • เพจรีวิวอาหาร & ตลาดนัด", "initials": "กิน@", "color": "#d97706", "img": "assets/profiles/kinhatyai.png", "fit": "🍜 รีวิวตลาดหลาดสายเตราะ & แม่ค้า", "bio": "เพจรีวิวของกิน สตรีทฟู้ด และตลาดนัดยอดนิยมของหาดใหญ่–สงขลา เข้าถึงกลุ่มคนชอบเดินตลาดเช้า/ไนท์มาร์เก็ต (Greenway / อาเซียน / ศรีตรัง / หลาดสายเตราะ)", "pros": ["เล่าเรื่องผ่าน 'ของกินอร่อยในตลาด + ถุงรักษ์โลกไม่รั่วไม่ขาด' ได้เป็นธรรมชาติ ดูไม่ยัดเยียด", "ช่วยดึงคนเดินตลาดหลาดสายเตราะและสร้างกระแสให้ตลาดอื่นในคอหงส์อยากใช้ตาม"], "cons": ["ไม่ใช่สายวิชาการสิ่งแวดล้อม — ต้องบรีฟ Key Message เรื่อง PBAT และการทิ้งถังเขียวให้ถูกต้องชัดเจน"], "url": "https://www.kinaddhatyai.com/", "imgSearch": "https://www.google.com/search?tbm=isch&q=%E0%B8%81%E0%B8%B4%E0%B8%99%40%E0%B8%AB%E0%B8%B2%E0%B8%94%E0%B9%83%E0%B8%AB%E0%B8%8D%E0%B9%88", "imgStyle": "object-fit:contain;padding:16px;", "avatarBg": "#ffffff"}, {"id": "trashhero", "group": "local", "groupLabel": "📍 ท้องถิ่นหาดใหญ่ & เครือข่าย", "name": "Trash Hero (Thailand / ภาคใต้–ปัตตานี)", "channel": "เครือข่ายจิตอาสาเก็บขยะชุมชน & ชายหาด", "initials": "TH", "color": "#ca8a04", "img": "assets/profiles/trashhero.png", "fit": "🤝 เครือข่ายอาสา / กิจกรรมชุมชน", "bio": "เครือข่ายจิตอาสาสายลงมือทำจริงที่เข้มแข็งมากในภาคใต้ (สงขลา–ปัตตานี–เกาะต่างๆ) จัดกิจกรรมเก็บขยะและให้ความรู้ลดพลาสติกใช้ครั้งเดียวทิ้งอย่างสม่ำเสมอ", "pros": ["มีจิตอาสาในพื้นที่ภาคใต้และพลังชุมชนสูง เหมาะเป็นพันธมิตรจัดกิจกรรมแยกขยะหรือต่อยอดระยะยาว"], "cons": ["เน้นลดการใช้ถุง (Refuse/Reuse) เป็นหลัก ต้องสื่อสารให้ชัดว่า PBAT ใช้ทดแทนเฉพาะจุดที่เลี่ยงถุงไม่ได้ (ขยะเปียก/อาหารสด)"], "url": "https://trashhero.org/network/thailand/", "imgSearch": "https://www.google.com/search?tbm=isch&q=Trash+Hero+Thailand", "imgStyle": "object-fit:contain;padding:14px;", "avatarBg": "#ffffff"}, {"id": "rereef", "group": "local", "groupLabel": "📍 ท้องถิ่นหาดใหญ่ & เครือข่าย", "name": "ReReef (รีรีฟ)", "channel": "องค์กรอนุรักษ์ทะเล & ลดไมโครพลาสติก", "initials": "RR", "color": "#0284c7", "img": "assets/profiles/rereef.jpg", "fit": "🌊 สื่อสารเรื่องลดไมโครพลาสติกลงทะเล", "bio": "กลุ่มอนุรักษ์ทะเลและชายฝั่งที่รณรงค์ลดขยะทะเลและไมโครพลาสติกอย่างเข้มข้น เชื่อมโยงพฤติกรรมการใช้พลาสติกบนบกสู่ผลกระทบในทะเลอ่าวไทย", "pros": ["สื่อสารเรื่องภัยไมโครพลาสติกได้ดีมาก เชื่อมกับบริบท จ.สงขลา (ทะเลอ่าวไทย/ทะเลสาบสงขลา) ได้ชัดเจน"], "cons": ["ฐานกิจกรรมหลักเน้นกลุ่มนักดำน้ำ/ท่องเที่ยวทะเลมากกว่าแม่ค้าตลาดสด"], "url": "https://www.facebook.com/ReReefThailand", "imgSearch": "https://www.google.com/search?tbm=isch&q=ReReef+Thailand", "imgStyle": "object-fit:cover;object-position:center center;", "avatarBg": "#eef5f0"}];
+    let activeGroup = 'all';
+
+    function setGroup(g, btn) {
+      activeGroup = g;
+      document.querySelectorAll('#groupChips .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      const q = document.getElementById('searchInp').value.trim().toLowerCase();
+      const items = PROFILES.filter(p => {
+        if (activeGroup !== 'all' && p.group !== activeGroup) return false;
+        if (q) {
+          const hay = `${p.name} ${p.channel} ${p.bio} ${p.fit} ${p.pros.join(' ')} ${p.cons.join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('cardGrid');
+      if (!items.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);background:#fff;border-radius:12px;border:1px solid var(--border);">ไม่พบรายชื่อตามคำค้นหา</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => {
+        const avatarContent = p.img
+          ? `<img src="${p.img}" alt="${p.name}" style="${p.imgStyle || ''}" onclick="window.open('${p.img}','_blank')" onerror="this.remove();this.parentElement.textContent='${p.initials}';" />`
+          : p.initials;
+        return `
+          <article class="p-card">
+            <div class="avatar" style="background:${p.avatarBg || p.color};">${avatarContent}</div>
+            <div class="p-body">
+              <div class="p-title-wrap">
+                <div class="p-badges">
+                  <span class="p-tag">${p.groupLabel}</span>
+                  <span class="p-tag fit">${p.fit}</span>
+                </div>
+                <div class="p-name">${p.name}</div>
+                <div class="p-channel">${p.channel}</div>
+              </div>
+              <div class="p-bio">${p.bio}</div>
+              <div class="pc-grid">
+                <div class="pc-box pro">
+                  <strong>✅ จุดเด่น</strong>
+                  <ul>${p.pros.map(x => `<li>${x}</li>`).join('')}</ul>
+                </div>
+                <div class="pc-box con">
+                  <strong>⚠️ จุดด้อย / ข้อควรระวัง</strong>
+                  <ul>${p.cons.map(x => `<li>${x}</li>`).join('')}</ul>
+                </div>
+              </div>
+              <div class="p-foot">
+                <a class="btn-link primary" href="${p.url}" target="_blank" rel="noopener">🌐 ดูเพจ / ประวัติ ↗</a>
+                <a class="btn-link" href="${p.imgSearch}" target="_blank" rel="noopener">🖼️ ดูรูปภาพเพิ่มเติม ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
