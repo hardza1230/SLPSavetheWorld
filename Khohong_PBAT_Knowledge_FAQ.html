@@ -3,104 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🔬 คลังความรู้วิชาการ PBAT & งานวิจัย | CPPC × คอหงส์</title>
+  <title>🏛️ ห้องสมุดวิชาการ PBAT ออนไลน์ | CPPC × คอหงส์</title>
   <style>
-    
     @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
     :root {
       --green: #15803d;
-      --green-dark: #14532d;
+      --green-dark: #0c3b22;
+      --green-mid: #14532d;
       --green-soft: #eef7f1;
-      --border: #dce7df;
-      --border-strong: #bfd4c6;
-      --ink: #18271f;
-      --sub: #4b6054;
+      --paper: #fcfbf7;
+      --surface: #ffffff;
+      --border: #dce6df;
+      --border-strong: #b9cfc0;
+      --gold: #b45309;
+      --gold-soft: #fef7e6;
+      --ink: #16241c;
+      --sub: #475b50;
       --muted: #64748b;
-      --bg: #f6faf7;
       --gs-w: 252px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background: #f3f6f4;
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
       padding-left: var(--gs-w);
       transition: padding-left 0.2s ease;
     }
     body.gs-collapsed { --gs-w: 68px; }
-    .wrap { width: 100%; max-width: 1360px; margin: 0 auto; padding: 20px 24px 48px; }
-    .hero {
-      background: linear-gradient(135deg, #0f4c2c 0%, #15803d 100%);
+
+    .wrap { width: 100%; max-width: 1380px; margin: 0 auto; padding: 20px 24px 56px; }
+
+    /* Immersive Library Hero */
+    .lib-hero {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 85% 20%, rgba(34,197,94,0.22), transparent 45%),
+                  linear-gradient(135deg, #092c19 0%, #0f4c2c 55%, #156638 100%);
       color: #ffffff;
-      border-radius: 18px;
-      padding: 24px 28px;
+      border-radius: 20px;
+      padding: 28px 32px 26px;
       margin-bottom: 20px;
-      box-shadow: 0 8px 24px rgba(20,83,45,0.16);
+      box-shadow: 0 14px 36px rgba(9, 44, 25, 0.22);
     }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 8px;
+    .lib-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
     }
-    .hero h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
-    .hero p { font-size: 14px; color: #e2f5e9; max-width: 920px; }
-    .card {
-      background: #ffffff;
+    .lib-hero-inner { position: relative; z-index: 1; }
+    .lib-kicker {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24);
+      padding: 4px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      letter-spacing: 0.2px; margin-bottom: 10px;
+    }
+    .lib-hero h1 { font-size: 29px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+    .lib-hero-sub { font-size: 14.2px; color: #d6f0df; max-width: 820px; margin-bottom: 18px; }
+
+    /* Library Catalog Search Bar */
+    .lib-search-row {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+      background: rgba(255,255,255,0.11); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 8px 10px;
+      max-width: 880px;
+    }
+    .lib-search-inp {
+      flex: 1; min-width: 240px; border: none; outline: none;
+      background: #ffffff; color: var(--ink); font-family: inherit; font-size: 14px;
+      padding: 10px 14px; border-radius: 10px;
+    }
+    .lib-stats {
+      display: flex; gap: 16px; flex-wrap: wrap; margin-top: 14px;
+      font-size: 12.5px; color: #c7ebd4;
+    }
+    .lib-stat strong { color: #ffffff; font-size: 14px; }
+
+    /* Shelf Navigation Bar */
+    .shelf-nav {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px 10px; margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15,35,22,0.04);
+      position: sticky; top: 10px; z-index: 40;
+    }
+    .shelf-btn {
+      font-family: inherit; font-size: 13.2px; font-weight: 600;
+      padding: 8px 15px; border-radius: 10px; border: 1px solid transparent;
+      background: transparent; color: var(--sub); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .shelf-btn:hover { background: var(--green-soft); color: var(--green-dark); }
+    .shelf-btn.active {
+      background: var(--green-mid); color: #ffffff;
+      box-shadow: 0 3px 10px rgba(20,83,45,0.22);
+    }
+    .shelf-cnt {
+      font-size: 11px; padding: 1px 7px; border-radius: 999px;
+      background: rgba(0,0,0,0.07); font-weight: 700;
+    }
+    .shelf-btn.active .shelf-cnt { background: rgba(255,255,255,0.22); color: #ffffff; }
+
+    /* Shelf Section Container */
+    .shelf-sec { margin-bottom: 26px; }
+    .shelf-sec.hidden-shelf { display: none; }
+    .shelf-head {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #d5e5da;
+    }
+    .shelf-head h2 { font-size: 19px; font-weight: 700; color: var(--green-dark); }
+    .shelf-head p { font-size: 13px; color: var(--muted); }
+
+    /* Shelf 1: Collectible Academic Book / Monograph Cards */
+    .book-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .book-card {
+      background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
-      margin-bottom: 18px;
+      border-left: 8px solid var(--green-mid);
+      border-radius: 6px 16px 16px 6px;
+      padding: 20px 20px 18px;
+      display: flex; flex-direction: column;
+      box-shadow: 0 4px 14px rgba(12,59,34,0.06), inset 3px 0 0 rgba(255,255,255,0.6);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(12,59,34,0.13);
+      border-color: var(--green);
+    }
+    .book-spine-tag {
+      display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 6px; background: var(--green-soft); color: var(--green-mid);
+      margin-bottom: 10px;
+    }
+    .book-card h3 { font-size: 16.5px; font-weight: 700; color: var(--green-dark); line-height: 1.38; margin-bottom: 6px; }
+    .book-author { font-size: 12.2px; color: var(--muted); margin-bottom: 10px; }
+    .book-excerpt { font-size: 13.2px; color: var(--sub); flex: 1; margin-bottom: 14px; }
+    .book-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-top: 12px; border-top: 1px dashed #d5e2d9;
+    }
+
+    /* Shelf 2: Interactive Degradation Lab */
+    .lab-wrap {
+      display: grid; grid-template-columns: 340px 1fr; gap: 18px;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+      box-shadow: 0 4px 16px rgba(15,35,22,0.05);
+    }
+    .env-list { display: flex; flex-direction: column; gap: 8px; }
+    .env-btn {
+      text-align: left; font-family: inherit; padding: 12px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fafdfb; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .env-btn:hover { border-color: var(--green); background: var(--green-soft); }
+    .env-btn.active {
+      background: var(--green-dark); color: #ffffff; border-color: var(--green-dark);
+      box-shadow: 0 6px 16px rgba(12,59,34,0.22);
+    }
+    .env-btn strong { display: block; font-size: 14px; }
+    .env-btn small { font-size: 11.8px; color: var(--muted); }
+    .env-btn.active small { color: #bbf7d0; }
+
+    .lab-stage {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .lab-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .lab-title { font-size: 20px; font-weight: 700; color: var(--green-dark); }
+    .lab-big-time { font-size: 32px; font-weight: 700; line-height: 1.2; margin: 6px 0 12px; }
+    .decay-track {
+      height: 18px; background: #e6eee9; border-radius: 999px; overflow: hidden; margin-bottom: 16px;
+    }
+    .decay-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(.2,.8,.2,1), background 0.3s; }
+    .lab-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .lab-m { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .lab-m small { display: block; font-size: 11.5px; color: var(--muted); }
+    .lab-m strong { font-size: 14px; color: var(--ink); }
+    .lab-verdict {
+      background: #ffffff; border-left: 4px solid var(--green); border-radius: 8px;
+      padding: 12px 14px; font-size: 13.5px; color: var(--ink);
+    }
+
+    /* Shelf 3: Certification Dossier */
+    .dossier-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .dossier-card {
+      background: #ffffff; border: 1px solid var(--border); border-top: 4px solid var(--green);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column;
       box-shadow: 0 2px 10px rgba(15,35,22,0.04);
     }
-    .sec-title { font-size: 18px; font-weight: 700; color: var(--green-dark); margin-bottom: 4px; }
-    .sec-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .dossier-card.wait { border-top-color: #d97706; }
+    .dossier-card.info { border-top-color: #2563eb; }
+    .dossier-card h3 { font-size: 16px; color: var(--green-dark); margin: 8px 0 4px; }
+    .dossier-card p { font-size: 12.8px; color: var(--sub); flex: 1; }
+    .dossier-note {
+      margin-top: 14px; background: var(--gold-soft); border: 1px solid #f2dca0;
+      border-left: 4px solid var(--gold); border-radius: 10px; padding: 12px 16px;
+      font-size: 13.2px; color: #78350f; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Shelf 4: Field FAQ Index */
+    .faq-filter-bar { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .faq-card {
+      background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .faq-card:hover { border-color: var(--green); box-shadow: 0 6px 16px rgba(20,83,45,0.08); }
+    .faq-tag { font-size: 11px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+    .faq-q { font-size: 14.8px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; line-height: 1.4; }
+    .faq-a {
+      font-size: 13.2px; color: var(--sub); background: var(--paper);
+      border-left: 3px solid var(--green); padding: 9px 12px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .faq-foot { display: flex; justify-content: flex-end; }
+
+    /* Pills & Buttons */
     .pill {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
     }
     .pill.ok { background: #e6f4ea; color: #14532d; border: 1px solid #b7dfc3; }
     .pill.wait { background: #fef7e0; color: #8a5a00; border: 1px solid #f2dca0; }
-    .pill.info { background: #eef2ff; color: #1e3a8a; border: 1px solid #c7d2fe; }
+    .pill.info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .pill.red { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     .btn {
-      font-family: inherit; font-size: 12.5px; font-weight: 600;
-      padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border-strong);
+      font-family: inherit; font-size: 12.2px; font-weight: 600;
+      padding: 6px 13px; border-radius: 9px; border: 1px solid var(--border-strong);
       background: #ffffff; color: var(--green-dark); cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.14s;
     }
     .btn:hover { background: var(--green-soft); border-color: var(--green); }
-    .btn.active, .btn-green { background: var(--green); color: #ffffff; border-color: var(--green); }
+    .btn-green { background: var(--green); color: #ffffff; border-color: var(--green); }
     .btn-green:hover { background: var(--green-dark); }
-    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
-    table.clean-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    table.clean-tbl th {
-      background: var(--green-dark); color: #ffffff; text-align: left; padding: 10px 12px; font-weight: 700;
+
+    /* Immersive Reading Modal (Reader Mode) */
+    .reader-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 32, 19, 0.62); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 9000;
     }
-    table.clean-tbl td { padding: 10px 12px; border-bottom: 1px solid #edf2ef; vertical-align: top; }
-    table.clean-tbl tr:last-child td { border-bottom: none; }
+    .reader-backdrop.open { display: flex; }
+    .reader-sheet {
+      background: var(--paper); width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto;
+      border-radius: 18px; border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.32); padding: 28px 32px; position: relative;
+    }
+    .reader-close {
+      position: sticky; top: 0; float: right; background: #ffffff; border: 1px solid var(--border-strong);
+      border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 16px; font-weight: 700;
+      color: var(--ink);
+    }
+    .reader-close:hover { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .reader-sheet h2 { font-size: 22px; color: var(--green-dark); margin: 8px 0 6px; line-height: 1.35; }
+    .reader-meta { font-size: 13px; color: var(--muted); padding-bottom: 14px; border-bottom: 1.5px solid #dce6df; margin-bottom: 16px; }
+    .reader-block { margin-bottom: 14px; }
+    .reader-block h4 { font-size: 14.5px; color: var(--green-mid); margin-bottom: 4px; }
+    .reader-block p { font-size: 14px; color: var(--ink); }
+    .reader-quote {
+      background: #eef7f1; border-left: 4px solid var(--green); padding: 12px 16px;
+      border-radius: 8px; font-size: 13.8px; color: var(--green-dark); margin: 14px 0;
+    }
+    .reader-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
+
     .toast {
       position: fixed; bottom: 22px; right: 22px; background: var(--green-dark); color: #ffffff;
       padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
       opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s; z-index: 9999;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
-    @media (max-width: 960px) {
-      body { padding-left: 0 !important; }
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+    @media (max-width: 1050px) {
+      .book-grid, .dossier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lab-wrap { grid-template-columns: 1fr; }
     }
-    :root { --gs-w: 236px; }
-    body.gs-collapsed { --gs-w: 64px; }
-    body { padding-left: var(--gs-w) !important; transition: padding-left 0.2s ease; }
-    nav.global-sidebar, .global-sidebar {
+    @media (max-width: 780px) {
+      body { padding-left: 0 !important; }
+      .book-grid, .dossier-grid, .faq-grid, .lab-metrics { grid-template-columns: 1fr; }
+    }
+    .global-sidebar {
       position: fixed;
       top: 0;
       left: 0;
@@ -285,28 +473,6 @@
     }
     .gs-pin-btn:hover { background: #eef3f0; color: #18271f; }
     @media print { .global-sidebar { display: none !important; } body { padding-left: 0 !important; } }
-
-    
-    .bar-row { display: grid; grid-template-columns: 230px 1fr 190px; gap: 12px; align-items: center; margin-bottom: 12px; }
-    .bar-lbl { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.35; }
-    .bar-lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
-    .bar-track { height: 24px; background: #eef3f0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-    .bar-val { font-size: 13px; font-weight: 700; }
-    .cert-card { border: 1.5px solid var(--border); border-radius: 13px; padding: 14px 16px; background: #fafdfb; }
-    .cert-card h3 { font-size: 15px; color: var(--green-dark); margin: 6px 0 4px; }
-    .cert-card p { font-size: 12.6px; color: var(--sub); }
-    .paper-card { border: 1px solid var(--border); border-left: 4px solid var(--green); border-radius: 12px; padding: 14px 16px; background: #ffffff; }
-    .paper-card h4 { font-size: 14.5px; color: var(--green-dark); margin-bottom: 4px; }
-    .paper-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .paper-card p { font-size: 13px; color: var(--sub); }
-    .faq-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; background: #ffffff; }
-    .faq-q { font-size: 14.5px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .faq-a { font-size: 13.5px; color: var(--ink); background: #f7fbf8; border-left: 3px solid var(--green); padding: 9px 12px; border-radius: 7px; }
-    .faq-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-    .faq-search { flex: 1; min-width: 220px; padding: 8px 12px; border: 1.5px solid var(--border-strong); border-radius: 9px; font-family: inherit; font-size: 13.5px; }
-    @media (max-width: 820px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
-
   </style>
 </head>
 <body>
@@ -460,7 +626,6 @@
           <div class="gs-desc">ชั่งรถ • Open Data • สูตร</div>
         </div>
       </a>
-
       <details class="gs-acc" data-strat="others" open>
         <summary class="gs-acc-sum" title="ข้อมูลอื่นๆ (Data Center)"><span class="gs-acc-ico">📂</span><span class="gs-acc-title">ข้อมูลอื่นๆ (Data Center)</span><span class="gs-acc-chev">▸</span></summary>
         <div class="gs-acc-body">
@@ -616,145 +781,296 @@
       } catch (e) {}
     })();
   </script>
+
   <div class="wrap">
-    
-    <header class="hero">
-      <div class="hero-badge">📂 ข้อมูลอื่นๆ (Data Center) • คลังความรู้วิชาการ PBAT</div>
-      <h1>🔬 คลังความรู้วิชาการ PBAT งานวิจัย &amp; คลังคำตอบ FAQ</h1>
-      <p>ศูนย์รวมข้อเท็จจริงทางวิทยาศาสตร์เรื่องการย่อยสลายของถุง PBAT (เกรด Home Compostable), งานวิจัยระดับนานาชาติ, สถานะมาตรฐานตามจริง และคำตอบสำหรับคำถามยากจากนักวิชาการ เทศบาล และแม่ค้า</p>
+    <!-- Immersive Library Hero -->
+    <header class="lib-hero">
+      <div class="lib-hero-inner">
+        <div class="lib-kicker">🏛️ PBAT ONLINE RESEARCH LIBRARY • CPPC × คอหงส์ DATA CENTER</div>
+        <h1>🔬 ห้องสมุดวิชาการ PBAT งานวิจัย &amp; คลังคำตอบ FAQ</h1>
+        <p class="lib-hero-sub">ศูนย์รวมเอกสารวิชาการระดับโลก ห้องแล็บจำลองการย่อยสลาย แฟ้มสถานะมาตรฐานตามจริง และคลังคำตอบพร้อมใช้ — ออกแบบให้เปิดอ่าน ค้นหา และอ้างอิงได้ทันทีทั้งหน้างานและห้องประชุม</p>
+
+        <div class="lib-search-row">
+          <input class="lib-search-inp" id="globalLibSearch" type="text" placeholder="🔍 ค้นหาในห้องสมุดทั้งหมด... เช่น Science Advances, บ่อฝังกลบ, Home Compost, FSSC, ไมโครพลาสติก, แกงร้อน" oninput="runLibSearch()" />
+          <button class="btn btn-green" style="padding:10px 16px;" onclick="clearLibSearch()">ล้างคำค้น</button>
+        </div>
+
+        <div class="lib-stats">
+          <div class="lib-stat">📖 <strong>3</strong> งานวิจัยระดับโลก (DOI จริง)</div>
+          <div class="lib-stat">⏱️ <strong>5</strong> สภาพแวดล้อมจำลองการย่อยสลาย</div>
+          <div class="lib-stat">🏅 <strong>4</strong> แฟ้มสถานะมาตรฐานสินค้า</div>
+          <div class="lib-stat">💬 <strong>8</strong> คำตอบ FAQ พร้อมคัดลอกส่ง LINE</div>
+        </div>
+      </div>
     </header>
 
-    <!-- Biodegradation Visual Comparison -->
-    <section class="card">
-      <h2 class="sec-title">⏱️ เปรียบเทียบระยะเวลาการย่อยสลายตามสภาพแวดล้อมจริง</h2>
-      <div class="sec-sub">สื่อสารตามข้อเท็จจริงทางวิทยาศาสตร์: PBAT ย่อยสลายสมบูรณ์เมื่อมีออกซิเจน + ความชื้น + จุลินทรีย์ (ไม่เคลมว่าย่อยเร็วในบ่อฝังกลบหรือทะเล)</div>
+    <!-- Sticky Shelf Navigation -->
+    <nav class="shelf-nav">
+      <button class="shelf-btn active" data-shelf="all" onclick="switchShelf('all')">📚 ทั้งห้องสมุด <span class="shelf-cnt">ครบ 4 ชั้น</span></button>
+      <button class="shelf-btn" data-shelf="papers" onclick="switchShelf('papers')">📖 ชั้น 1: งานวิจัยโลก <span class="shelf-cnt">3</span></button>
+      <button class="shelf-btn" data-shelf="lab" onclick="switchShelf('lab')">⏱️ ชั้น 2: ห้องแล็บย่อยสลาย <span class="shelf-cnt">5</span></button>
+      <button class="shelf-btn" data-shelf="certs" onclick="switchShelf('certs')">🏅 ชั้น 3: แฟ้มมาตรฐาน <span class="shelf-cnt">4</span></button>
+      <button class="shelf-btn" data-shelf="faq" onclick="switchShelf('faq')">💬 ชั้น 4: คลังคำตอบ FAQ <span class="shelf-cnt">8</span></button>
+    </nav>
 
-      <div class="bar-row">
-        <div class="bar-lbl">1. บ่อปุ๋ยหมักเติมอากาศ<small>PBAT • อุณหภูมิ 50–60°C มีอากาศ+ชื้น</small></div>
-        <div class="bar-track"><div class="bar-fill" style="width:14%;background:#0b8240;"></div></div>
-        <div class="bar-val" style="color:#0b8240;">1 – 3 เดือน (เร็วที่สุด)</div>
+    <!-- SHELF 1: PEER-REVIEWED RESEARCH MONOGRAPHS -->
+    <section class="shelf-sec" data-shelf-sec="papers">
+      <div class="shelf-head">
+        <div>
+          <h2>📖 ชั้นที่ 1 : หอสมุดงานวิจัยระดับนานาชาติ (Peer-Reviewed Papers)</h2>
+          <p>คลิกที่การ์ดหนังสือแต่ละเล่มเพื่อเปิด <strong>โหมดอ่านสรุปฉบับเต็ม (Reader Mode)</strong> พร้อมบทพูดอ้างอิงเวลาคุยกับ ดร.คณะวิทย์ ม.อ.</p>
+        </div>
       </div>
-      <div class="bar-row">
-        <div class="bar-lbl">2. ถังขยะเปียกลดโลกร้อน / ดินชื้น<small>PBAT เกรด Home Compost (~30–35°C)</small></div>
-        <div class="bar-track"><div class="bar-fill" style="width:24%;background:#16a34a;"></div></div>
-        <div class="bar-val" style="color:#15803d;">3 – 6 เดือน (เหมาะกับคอหงส์)</div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-lbl">3. กองขยะกลางแจ้ง — ชั้นผิวบน<small>PBAT • โดนฝน + อากาศ + จุลินทรีย์</small></div>
-        <div class="bar-track"><div class="bar-fill" style="width:42%;background:#65a30d;"></div></div>
-        <div class="bar-val" style="color:#4d7c0f;">1 – 3 ปี</div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-lbl">4. บ่อฝังกลบแบบปิดอัดแน่น<small>PBAT • ไร้ออกซิเจน (Anaerobic)</small></div>
-        <div class="bar-track"><div class="bar-fill" style="width:65%;background:#d97706;"></div></div>
-        <div class="bar-val" style="color:#b45309;">5 – 10+ ปี (ไม่แนะนำ)</div>
-      </div>
-      <div class="bar-row" style="margin-bottom:0;">
-        <div class="bar-lbl">5. ถุงพลาสติก PE ทั่วไป<small>ทุกสภาพแวดล้อม • แตกเป็นไมโครพลาสติก</small></div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%;background:#dc2626;"></div></div>
-        <div class="bar-val" style="color:#b91c1c;">200 – 500+ ปี</div>
+      <div class="book-grid">
+        <article class="book-card searchable" onclick="openReader('p1')">
+          <span class="book-spine-tag">📘 SCIENCE ADVANCES • 2018</span>
+          <h3>พิสูจน์ชัดว่า PBAT ย่อยสลายจริงในดิน ไม่ทิ้งไมโครพลาสติก</h3>
+          <div class="book-author">Zumstein et al. • ETH Zurich (AAAS)</div>
+          <p class="book-excerpt">ใช้ไอโซโทปคาร์บอน-13 (¹³C) ติดตามอะตอมของ PBAT ในดินจริง และยืนยันด้วยภาพ NanoSIMS ว่าจุลินทรีย์และเชื้อราในดินเปลี่ยนคาร์บอนจาก PBAT เป็น CO₂ และชีวมวลได้จริง</p>
+          <div class="book-foot">
+            <span class="pill ok">✅ หลักฐานหลัก</span>
+            <span class="btn btn-green">📖 เปิดอ่านฉบับเต็ม</span>
+          </div>
+        </article>
+
+        <article class="book-card searchable" onclick="openReader('p2')">
+          <span class="book-spine-tag">📗 WASTE MANAGEMENT • 2018</span>
+          <h3>เทียบชัด: การย่อยสลายแบบมีออกซิเจน vs บ่อฝังกลบไร้อากาศ</h3>
+          <div class="book-author">Bátori et al. • Elsevier Waste Management</div>
+          <p class="book-excerpt">เปรียบเทียบกลไกการย่อยของพลาสติกชีวภาพในระบบหมักปุ๋ยเติมอากาศ (Aerobic) กับบ่อฝังกลบไร้อากาศ (Anaerobic) ชี้ชัดว่า PBAT ต้องคู่ระบบหมักปุ๋ยจึงจะย่อยเร็วและไม่ปล่อยมีเทน</p>
+          <div class="book-foot">
+            <span class="pill info">🔬 กลไกปลายทาง</span>
+            <span class="btn btn-green">📖 เปิดอ่านฉบับเต็ม</span>
+          </div>
+        </article>
+
+        <article class="book-card searchable" onclick="openReader('p3')">
+          <span class="book-spine-tag">📙 NATURE COMMUNICATIONS • 2026</span>
+          <h3>ชะตากรรมของพลาสติกย่อยสลายได้ในน้ำชะขยะบ่อฝังกลบ</h3>
+          <div class="book-author">Choe et al. • Nature Portfolio (2026)</div>
+          <p class="book-excerpt">งานวิจัยล่าสุดปี 2026 ยืนยันว่าในสภาวะไร้ออกซิเจนของบ่อฝังกลบ PBAT ย่อยได้ช้ามาก จึงตอกย้ำว่าต้องแยกเข้าถังขยะเปียก/บ่อปุ๋ยหมักตั้งแต่ต้นทาง</p>
+          <div class="book-foot">
+            <span class="pill wait">🔥 งานวิจัยล่าสุด 2026</span>
+            <span class="btn btn-green">📖 เปิดอ่านฉบับเต็ม</span>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Honest Certification Status -->
-    <section class="card">
-      <h2 class="sec-title">🏅 สถานะมาตรฐานสินค้า CPPC PBAT (สื่อสารตามจริง 100%)</h2>
-      <div class="sec-sub">ข้อมูลอัปเดตล่าสุดสำหรับใช้ชี้แจงต่อเทศบาลเมืองคอหงส์ และคณะวิทยาศาสตร์ ม.อ. อย่างโปร่งใส</div>
-      <div class="grid-4">
-        <div class="cert-card">
+    <!-- SHELF 2: INTERACTIVE DEGRADATION LAB -->
+    <section class="shelf-sec" data-shelf-sec="lab">
+      <div class="shelf-head">
+        <div>
+          <h2>⏱️ ชั้นที่ 2 : ห้องแล็บจำลองการย่อยสลายตามสภาพแวดล้อมจริง</h2>
+          <p>กดเลือกแต่ละสภาพแวดล้อมด้านซ้าย เพื่อดูระยะเวลาย่อยสลาย อุณหภูมิ ออกซิเจน และคำแนะนำที่ถูกต้อง</p>
+        </div>
+      </div>
+
+      <div class="lab-wrap searchable">
+        <div class="env-list" id="envList">
+          <button class="env-btn active" data-env="compost" onclick="selectEnv('compost')">
+            <strong>1. บ่อปุ๋ยหมักเติมอากาศ (เทศบาล)</strong>
+            <small>PBAT • อุณหภูมิ 50–60°C • มีอากาศ+ความชื้น</small>
+          </button>
+          <button class="env-btn" data-env="wetbin" onclick="selectEnv('wetbin')">
+            <strong>2. ถังขยะเปียกลดโลกร้อน / ดินชื้น</strong>
+            <small>PBAT เกรด Home Compost • 30–35°C</small>
+          </button>
+          <button class="env-btn" data-env="opendump" onclick="selectEnv('opendump')">
+            <strong>3. กองขยะกลางแจ้ง — ชั้นผิวบน</strong>
+            <small>PBAT • โดนฝน + แดด + อากาศ</small>
+          </button>
+          <button class="env-btn" data-env="landfill" onclick="selectEnv('landfill')">
+            <strong>4. บ่อฝังกลบแบบปิดอัดแน่น</strong>
+            <small>PBAT • ไร้ออกซิเจน (Anaerobic)</small>
+          </button>
+          <button class="env-btn" data-env="pe" onclick="selectEnv('pe')">
+            <strong>5. เทียบกับถุงพลาสติก PE ทั่วไป</strong>
+            <small>ทุกสภาพแวดล้อม • ไม่ย่อยสลาย</small>
+          </button>
+        </div>
+
+        <div class="lab-stage" id="labStage">
+          <div>
+            <div class="lab-top">
+              <div>
+                <div style="font-size:12px;color:var(--muted);font-weight:600;">ผลการจำลองสภาพแวดล้อมปลายทาง</div>
+                <div class="lab-title" id="labTitle">บ่อปุ๋ยหมักเติมอากาศ (Aerobic Composting)</div>
+              </div>
+              <span class="pill ok" id="labBadge">✅ แนะนำมากที่สุด</span>
+            </div>
+            <div class="lab-big-time" id="labTime" style="color:#0b8240;">~1 – 3 เดือน</div>
+            <div class="decay-track"><div class="decay-fill" id="labFill" style="width:15%;background:#0b8240;"></div></div>
+
+            <div class="lab-metrics">
+              <div class="lab-m"><small>🌡️ อุณหภูมิเฉลี่ย</small><strong id="labTemp">50 – 60 °C</strong></div>
+              <div class="lab-m"><small>💨 ออกซิเจน (O₂)</small><strong id="labOxy">สูง (เติมอากาศ/พลิกกอง)</strong></div>
+              <div class="lab-m"><small>🦠 ผลลัพธ์ปลายทาง</small><strong id="labOut">น้ำ + CO₂ + ปุ๋ยอินทรีย์</strong></div>
+            </div>
+          </div>
+          <div class="lab-verdict" id="labVerdict">
+            <strong>💡 คำแนะนำสำหรับโครงการคอหงส์:</strong> เป็นสภาพแวดล้อมที่ PBAT ย่อยสลายสมบูรณ์เร็วที่สุด สามารถโยนเศษอาหารพร้อมถุง PBAT ลงลานหมักได้โดยไม่ต้องฉีกถุง ปุ๋ยที่ได้สะอาดไร้ไมโครพลาสติก
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHELF 3: HONEST CERTIFICATION DOSSIER -->
+    <section class="shelf-sec" data-shelf-sec="certs">
+      <div class="shelf-head">
+        <div>
+          <h2>🏅 ชั้นที่ 3 : แฟ้มสถานะมาตรฐานสินค้า CPPC PBAT (อัปเดตตามจริง 100%)</h2>
+          <p>ข้อมูลโปร่งใสสำหรับชี้แจงต่อคณะวิทยาศาสตร์ ม.อ. และเทศบาลเมืองคอหงส์ (ไม่เคลมล่วงหน้าเกินจริง)</p>
+        </div>
+      </div>
+      <div class="dossier-grid">
+        <div class="dossier-card searchable">
           <span class="pill ok">✅ ขอแล้ว</span>
           <h3>ISO 9001</h3>
-          <p>ระบบบริหารคุณภาพการผลิตของโรงงาน CPPC ใช้ยืนยันมาตรฐานกระบวนการผลิตได้ทันที</p>
+          <p>ระบบบริหารคุณภาพการผลิตของโรงงาน CPPC ใช้ยืนยันความสม่ำเสมอและมาตรฐานการผลิตได้ทันที</p>
         </div>
-        <div class="cert-card">
+        <div class="dossier-card wait searchable">
           <span class="pill wait">🔄 กำลังยื่นขอ (ธ.ค. 69)</span>
           <h3>FSSC 22000</h3>
-          <p>มาตรฐานความปลอดภัยอาหารระดับสากล เสริมความมั่นใจสำหรับตลาดอาหารและโรงพยาบาล</p>
+          <p>มาตรฐานความปลอดภัยอาหารระดับสากล จุดแข็งสำคัญสำหรับตลาดสด โรงอาหาร และโรงพยาบาล</p>
         </div>
-        <div class="cert-card">
+        <div class="dossier-card info searchable">
           <span class="pill info">⏳ ออก ม.ค. 2570</span>
           <h3>ผลทดสอบการย่อยสลาย</h3>
-          <p>รายงานผลทดสอบการย่อยสลายทางชีวภาพในห้องปฏิบัติการ ออกทันช่วงวันเปิดตัว 24 ม.ค. 70</p>
+          <p>รายงานผลทดสอบการย่อยสลายทางชีวภาพในห้องแล็บ กำหนดออก ม.ค. 70 ทันช่วงวันเปิดตัว 24 ม.ค.</p>
         </div>
-        <div class="cert-card">
+        <div class="dossier-card info searchable">
           <span class="pill info">📝 ส่งภายหลัง</span>
           <h3>มอก. (มาตรฐานสมัครใจ)</h3>
-          <p>เป็นมาตรฐานสมัครใจไม่ได้บังคับตามกฎหมาย วางแผนยื่นเอกสารเสริมตามหลัง</p>
+          <p>เป็นมาตรฐานสมัครใจไม่ได้บังคับตามกฎหมาย วางแผนยื่นเอกสารเสริมตามหลังเพื่อความสมบูรณ์</p>
         </div>
+      </div>
+      <div class="dossier-note">
+        <div><strong>🗣️ บทพูดมาตรฐานที่แนะนำเวลาคุยกับ อ.ม.อ. / นายกฯ:</strong> “โรงงานเราผ่าน ISO 9001 แล้ว กำลังยื่น FSSC 22000 เดือนนี้ ส่วนผลทดสอบการย่อยสลายในห้องแล็บจะออกเดือน ม.ค. ทันก่อนวันเปิดตัว 24 ม.ค. ครับ ส่วน มอก. เป็นมาตรฐานสมัครใจจะยื่นเสริมตามหลังครับ”</div>
+        <button class="btn" onclick="copyText('โรงงาน CPPC ผ่าน ISO 9001 แล้ว กำลังยื่น FSSC 22000 เดือน ธ.ค. นี้ ส่วนผลทดสอบการย่อยสลายในห้องแล็บจะออกเดือน ม.ค. 70 ทันก่อนวันเปิดตัว 24 ม.ค. ครับ ส่วน มอก. เป็นมาตรฐานสมัครใจจะยื่นเสริมตามหลังครับ', 'คัดลอกบทพูดเรื่องมาตรฐานแล้ว')">📋 คัดลอกบทพูด</button>
       </div>
     </section>
 
-    <!-- Peer-Reviewed Research -->
-    <section class="card">
-      <h2 class="sec-title">📚 เอกสารงานวิจัยระดับโลกที่ใช้อ้างอิงได้จริง (Peer-Reviewed)</h2>
-      <div class="sec-sub">คัดเฉพาะงานวิจัยที่ตีพิมพ์ในวารสารวิทยาศาสตร์ชั้นนำ สำหรับตอบคำถามเชิงลึกจากอาจารย์ ม.อ. และหน่วยงานภาครัฐ</div>
-      <div class="grid-3">
-        <div class="paper-card">
-          <h4>1. ยืนยัน PBAT ย่อยสลายจริงในดิน (ไร้ไมโครพลาสติก)</h4>
-          <div class="paper-meta">Zumstein et al. (2018) • <em>Science Advances</em></div>
-          <p>ทีมวิจัย ETH Zurich ใช้ไอโซโทปคาร์บอน-13 (¹³C) ติดตามอะตอม PBAT ในดินจริง และยืนยันว่าจุลินทรีย์/เชื้อราในดินกินคาร์บอนเปลี่ยนเป็น CO₂ และชีวมวลจุลินทรีย์ได้จริง</p>
-          <div style="margin-top:10px;"><a class="btn" href="https://doi.org/10.1126/sciadv.aas9024" target="_blank">🔗 เปิด DOI ↗</a></div>
+    <!-- SHELF 4: FIELD FAQ INDEX -->
+    <section class="shelf-sec" data-shelf-sec="faq">
+      <div class="shelf-head">
+        <div>
+          <h2>💬 ชั้นที่ 4 : คลังคำตอบ FAQ หน้างาน &amp; ห้องประชุม</h2>
+          <p>เลือกกรองตามกลุ่มผู้ถาม แล้วกดคัดลอกคำตอบไปใช้ได้ทันที</p>
         </div>
-        <div class="paper-card">
-          <h4>2. ความต่างของการย่อยแบบมีอากาศ vs ไร้อากาศ</h4>
-          <div class="paper-meta">Bátori et al. (2018) • <em>Waste Management</em></div>
-          <p>สรุปชัดว่าพลาสติกย่อยสลายได้อย่าง PBAT ย่อยเร็วมากในระบบหมักปุ๋ยที่มีออกซิเจน (Aerobic) แต่ย่อยได้ช้ามากในสภาวะไร้ออกซิเจนของบ่อฝังกลบทั่วไป</p>
-          <div style="margin-top:10px;"><a class="btn" href="https://doi.org/10.1016/j.wasman.2018.09.040" target="_blank">🔗 เปิด DOI ↗</a></div>
+      </div>
+      <div class="faq-filter-bar">
+        <button class="btn btn-green" data-fcat="all" onclick="setFaqCat('all')">ทั้งหมด (8)</button>
+        <button class="btn" data-fcat="vendor" onclick="setFaqCat('vendor')">🛍️ แม่ค้า &amp; ชาวบ้าน</button>
+        <button class="btn" data-fcat="sci" onclick="setFaqCat('sci')">🔬 อาจารย์ ม.อ.</button>
+        <button class="btn" data-fcat="gov" onclick="setFaqCat('gov')">🏛️ เทศบาล / ภาครัฐ</button>
+      </div>
+
+      <div class="faq-grid" id="faqGrid">
+        <div class="faq-card searchable" data-cat="sci gov">
+          <div>
+            <div class="faq-tag">🔬 นักวิชาการ • 🏛️ เทศบาล</div>
+            <div class="faq-q">Q1: ถ้าเอาขยะใส่ถุง PBAT แล้วทิ้งลงบ่อฝังกลบทั้งถุง มันจะย่อยหายไปเองไหม?</div>
+            <div class="faq-a">ไม่ควรเคลมแบบนั้นครับ ในบ่อฝังกลบปิดที่ไร้ออกซิเจน PBAT จะย่อยช้ามาก (5–10+ ปี) และเสี่ยงเกิดก๊าซมีเทน จุดแข็งจริงของ PBAT เกรด Home Compostable คือใช้คู่กับ <strong>ถังขยะเปียกลดโลกร้อน</strong> หรือ <strong>บ่อปุ๋ยหมักเติมอากาศ</strong> ซึ่งย่อยสมบูรณ์ใน 1–6 เดือนครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
         </div>
-        <div class="paper-card">
-          <h4>3. ชะตากรรมของพลาสติกชีวภาพในบ่อฝังกลบ</h4>
-          <div class="paper-meta">Choe et al. (2026) • <em>Nature Communications</em></div>
-          <p>ศึกษาการย่อยสลายแบบไร้อากาศในน้ำชะขยะบ่อฝังกลบ ยืนยันความจำเป็นในการแยกขยะอินทรีย์และถุง PBAT เข้าสู่ระบบหมักปุ๋ยแทนการทิ้งลงหลุมฝังกลบ</p>
-          <div style="margin-top:10px;"><a class="btn" href="https://doi.org/10.1038/s41467-026-78850-w" target="_blank">🔗 เปิด DOI ↗</a></div>
+
+        <div class="faq-card searchable" data-cat="sci">
+          <div>
+            <div class="faq-tag">🔬 นักวิชาการ ม.อ.</div>
+            <div class="faq-q">Q2: ถุง PBAT แตกเป็นไมโครพลาสติกเหมือนถุง Oxo-degradable หรือเปล่า?</div>
+            <div class="faq-a">ไม่ใช่ครับ ถุง Oxo-degradable คือ PE ผสมสารเร่งแตกตัว (ยุโรปแบนแล้ว) แต่ PBAT เป็นโพลีเอสเตอร์ที่จุลินทรีย์กินได้จริง งานวิจัย <em>Zumstein et al. (Science Advances, 2018)</em> พิสูจน์ด้วย ¹³C แล้วว่าเปลี่ยนเป็น CO₂ และชีวมวล ไม่ทิ้งไมโครพลาสติกถาวรครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
+        </div>
+
+        <div class="faq-card searchable" data-cat="sci gov">
+          <div>
+            <div class="faq-tag">🔬 นักวิชาการ • 🏛️ เทศบาล</div>
+            <div class="faq-q">Q3: บ่อปุ๋ยหมักเติมอากาศ กับ ถังขยะเปียกลดโลกร้อน ต่างกันยังไง?</div>
+            <div class="faq-a"><strong>ถังขยะเปียกลดโลกร้อน</strong> คือถังเจาะก้นฝังดินระดับครัวเรือน (~30–35°C) PBAT เกรด Home Compostable ย่อยได้ใน 3–6 เดือน ส่วน <strong>บ่อปุ๋ยหมักเติมอากาศ</strong> คือระบบระดับเทศบาล/ตลาดที่เป่าอากาศร้อน ~50–60°C ทำให้ย่อยเร็วขึ้นเหลือ 1–3 เดือนครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
+        </div>
+
+        <div class="faq-card searchable" data-cat="gov">
+          <div>
+            <div class="faq-tag">🏛️ เทศบาล / ภาครัฐ</div>
+            <div class="faq-q">Q4: ถุง PBAT แพงกว่า PE แล้วรัฐจะประหยัดงบได้ยังไง?</div>
+            <div class="faq-a">PBAT ช่วยปลดล็อกให้ชาวบ้านยอมแยก <strong>ขยะเปียก (~50% ของขยะเทศบาล)</strong> ลงถังหมักได้โดยไม่เลอะมือ เทศบาลขนาด ~60 ตัน/วัน หากดึงขยะเปียกออกได้แค่ 20% (12 ตัน/วัน) จะประหยัดงบเก็บขน+กำจัดได้ ~<strong>4.38 ล้านบาท/ปี</strong> พร้อมยืดอายุบ่อฝังกลบเดิมครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
+        </div>
+
+        <div class="faq-card searchable" data-cat="vendor">
+          <div>
+            <div class="faq-tag">🛍️ แม่ค้า &amp; ชาวบ้าน</div>
+            <div class="faq-q">Q5: ใส่ผัก ผลไม้หนักๆ หรือถุงแกงร้อนๆ จะขาดหรือเปื่อยไหม?</div>
+            <div class="faq-a">ไม่ขาดง่ายครับ เนื้อถุง PBAT เหนียวและยืดหยุ่นเหมือนถุงพลาสติกทั่วไป กันน้ำและกันความชื้นจากของสด/แกงร้อนได้ปกติ ถุงจะยังไม่ย่อยสลายระหว่างใช้งานจนกว่าจะนำไปหมักรวมกับดิน/เศษอาหารครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
+        </div>
+
+        <div class="faq-card searchable" data-cat="vendor">
+          <div>
+            <div class="faq-tag">🛍️ แม่ค้า &amp; ชาวบ้าน</div>
+            <div class="faq-q">Q6: ซื้อเก็บไว้ที่ร้านนานๆ ถุงจะกรอบหรือย่อยไปเองก่อนใช้ไหม?</div>
+            <div class="faq-a">เก็บได้นาน <strong>6–12 เดือน</strong> ครับ แค่เก็บในที่ร่มและแห้ง หลีกเลี่ยงแดดจัด/ความชื้นสูง และใช้หมุนเวียนแบบ FIFO (ของมาก่อนใช้ก่อน) ถุงจะคงความเหนียวพร้อมใช้ปกติครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
+        </div>
+
+        <div class="faq-card searchable" data-cat="vendor">
+          <div>
+            <div class="faq-tag">🛍️ แม่ค้า &amp; ชาวบ้าน</div>
+            <div class="faq-q">Q7: ใช้เสร็จแล้วทิ้งถังรีไซเคิลพลาสติกได้ไหม?</div>
+            <div class="faq-a"><strong>ห้ามทิ้งลงถังรีไซเคิลพลาสติกครับ</strong> เพราะจะทำให้เม็ดพลาสติกรีไซเคิล PE/PP เสียคุณภาพ ให้ใช้ซ้ำเป็นถุงใส่เศษอาหารแล้วมัดปากทิ้งลง <strong>ถังขยะเปียกลดโลกร้อน / ถังเขียว</strong> เท่านั้นครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
+        </div>
+
+        <div class="faq-card searchable" data-cat="gov sci">
+          <div>
+            <div class="faq-tag">🏛️ เทศบาล • 🔬 นักวิชาการ</div>
+            <div class="faq-q">Q8: ต่างประเทศทำสำเร็จจริงไหม มีตัวอย่างที่ไหนบ้าง?</div>
+            <div class="faq-a"><strong>อิตาลี</strong> คือต้นแบบที่สำเร็จที่สุดในโลก กฎหมายบังคับใช้ถุง PBAT (EN 13432) ในตลาดผักผลไม้คู่กับระบบเก็บขยะอินทรีย์ ชาวบ้านใช้ <strong>1 ถุงคุ้ม 2 ต่อ</strong> (หิ้วของกลับบ้าน → ใส่เศษอาหารลงถังขยะเปียก) ซึ่งเป็นสูตรเดียวกับโมเดลคอหงส์ครับ</div>
+          </div>
+          <div class="faq-foot"><button class="btn" onclick="copyFaqCard(this)">📋 คัดลอกคำตอบ</button></div>
         </div>
       </div>
     </section>
-
-    <!-- Interactive FAQ -->
-    <section class="card">
-      <h2 class="sec-title">💬 คลังคำตอบ FAQ (กดคัดลอกไปตอบใน LINE / หน้างานได้ทันที)</h2>
-      <div class="sec-sub">แยกตามกลุ่มผู้ถาม: แม่ค้า/ชาวบ้าน • อาจารย์/นักวิชาการ • เทศบาล/ภาครัฐ</div>
-      <div class="faq-tools">
-        <input class="faq-search" id="faqSearch" type="text" placeholder="🔍 ค้นหาคำถาม เช่น บ่อฝังกลบ, แกงร้อน, ราคา, มอก., ถังขยะเปียก..." oninput="filterFaq()" />
-        <button class="btn active" data-fcat="all" onclick="setFaqCat('all')">ทั้งหมด</button>
-        <button class="btn" data-fcat="vendor" onclick="setFaqCat('vendor')">🛍️ แม่ค้า/ชาวบ้าน</button>
-        <button class="btn" data-fcat="sci" onclick="setFaqCat('sci')">🔬 นักวิชาการ ม.อ.</button>
-        <button class="btn" data-fcat="gov" onclick="setFaqCat('gov')">🏛️ เทศบาล/ภาครัฐ</button>
-      </div>
-      <div id="faqList">
-        <div class="faq-item" data-cat="sci gov">
-          <div class="faq-q"><span>Q: ถ้าชาวบ้านเอาขยะใส่ถุง PBAT แล้วทิ้งลงบ่อฝังกลบทั้งถุง มันจะย่อยหายไปเองไหม?</span><button class="btn" onclick="copyFaq(this)">📋 คัดลอก</button></div>
-          <div class="faq-a">ไม่ควรเคลมแบบนั้นครับ — ในบ่อฝังกลบแบบปิดที่ไร้ออกซิเจน PBAT จะย่อยช้ามาก (อาจใช้เวลา 5–10+ ปี) และเสี่ยงเกิดก๊าซมีเทน จุดแข็งจริงของถุง PBAT เกรด Home Compostable คือใช้คู่กับ <strong>ถังขยะเปียกลดโลกร้อน</strong> หรือ <strong>บ่อปุ๋ยหมักเติมอากาศ</strong> ซึ่งย่อยสมบูรณ์เป็นปุ๋ยใน 1–6 เดือนครับ</div>
-        </div>
-        <div class="faq-item" data-cat="sci">
-          <div class="faq-q"><span>Q: ถุง PBAT แตกเป็นไมโครพลาสติกเหมือนถุง Oxo-degradable หรือเปล่า?</span><button class="btn" onclick="copyFaq(this)">📋 คัดลอก</button></div>
-          <div class="faq-a">ไม่ใช่ครับ ถุง Oxo-degradable คือ PE เติมสารเร่งแตกตัว (ซึ่งยุโรปแบนแล้ว) แต่ PBAT เป็นโพลีเอสเตอร์ที่จุลินทรีย์ย่อยสลายได้จริง งานวิจัยใน <em>Science Advances (Zumstein et al., 2018)</em> พิสูจน์ด้วยไอโซโทป ¹³C แล้วว่าจุลินทรีย์ในดินเปลี่ยน PBAT เป็น CO₂ และชีวมวลจุลินทรีย์ ไม่ทิ้งไมโครพลาสติกถาวรครับ</div>
-        </div>
-        <div class="faq-item" data-cat="sci gov">
-          <div class="faq-q"><span>Q: ตอนนี้สินค้ามีใบรับรอง มอก. หรือผลทดสอบย่อยสลายหรือยัง?</span><button class="btn" onclick="copyFaq(this)">📋 คัดลอก</button></div>
-          <div class="faq-a">ตอบตามจริงครับ: โรงงาน CPPC ผ่าน <strong>ISO 9001</strong> แล้ว, กำลังยื่นขอ <strong>FSSC 22000</strong> ในเดือน ธ.ค. 69, ส่วน <strong>ผลทดสอบการย่อยสลาย</strong> จะออกในเดือน ม.ค. 70 (ทันวันเปิดตัว 24 ม.ค.) และ <strong>มอก.</strong> เป็นมาตรฐานสมัครใจที่จะยื่นเสริมตามหลังครับ</div>
-        </div>
-        <div class="faq-item" data-cat="vendor">
-          <div class="faq-q"><span>Q: ใส่ผัก ผลไม้หนักๆ หรือถุงแกงร้อนๆ จะขาดหรือเปื่อยไหม?</span><button class="btn" onclick="copyFaq(this)">📋 คัดลอก</button></div>
-          <div class="faq-a">ไม่ขาดง่ายครับ เนื้อถุง PBAT เหนียวและยืดหยุ่นเหมือนถุงพลาสติกทั่วไป กันน้ำและกันความชื้นจากของสด/แกงร้อนได้ปกติ (ถุงจะยังไม่ย่อยสลายระหว่างใช้งาน จนกว่าจะนำไปหมักร่วมกับดิน/เศษอาหารที่มีจุลินทรีย์ครับ)</div>
-        </div>
-        <div class="faq-item" data-cat="vendor">
-          <div class="faq-q"><span>Q: ซื้อไปเก็บไว้ที่ร้านนานๆ ถุงจะกรอบหรือย่อยไปเองก่อนใช้ไหม?</span><button class="btn" onclick="copyFaq(this)">📋 คัดลอก</button></div>
-          <div class="faq-a">เก็บได้นาน <strong>6–12 เดือน</strong> ครับ แค่เก็บในที่ร่มและแห้ง พ้นแสงแดดจัดและความชื้นสูง และใช้แบบ FIFO (ของมาก่อนใช้ก่อน) ถุงจะคงความเหนียวพร้อมใช้ปกติครับ</div>
-        </div>
-        <div class="faq-item" data-cat="gov">
-          <div class="faq-q"><span>Q: ถุง PBAT แพงกว่าถุง PE แล้วเทศบาลจะได้ประโยชน์หรือประหยัดงบตรงไหน?</span><button class="btn" onclick="copyFaq(this)">📋 คัดลอก</button></div>
-          <div class="faq-a">PBAT ไม่ได้แข่งราคาใบต่อใบกับ PE แต่ช่วยปลดล็อกให้ชาวบ้านยอมแยก <strong>ขยะเปียก (~50% ของขยะเทศบาล)</strong> ลงถังขยะเปียก/บ่อหมักได้โดยไม่เลอะมือ สำหรับเทศบาลขนาด ~60 ตัน/วัน หากดึงขยะเปียกออกได้แค่ 20% (12 ตัน/วัน) จะประหยัดงบเก็บขน+กำจัดได้ราว <strong>4.38 ล้านบาท/ปี</strong> พร้อมยืดอายุบ่อฝังกลบและต่อยอดคาร์บอนเครดิต T-VER ครับ</div>
-        </div>
-      </div>
-    </section>
-
   </div>
+
+  <!-- Immersive Reader Modal -->
+  <div class="reader-backdrop" id="readerModal" onclick="if(event.target===this) closeReader()">
+    <div class="reader-sheet">
+      <button class="reader-close" onclick="closeReader()">✕</button>
+      <span class="pill ok" id="rdTag">JOURNAL</span>
+      <h2 id="rdTitle">Title</h2>
+      <div class="reader-meta" id="rdMeta">Authors • Journal • DOI</div>
+      <div class="reader-block">
+        <h4>🔬 วิธีการทดลอง (Methodology)</h4>
+        <p id="rdMethod"></p>
+      </div>
+      <div class="reader-block">
+        <h4>📌 ข้อค้นพบสำคัญ (Key Findings)</h4>
+        <p id="rdFinding"></p>
+      </div>
+      <div class="reader-quote" id="rdScript"></div>
+      <div class="reader-actions">
+        <a class="btn btn-green" id="rdDoiLink" href="#" target="_blank">🔗 เปิดบทความต้นฉบับ (DOI) ↗</a>
+        <button class="btn" onclick="copyReaderCitation()">📋 คัดลอกข้อมูลอ้างอิง &amp; บทพูด</button>
+        <button class="btn" onclick="closeReader()">ปิดหน้าต่างอ่าน</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">คัดลอกเรียบร้อยแล้ว</div>
+
   <script>
     function showToast(msg) {
       const t = document.getElementById('toast');
-      if (!t) return;
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
@@ -769,29 +1085,159 @@
         showToast(msg || 'คัดลอกเรียบร้อยแล้ว');
       }
     }
-    
-    let curFaqCat = 'all';
-    function setFaqCat(cat) {
-      curFaqCat = cat;
-      document.querySelectorAll('[data-fcat]').forEach(b => b.classList.toggle('active', b.dataset.fcat === cat));
-      filterFaq();
-    }
-    function filterFaq() {
-      const q = (document.getElementById('faqSearch')?.value || '').trim().toLowerCase();
-      document.querySelectorAll('#faqList .faq-item').forEach(el => {
-        const cats = (el.dataset.cat || '').split(' ');
-        const catOk = curFaqCat === 'all' || cats.includes(curFaqCat);
-        const txtOk = !q || el.textContent.toLowerCase().includes(q);
-        el.style.display = (catOk && txtOk) ? 'block' : 'none';
+
+    // Shelf Tabs
+    function switchShelf(shelf) {
+      document.querySelectorAll('.shelf-btn').forEach(b => b.classList.toggle('active', b.dataset.shelf === shelf));
+      document.querySelectorAll('.shelf-sec').forEach(sec => {
+        sec.classList.toggle('hidden-shelf', shelf !== 'all' && sec.dataset.shelfSec !== shelf);
       });
     }
-    function copyFaq(btn) {
-      const item = btn.closest('.faq-item');
-      const q = item.querySelector('.faq-q span').textContent.trim();
-      const a = item.querySelector('.faq-a').textContent.trim();
-      copyText(q + '\n' + a, 'คัดลอกคำถาม–คำตอบแล้ว');
+
+    // Global Library Search
+    function runLibSearch() {
+      const q = (document.getElementById('globalLibSearch')?.value || '').trim().toLowerCase();
+      if (q) switchShelf('all');
+      document.querySelectorAll('.searchable').forEach(el => {
+        const ok = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = ok ? '' : 'none';
+      });
+    }
+    function clearLibSearch() {
+      const inp = document.getElementById('globalLibSearch');
+      if (inp) inp.value = '';
+      runLibSearch();
     }
 
+    // Interactive Degradation Lab
+    const ENV_DATA = {
+      compost: {
+        title: 'บ่อปุ๋ยหมักเติมอากาศ (Aerobic Composting)',
+        badge: '✅ แนะนำมากที่สุด', badgeCls: 'pill ok',
+        time: '~1 – 3 เดือน', pct: '15%', color: '#0b8240',
+        temp: '50 – 60 °C', oxy: 'สูง (เติมอากาศ / พลิกกอง)', out: 'น้ำ + CO₂ + ปุ๋ยอินทรีย์',
+        verdict: '<strong>💡 คำแนะนำสำหรับโครงการคอหงส์:</strong> เป็นสภาพแวดล้อมที่ PBAT ย่อยสลายสมบูรณ์เร็วที่สุด สามารถโยนเศษอาหารพร้อมถุง PBAT ลงลานหมักได้โดยไม่ต้องฉีกถุง ปุ๋ยที่ได้สะอาดไร้ไมโครพลาสติก'
+      },
+      wetbin: {
+        title: 'ถังขยะเปียกลดโลกร้อน / ดินชื้น (Home Compost)',
+        badge: '✅ เหมาะกับครัวเรือนคอหงส์', badgeCls: 'pill ok',
+        time: '~3 – 6 เดือน', pct: '26%', color: '#16a34a',
+        temp: '30 – 35 °C (อุณหภูมิไทย)', oxy: 'ปานกลาง (ดินชื้น + จุลินทรีย์)', out: 'ปุ๋ยหมักบำรุงดินรอบบ้าน',
+        verdict: '<strong>💡 คำแนะนำสำหรับโครงการคอหงส์:</strong> ถุง PBAT ของ CPPC เป็นเกรด <strong>Home Compostable</strong> จึงมัดเศษอาหารทิ้งลงถังขยะเปียกลดโลกร้อนของ ทม.คอหงส์ ได้ทั้งถุง แก้ปัญหาชาวบ้านกลัวเลอะและเหม็น'
+      },
+      opendump: {
+        title: 'กองขยะกลางแจ้ง — ชั้นผิวบน (Open Dump Surface)',
+        badge: '⚠️ ย่อยช้ากว่าบ่อหมัก', badgeCls: 'pill wait',
+        time: '~1 – 3 ปี', pct: '45%', color: '#65a30d',
+        temp: '28 – 40 °C', oxy: 'มีอากาศเฉพาะชั้นผิวบน', out: 'เปื่อยยุ่ยและย่อยสลายช้าๆ',
+        verdict: '<strong>💡 ข้อเท็จจริง:</strong> ย่อยเร็วกว่า PE หลายสิบเท่าและไม่ทิ้งไมโครพลาสติกถาวร แต่ไม่ควรส่งเสริมให้ทิ้งกลางแจ้ง ควรแยกเข้าถังขยะเปียกตั้งแต่ต้นทาง'
+      },
+      landfill: {
+        title: 'บ่อฝังกลบแบบปิดอัดแน่น (Anaerobic Landfill)',
+        badge: '⚠️ ไม่แนะนำให้ทิ้งฝังกลบ', badgeCls: 'pill wait',
+        time: '5 – 10+ ปี', pct: '68%', color: '#d97706',
+        temp: 'ไม่สม่ำเสมอ / อัดแน่น', oxy: 'ไร้ออกซิเจน (Anaerobic)', out: 'ย่อยช้ามาก + เสี่ยงก๊าซมีเทน (CH₄)',
+        verdict: '<strong>💡 จุดที่ต้องสื่อสารตามจริง:</strong> ห้ามเคลมว่าทิ้งบ่อฝังกลบแล้วจะย่อยหายเองเร็วๆ งานวิจัยยืนยันว่า PBAT ต้องคู่กับระบบที่มีออกซิเจน (ถังขยะเปียก / บ่อหมัก) จึงจะลดโลกร้อนและลดงบเทศบาลได้จริง'
+      },
+      pe: {
+        title: 'ถุงพลาสติกทั่วไป (PE / HDPE)',
+        badge: '❌ ไม่ย่อยสลายทางชีวภาพ', badgeCls: 'pill red',
+        time: '200 – 500+ ปี', pct: '100%', color: '#dc2626',
+        temp: 'ทุกอุณหภูมิ', oxy: 'ไม่ช่วยย่อยสลาย', out: 'แตกเป็นไมโครพลาสติกตกค้าง',
+        verdict: '<strong>💡 ปัญหาหลักของภูเขาขยะวันนี้:</strong> ถุง PE ที่มัดเศษอาหารทิ้งรวมกันทำให้ปุ๋ยหมักปนเปื้อนพลาสติก และทำให้เทศบาลต้องเสียค่าขน+ค่าฝังกลบขยะเปียกกว่า 50% ทุกวัน'
+      }
+    };
+
+    function selectEnv(key) {
+      const d = ENV_DATA[key];
+      if (!d) return;
+      document.querySelectorAll('#envList .env-btn').forEach(b => b.classList.toggle('active', b.dataset.env === key));
+      document.getElementById('labTitle').textContent = d.title;
+      const bg = document.getElementById('labBadge');
+      bg.textContent = d.badge; bg.className = d.badgeCls;
+      const tm = document.getElementById('labTime');
+      tm.textContent = d.time; tm.style.color = d.color;
+      const fl = document.getElementById('labFill');
+      fl.style.width = d.pct; fl.style.background = d.color;
+      document.getElementById('labTemp').textContent = d.temp;
+      document.getElementById('labOxy').textContent = d.oxy;
+      document.getElementById('labOut').textContent = d.out;
+      const vd = document.getElementById('labVerdict');
+      vd.innerHTML = d.verdict;
+      vd.style.borderLeftColor = d.color;
+    }
+
+    // Reader Modal Data
+    const PAPERS = {
+      p1: {
+        tag: '📘 SCIENCE ADVANCES (AAAS) • 2018',
+        title: 'Biodegradation of synthetic polymers in soils: Tracking carbon into CO₂ and microbial biomass',
+        meta: 'Zumstein, M. T. et al. (ETH Zurich) • Published July 25, 2018 • DOI: 10.1126/sciadv.aas9024',
+        method: 'นักวิจัยสังเคราะห์ PBAT ที่ติดฉลากด้วยไอโซโทปคาร์บอนเสถียร (¹³C) ในทุกหน่วยโครงสร้าง (Butanediol, Adipate, Terephthalate) แล้วนำไปทดสอบในดินจริง พร้อมตรวจวัดก๊าซ ¹³CO₂ และถ่ายภาพระดับนาโนด้วย NanoSIMS + SEM',
+        finding: 'ยืนยันได้ 100% ว่าจุลินทรีย์และเชื้อราในดินสามารถย่อยสลายและนำคาร์บอนจากทุกองค์ประกอบของ PBAT ไปสร้างเป็นชีวมวลจุลินทรีย์และปล่อยเป็น CO₂ ตามธรรมชาติได้จริง ไม่ใช่แค่การแตกตัวทางกายภาพเป็นไมโครพลาสติกเหมือนพลาสติกทั่วไป',
+        script: '🗣️ บทพูดอ้างอิงกับ อ.ม.อ.: “เรื่องความกังวลว่า PBAT จะแตกเป็นไมโครพลาสติก มีงานวิจัยของ ETH Zurich ในวารสาร Science Advances (Zumstein et al., 2018) ที่ใช้ ¹³C พิสูจน์แล้วครับว่าจุลินทรีย์ในดินกินคาร์บอนจาก PBAT เปลี่ยนเป็น CO₂ และชีวมวลได้จริง ไม่ตกค้างครับ”',
+        doi: 'https://doi.org/10.1126/sciadv.aas9024'
+      },
+      p2: {
+        tag: '📗 WASTE MANAGEMENT (ELSEVIER) • 2018',
+        title: 'Anaerobic degradation of bioplastics: A review',
+        meta: 'Bátori, V. et al. • Waste Management (2018) • DOI: 10.1016/j.wasman.2018.09.040',
+        method: 'ทบทวนวรรณกรรมเชิงระบบเกี่ยวกับกลไกและอัตราการย่อยสลายของพลาสติกชีวภาพกลุ่มโพลีเอสเตอร์ (รวมถึง PBAT) ในสภาวะไร้ออกซิเจนเทียบกับระบบหมักปุ๋ยแบบใช้ออกซิเจน',
+        finding: 'พลาสติกชีวภาพกลุ่ม PBAT ย่อยสลายได้ดีมากในระบบหมักปุ๋ยที่มีออกซิเจนและความชื้น (Aerobic Composting) แต่ในสภาวะไร้ออกซิเจนของบ่อฝังกลบ อัตราการย่อยจะลดลงอย่างมีนัยสำคัญ',
+        script: '🗣️ บทพูดอ้างอิงกับเทศบาล/อ.ม.อ.: “เราจึงไม่ได้ชวนให้เอาถุง PBAT ไปทิ้งลงบ่อฝังกลบครับ แต่ชวนให้จับคู่กับโครงการถังขยะเปียกลดโลกร้อนและบ่อปุ๋ยหมักของเทศบาลเมืองคอหงส์เพื่อให้ย่อยสลายได้สมบูรณ์ตามหลักวิชาการครับ”',
+        doi: 'https://doi.org/10.1016/j.wasman.2018.09.040'
+      },
+      p3: {
+        tag: '📙 NATURE COMMUNICATIONS • 2026',
+        title: 'Divergent anaerobic fate of biodegradable plastics in landfill leachate',
+        meta: 'Choe, S. et al. • Nature Communications (2026) • DOI: 10.1038/s41467-026-78850-w',
+        method: 'ทดสอบการย่อยสลายของพลาสติกย่อยสลายได้หลายชนิดในสภาวะน้ำชะขยะบ่อฝังกลบแบบไร้ออกซิเจน พร้อมวิเคราะห์ชุมชนจุลินทรีย์และก๊าซชีวภาพที่เกิดขึ้น',
+        finding: 'ตอกย้ำว่าพลาสติกย่อยสลายได้แต่ละชนิดมีพฤติกรรมต่างกันมากในบ่อฝังกลบไร้ออกซิเจน และ PBAT ไม่ควรถูกส่งเข้าบ่อฝังกลบแบบเทรวม แต่ควรแยกเข้าสู่สายขยะอินทรีย์/ระบบหมักปุ๋ยตั้งแต่ต้นทาง',
+        script: '🗣️ บทพูดอ้างอิง: “งานวิจัยล่าสุดปี 2026 ใน Nature Communications ยืนยันตรงกันครับว่าหัวใจสำคัญไม่ใช่แค่เปลี่ยนเนื้อถุง แต่ต้องเชื่อมระบบแยกขยะอินทรีย์ปลายทาง ซึ่งคอหงส์มีถังขยะเปียกและธนาคารขยะพร้อมอยู่แล้วครับ”',
+        doi: 'https://doi.org/10.1038/s41467-026-78850-w'
+      }
+    };
+
+    let activePaper = null;
+    function openReader(id) {
+      const p = PAPERS[id];
+      if (!p) return;
+      activePaper = p;
+      document.getElementById('rdTag').textContent = p.tag;
+      document.getElementById('rdTitle').textContent = p.title;
+      document.getElementById('rdMeta').textContent = p.meta;
+      document.getElementById('rdMethod').textContent = p.method;
+      document.getElementById('rdFinding').textContent = p.finding;
+      document.getElementById('rdScript').textContent = p.script;
+      document.getElementById('rdDoiLink').href = p.doi;
+      document.getElementById('readerModal').classList.add('open');
+    }
+    function closeReader() {
+      document.getElementById('readerModal').classList.remove('open');
+    }
+    function copyReaderCitation() {
+      if (!activePaper) return;
+      copyText(`${activePaper.title}\n${activePaper.meta}\n${activePaper.script}`, 'คัดลอกข้อมูลงานวิจัย & บทพูดแล้ว');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReader(); });
+
+    // FAQ Filter
+    function setFaqCat(cat) {
+      document.querySelectorAll('[data-fcat]').forEach(b => {
+        const on = b.dataset.fcat === cat;
+        b.classList.toggle('btn-green', on);
+      });
+      document.querySelectorAll('#faqGrid .faq-card').forEach(el => {
+        const cats = (el.dataset.cat || '').split(' ');
+        el.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+      });
+    }
+    function copyFaqCard(btn) {
+      const card = btn.closest('.faq-card');
+      const q = card.querySelector('.faq-q').textContent.trim();
+      const a = card.querySelector('.faq-a').textContent.trim();
+      copyText(q + '\n' + a, 'คัดลอกคำถาม–คำตอบแล้ว');
+    }
   </script>
 </body>
 </html>
